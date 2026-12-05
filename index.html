@@ -3,23 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>netip.icu — диагностика IP, задержки, WebRTC и утечек DNS</title>
-<meta name="description" content="Что видит о вас любой сайт: IP-адрес, город, провайдер, тип IP, задержка до популярных сайтов, утечки WebRTC и DNS. Все проверки выполняются прямо в вашем браузере.">
+<title>netip.icu — диагностика IP, скорости, WebRTC, утечек DNS и отпечатка</title>
+<meta name="description" content="Что видит о вас любой сайт: IP-адрес, город, провайдер, индекс анонимности, спидтест, задержка, утечки WebRTC и DNS, проверка доменов. Всё выполняется в вашем браузере.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://netip.icu/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="netip.icu">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://netip.icu/">
-<meta property="og:title" content="netip.icu — что о вас видит любой сайт">
-<meta property="og:description" content="IP, геолокация, провайдер, задержка, утечки WebRTC и DNS — измеряется прямо в вашем браузере.">
+<meta property="og:title" content="netip.icu — сетевой инспектор и диагностика приватности">
+<meta property="og:description" content="IP, геолокация, Privacy Score, спидтест, утечки WebRTC и DNS, проверка доменов — прямо в браузере.">
 <meta property="og:image" content="https://netip.icu/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050912">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -27,11 +24,10 @@
 <style>
 :root {
   --bg: #050912;
-  --surface: rgba(13, 20, 35, 0.72);
-  --surface-hover: rgba(20, 30, 50, 0.82);
-  --tile: rgba(255, 255, 255, 0.026);
+  --surface: rgba(13, 20, 35, 0.78);
+  --tile: rgba(255, 255, 255, 0.028);
   --line: rgba(130, 160, 200, 0.14);
-  --line2: rgba(130, 160, 200, 0.25);
+  --line2: rgba(130, 160, 200, 0.26);
   --txt: #edf2fb;
   --dim: #9aa8be;
   --faint: #6c7c94;
@@ -40,14 +36,15 @@
   --amber: #f3b844;
   --red: #ff6b6b;
   --blue: #29a9eb;
+  --purple: #a78bfa;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ease: cubic-bezier(.22, .8, .3, 1);
-  --max-w: 940px;
+  --max-w: 980px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 108px; -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
   color: var(--txt);
@@ -66,7 +63,7 @@ body {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 2s var(--ease);
+  transition: opacity 1.5s var(--ease);
 }
 #canvas-bg.ready { opacity: 1; }
 
@@ -76,43 +73,42 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, transparent 35%, rgba(4, 6, 11, 0.65) 100%);
+  background: radial-gradient(ellipse at 50% 0%, transparent 35%, rgba(4, 6, 11, 0.68) 100%);
 }
 
 a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
 .hidden { display: none !important; }
 
-/* ---------- Header ---------- */
 .top {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(5, 9, 18, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  z-index: 60;
+  background: rgba(5, 9, 18, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
 .top-in {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 11px 20px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--sans);
   font-size: 18px;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .brand b { font-weight: 800; }
-.brand .tld { font-weight: 500; color: var(--dim); margin-left: -6px; }
+.brand .tld { font-weight: 500; color: var(--dim); margin-left: -5px; }
 .brand .dot {
   width: 9px;
   height: 9px;
@@ -124,27 +120,51 @@ button { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border-radius: 50%;
   background: rgba(41, 169, 235, 0.1);
-  border: 1px solid rgba(41, 169, 235, 0.38);
-  transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
+  border: 1px solid rgba(41, 169, 235, 0.35);
+  transition: transform 0.2s var(--ease), background 0.2s;
 }
-.tg svg { width: 15px; height: 15px; fill: var(--blue); transition: fill 0.25s; }
-.tg:hover { transform: translateY(-1px); background: var(--blue); box-shadow: 0 6px 18px rgba(41, 169, 235, 0.4); }
+.tg svg { width: 14px; height: 14px; fill: var(--blue); transition: fill 0.2s; }
+.tg:hover { transform: translateY(-1px); background: var(--blue); }
 .tg:hover svg { fill: #fff; }
 .spacer { flex: 1; }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-ghost svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.btn-ghost:hover:not(:disabled) { background: rgba(52, 224, 255, 0.09); border-color: rgba(52, 224, 255, 0.45); color: var(--cyan); }
+.btn-ghost.done { border-color: rgba(59, 232, 166, 0.55); color: var(--green); background: rgba(59, 232, 166, 0.08); }
+.btn-ghost:disabled { opacity: 0.6; cursor: default; }
+.btn-ghost.spin svg { animation: spin 1s linear infinite; }
+
 .utc {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: var(--dim);
   font-weight: 500;
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   white-space: nowrap;
+  margin-left: 4px;
 }
 .utc i {
   width: 7px;
@@ -154,121 +174,194 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 8px var(--green);
   animation: pulse 2.2s ease-in-out infinite;
 }
+
+.subnav {
+  border-top: 1px solid var(--line);
+  background: rgba(8, 13, 24, 0.75);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.subnav-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 7px 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--dim);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-pill:hover { background: rgba(255, 255, 255, 0.05); color: var(--txt); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); transition: background 0.3s; }
+.nav-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.nav-dot.warn { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+.nav-dot.bad { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
 @keyframes pulse { 50% { opacity: 0.35; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Layout & Intro Banner ---------- */
 .wrap {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 20px;
 }
 
-.intro {
-  margin-top: 22px;
-  padding: 22px 24px;
+.cmd {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 16px;
+}
+.cmd-card {
+  position: relative;
   border-radius: 20px;
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, rgba(16, 26, 44, 0.72), rgba(9, 14, 25, 0.78));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(145deg, rgba(17, 26, 44, 0.84), rgba(9, 14, 26, 0.88));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 20px 22px;
+  box-shadow: 0 20px 46px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+.cmd-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 22px; right: 22px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52, 224, 255, 0.55), transparent);
+}
+.cmd-kicker {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  position: relative;
-  overflow: hidden;
-}
-.intro::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 24px; right: 24px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(52, 224, 255, 0.5), transparent);
-}
-.intro-copy { max-width: 580px; }
-.intro-kicker {
-  display: inline-block;
-  font-size: 10.5px;
+  gap: 10px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
-.intro h1 {
-  font-family: var(--sans);
-  font-weight: 800;
-  font-size: clamp(19px, 2.6vw, 24px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--txt);
-}
-.intro p {
-  margin-top: 6px;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  color: var(--dim);
-  line-height: 1.5;
-}
-.intro-actions {
+.upd-stamp { color: var(--faint); font-weight: 500; letter-spacing: 0.05em; text-transform: none; font-size: 11px; }
+
+.ip-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  flex: none;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.btn-primary {
+.ipbig {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border-radius: 13px;
-  border: 1px solid rgba(52, 224, 255, 0.55);
-  background: linear-gradient(180deg, rgba(52, 224, 255, 0.22), rgba(52, 224, 255, 0.08));
-  color: #eefcff;
-  font: 700 12px/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 12px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(23px, 4vw, 33px);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.ipbig.none { color: var(--dim); }
+.ipbig .flag { width: 32px; height: 24px; margin: 0; flex: none; border-radius: 3px; }
+.ip-btns { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 11.5px;
+  color: var(--dim);
   cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 8px 26px -10px rgba(52, 224, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.25s;
+  transition: all 0.2s;
 }
-.btn-primary svg {
-  width: 15px;
-  height: 15px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.5s var(--ease);
-}
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: linear-gradient(180deg, rgba(52, 224, 255, 0.32), rgba(52, 224, 255, 0.12));
-  box-shadow: 0 12px 32px -10px rgba(52, 224, 255, 0.7);
-}
-.btn-primary:hover:not(:disabled) svg { transform: rotate(180deg); }
-.btn-primary:disabled { cursor: default; opacity: 0.8; }
-.btn-primary:disabled svg { animation: spin 1s linear infinite; }
-.upd-stamp { font-size: 11px; color: var(--faint); letter-spacing: 0.04em; }
+.icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:hover { background: rgba(52, 224, 255, 0.1); border-color: rgba(52, 224, 255, 0.5); color: var(--cyan); }
+.icon-btn.done { border-color: rgba(59, 232, 166, 0.55); color: var(--green); background: rgba(59, 232, 166, 0.08); }
+.icon-btn.active { border-color: rgba(243, 184, 68, 0.55); color: var(--amber); background: rgba(243, 184, 68, 0.08); }
 
-/* ---------- Grid & Cards ---------- */
+.cmd-summary {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.cmd-summary span { display: inline-flex; align-items: center; gap: 6px; }
+.cmd-summary b { color: var(--txt); font-weight: 600; }
+.sub6 { margin-top: 8px; color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }
+.sub6 b { color: var(--txt); font-weight: 600; }
+
+.score-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ring-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
+}
+.ring-wrap svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(130, 160, 200, 0.14); stroke-width: 7; }
+.ring-fg {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 238.76;
+  stroke-dashoffset: 238.76;
+  transition: stroke-dashoffset 0.9s var(--ease), stroke 0.4s;
+}
+.ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+}
+.ring-val b { font-size: 22px; font-weight: 800; line-height: 1; }
+.ring-val small { font: 500 9.5px var(--mono); color: var(--faint); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+.score-info { min-width: 0; flex: 1; }
+.score-title { font: 700 15px/1.3 var(--sans); color: var(--txt); margin-bottom: 5px; }
+.score-list { list-style: none; display: grid; gap: 4px; font-size: 11.5px; color: var(--dim); }
+.score-list li { display: flex; align-items: center; gap: 7px; }
+.score-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--green); }
+.score-list li.warn::before { background: var(--amber); }
+.score-list li.bad::before { background: var(--red); }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .card {
   position: relative;
-  background: linear-gradient(180deg, rgba(17, 26, 43, 0.78), rgba(10, 16, 28, 0.82));
+  background: linear-gradient(180deg, rgba(17, 26, 43, 0.8), rgba(10, 16, 28, 0.84));
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 20px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   display: flex;
   flex-direction: column;
@@ -335,53 +428,6 @@ button { font: inherit; color: inherit; }
 .chip.bad { color: var(--red); border-color: rgba(255, 107, 107, 0.5); background: rgba(255, 107, 107, 0.09); }
 .chip.busy { color: var(--cyan); border-color: rgba(52, 224, 255, 0.4); background: rgba(52, 224, 255, 0.07); animation: pulse 1.4s ease-in-out infinite; }
 
-/* ---------- Primary IP Showcase ---------- */
-.ip-hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  border-radius: 15px;
-  border: 1px solid var(--line2);
-  background: rgba(5, 9, 18, 0.45);
-}
-.ipbig {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--sans);
-  font-weight: 800;
-  font-size: clamp(24px, 5vw, 34px);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-.ipbig.none { color: var(--dim); }
-.ipbig .flag { width: 32px; height: 24px; margin: 0; flex: none; border-radius: 3px; }
-.copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex: none;
-  padding: 8px 13px;
-  border-radius: 10px;
-  border: 1px solid var(--line2);
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--dim);
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-.copy svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.copy:hover { background: rgba(52, 224, 255, 0.1); border-color: rgba(52, 224, 255, 0.5); color: var(--cyan); }
-.copy.done { border-color: rgba(59, 232, 166, 0.55); color: var(--green); background: rgba(59, 232, 166, 0.08); }
-.sub6 { margin: -6px 0 14px 4px; color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
-.sub6 b { color: var(--txt); font-weight: 600; }
-
-/* ---------- Key-Value Tiles ---------- */
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .kv.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kv.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -401,7 +447,7 @@ button { font: inherit; color: inherit; }
   margin-bottom: 5px;
 }
 .k dd {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -413,26 +459,85 @@ button { font: inherit; color: inherit; }
 .k dd.warnc { color: var(--amber); }
 .k dd.badc { color: var(--red); }
 
-/* ---------- Latency ---------- */
+.spd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.spd-canvas {
+  width: 100%;
+  height: 76px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(5, 9, 18, 0.45);
+  margin-top: 12px;
+  display: block;
+}
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(52, 224, 255, 0.5);
+  background: linear-gradient(180deg, rgba(52, 224, 255, 0.18), rgba(52, 224, 255, 0.06));
+  color: var(--cyan);
+  font: 700 11.5px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -10px rgba(52, 224, 255, 0.55);
+  background: linear-gradient(180deg, rgba(52, 224, 255, 0.26), rgba(52, 224, 255, 0.1));
+}
+.btn-accent:disabled { opacity: 0.6; cursor: default; }
+
+.lat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 .bigms {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin: 0 0 14px;
   font-family: var(--sans);
   font-weight: 800;
-  font-size: clamp(32px, 6vw, 42px);
+  font-size: clamp(28px, 5vw, 38px);
   letter-spacing: -0.03em;
   line-height: 1;
 }
-.bigms small { font: 500 13.5px var(--mono); color: var(--dim); letter-spacing: 0; }
+.bigms small { font: 500 13px var(--mono); color: var(--dim); letter-spacing: 0; }
+.lat-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.targets-lbl {
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 6px;
+}
 .targets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  margin-top: 10px;
 }
-.targets div {
+.t-item {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -442,15 +547,26 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.02);
   font-size: 12px;
+  overflow: hidden;
   min-width: 0;
 }
-.targets span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
-.targets b { font-weight: 600; white-space: nowrap; }
-.targets .ok b { color: var(--green); }
-.targets .no b { color: var(--red); font-weight: 500; }
+.t-bar {
+  position: absolute;
+  left: 0; bottom: 0; height: 2px;
+  width: 0;
+  background: var(--green);
+  transition: width 0.5s var(--ease);
+}
+.t-item.warn .t-bar { background: var(--amber); }
+.t-item.slow .t-bar { background: var(--red); }
+.t-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); z-index: 1; }
+.t-item b { font-weight: 600; white-space: nowrap; z-index: 1; }
+.t-item.ok b { color: var(--green); }
+.t-item.warn b { color: var(--amber); }
+.t-item.slow b { color: var(--red); }
+.t-item.no b { color: var(--red); font-weight: 500; }
 .note { margin-top: 10px; color: var(--faint); font-size: 11.5px; line-height: 1.55; }
 
-/* ---------- Flags, Tags & Verdicts ---------- */
 .flag {
   width: 20px;
   height: 15px;
@@ -490,29 +606,8 @@ button { font: inherit; color: inherit; }
 .verdict.bad { border-color: rgba(255, 107, 107, 0.45); background: rgba(255, 107, 107, 0.06); }
 .verdict.bad strong { color: var(--red); }
 
-/* ---------- DNS Leak Section (Integrated) ---------- */
 .dx-lead { color: var(--dim); font-size: 13px; line-height: 1.6; }
-.dx-run {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 13px 16px;
-  border-radius: 13px;
-  border: 1px solid rgba(52, 224, 255, 0.5);
-  background: linear-gradient(180deg, rgba(52, 224, 255, 0.16), rgba(52, 224, 255, 0.06));
-  color: var(--cyan);
-  font: 700 12px/1 var(--mono);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.25s;
-}
-.dx-run:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 26px -12px rgba(52, 224, 255, 0.55);
-  background: linear-gradient(180deg, rgba(52, 224, 255, 0.24), rgba(52, 224, 255, 0.1));
-}
-.dx-run:disabled { opacity: 0.6; cursor: default; }
+.dx-run { width: 100%; margin-top: 14px; padding: 12px 16px; }
 .dx-bar { height: 3px; border-radius: 3px; background: rgba(130, 160, 200, 0.14); overflow: hidden; margin-top: 14px; }
 .dx-bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--cyan), #7df0ff); transition: width 0.5s var(--ease); }
 .dx-steps { list-style: none; margin-top: 14px; display: grid; gap: 9px; }
@@ -523,9 +618,9 @@ button { font: inherit; color: inherit; }
 .dx-steps li[data-st=run] i { border-color: var(--cyan); box-shadow: 0 0 10px rgba(52, 224, 255, 0.5); animation: pulse 1s ease-in-out infinite; }
 .dx-steps li[data-st=ok] { color: var(--txt); }
 .dx-steps li[data-st=ok] i { border-color: var(--green); color: var(--green); }
-.dx-steps li[data-st=ok] i::before { content: '\2713'; }
+.dx-steps li[data-st=ok] i::before { content: '¹3'; }
 .dx-steps li[data-st=fail] i { border-color: var(--red); color: var(--red); }
-.dx-steps li[data-st=fail] i::before { content: '\2715'; }
+.dx-steps li[data-st=fail] i::before { content: '¹5'; }
 .dx-steps li[data-st=fail] em { color: var(--red); }
 .dx-res { list-style: none; margin-top: 12px; }
 .dx-res li {
@@ -541,9 +636,71 @@ button { font: inherit; color: inherit; }
 .dx-res .chip { grid-row: 1 / span 2; grid-column: 2; }
 .dx-foot { margin-top: 10px; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
 
-/* ---------- Details & Chips ---------- */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--txt); background: rgba(255, 255, 255, 0.04); }
+.tab-btn.active {
+  color: var(--cyan);
+  border-color: rgba(52, 224, 255, 0.35);
+  background: rgba(52, 224, 255, 0.09);
+}
+
+.lookup-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.lookup-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line2);
+  background: rgba(5, 9, 18, 0.6);
+  color: var(--txt);
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+.lookup-input::placeholder { color: var(--faint); }
+.lookup-input:focus { border-color: var(--cyan); outline: none; }
+.dns-recs {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.dns-rec-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  font-size: 12px;
+}
+.dns-rec-type { font-weight: 700; color: var(--cyan); }
+.dns-rec-val { color: var(--txt); overflow-wrap: anywhere; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.chips .chip { padding: 6px 12px; font-size: 10.5px; }
+.chips .chip { padding: 5px 11px; font-size: 10px; }
 
 details.dtl { margin-top: auto; padding-top: 14px; }
 details.dtl > summary {
@@ -571,7 +728,6 @@ details.dtl pre {
   overflow: auto;
 }
 
-/* ---------- Footer ---------- */
 footer { margin-top: 24px; padding-bottom: 34px; }
 .fline {
   border-top: 1px solid var(--line);
@@ -607,28 +763,27 @@ footer { margin-top: 24px; padding-bottom: 34px; }
 .fmeta a:hover { color: var(--cyan); }
 noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 
-/* ---------- Responsive ---------- */
-@media (min-width: 740px) {
+@media (min-width: 760px) {
   .kv.ipk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kv.devk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 780px) {
+@media (max-width: 820px) {
+  .cmd { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
-  .intro { flex-direction: column; align-items: flex-start; }
-  .intro-actions { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; }
+  .lat-groups { grid-template-columns: 1fr; }
 }
-@media (max-width: 520px) {
-  .top-in { padding: 10px 16px; }
+@media (max-width: 540px) {
+  .top-in { padding: 10px 14px; }
+  .utc { display: none; }
   .wrap { padding: 0 14px; }
-  .intro { padding: 18px 16px; }
-  .intro-actions { flex-direction: column; align-items: stretch; }
-  .btn-primary { justify-content: center; }
-  .card { padding: 16px 15px; border-radius: 18px; }
-  .ip-hero { flex-direction: column; align-items: flex-start; }
-  .copy { width: 100%; justify-content: center; }
+  .cmd-card, .card { padding: 16px 15px; border-radius: 18px; }
+  .ip-btns { width: 100%; margin-left: 0; }
+  .icon-btn { flex: 1; }
   .kv.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kv.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .targets { grid-template-columns: 1fr; }
+  .lookup-form { flex-direction: column; }
+  .spd-foot { flex-direction: column; align-items: stretch; }
   .fline { flex-direction: column; align-items: center; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -648,48 +803,94 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </a>
     <div class="spacer"></div>
-    <div class="utc" title="Текущее всемирное координированное время"><i></i><time id="utc">--:--:-- UTC</time></div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="export-tg" type="button" title="Скопировать сводку диагностики">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span id="export-lbl">Отчёт</span>
+      </button>
+      <button class="btn-ghost" id="refresh" type="button">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        <span id="refresh-label">Обновить</span>
+      </button>
+      <div class="utc" title="Всемирное координированное время"><i></i><time id="utc">--:--:-- UTC</time></div>
+    </div>
   </div>
+  <nav class="subnav" aria-label="Разделы диагностики">
+    <div class="subnav-in">
+      <a class="nav-pill" href="#sec-ip"><i class="nav-dot" id="nd-ip"></i>Сеть и IP</a>
+      <a class="nav-pill" href="#sec-speed"><i class="nav-dot" id="nd-speed"></i>Скорость и пинг</a>
+      <a class="nav-pill" href="#sec-leaks"><i class="nav-dot" id="nd-leaks"></i>Утечки WebRTC / DNS</a>
+      <a class="nav-pill" href="#sec-fp"><i class="nav-dot ok"></i>Отпечаток браузера</a>
+      <a class="nav-pill" href="#sec-lookup"><i class="nav-dot"></i>Проверка IP / Домена</a>
+    </div>
+  </nav>
 </header>
 
 <main class="wrap">
-  <section class="intro" aria-labelledby="h1">
-    <div class="intro-copy">
-      <span class="intro-kicker">Client-Side Network Inspector</span>
-      <h1 id="h1">Диагностика соединения и цифрового следа</h1>
-      <p>Что видит о вас любой сайт: публичный IP, геолокация, провайдер, задержка до узлов, утечки WebRTC и DNS. Все проверки выполняются локально в вашем браузере.</p>
-    </div>
-    <div class="intro-actions">
-      <button class="btn-primary" id="refresh" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-        <span id="refresh-label">Проверить заново</span>
-      </button>
-      <span class="upd-stamp" id="upd">обновлено: —</span>
-    </div>
-  </section>
-
   <noscript><p>Для работы диагностики необходим JavaScript — включите его в настройках браузера.</p></noscript>
 
-  <div class="grid">
-    <!-- 1. IP & Geolocation (Unified primary card) -->
-    <article class="card span-2" id="card-ip" aria-labelledby="t-ip">
-      <header class="card-h">
-        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
-        <h2 class="ttl" id="t-ip">Публичный IP-адрес и геолокация</h2>
-        <span class="chip busy" id="ip-chip">определяем…</span>
-      </header>
-
-      <div class="ip-hero">
+  <section class="cmd" aria-label="Сводка подключения">
+    <div class="cmd-card">
+      <div class="cmd-kicker">
+        <span>Ваш публичный IP-адрес</span>
+        <span class="upd-stamp" id="upd">обновлено: —</span>
+      </div>
+      <div class="ip-row">
         <div class="ipbig none" id="ip-big">
           <span id="ip-flag"></span>
           <span id="ip-main">определяем…</span>
         </div>
-        <button class="copy" id="copy-ip" type="button" aria-label="Скопировать IP-адрес">
-          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <span id="copy-label">Скопировать IP</span>
-        </button>
+        <div class="ip-btns">
+          <button class="icon-btn" id="mask-ip" type="button" title="Скрыть IP для скриншота">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="mask-lbl">Скрыть</span>
+          </button>
+          <button class="icon-btn" id="copy-ip" type="button" title="Скопировать IP">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span id="copy-label">Копировать</span>
+          </button>
+        </div>
       </div>
-      <p class="sub6 hidden" id="ip6line">IPv6-адрес: <b id="ip6"></b></p>
+      <p class="sub6 hidden" id="ip6line">IPv6: <b id="ip6"></b></p>
+      <div class="cmd-summary" id="cmd-sum">
+        <span>Локация: <b id="sum-loc">определяем…</b></span>
+        <span>Провайдер: <b id="sum-isp">…</b></span>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-kicker">
+        <span>Индекс приватности (Privacy Score)</span>
+        <span class="chip busy" id="score-chip">расчёт…</span>
+      </div>
+      <div class="score-box">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 88 88">
+            <circle class="ring-bg" cx="44" cy="44" r="38"></circle>
+            <circle class="ring-fg" id="score-ring" cx="44" cy="44" r="38"></circle>
+          </svg>
+          <div class="ring-val">
+            <b id="score-num">—</b>
+            <small>из 100</small>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-title" id="score-title">Анализируем параметры…</div>
+          <ul class="score-list" id="score-list">
+            <li>Проверяем соответствие IP и таймзоны…</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <article class="card span-2" id="sec-ip" aria-labelledby="t-ip">
+      <header class="card-h">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <h2 class="ttl" id="t-ip">Детали сети, геолокация и BGP</h2>
+        <span class="chip busy" id="ip-chip">определяем…</span>
+      </header>
 
       <dl class="kv ipk">
         <div class="k"><dt>Страна</dt><dd id="f-country">…</dd></div>
@@ -710,29 +911,31 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </details>
     </article>
 
-    <!-- 2. Latency -->
-    <article class="card" id="card-lat" aria-labelledby="t-lat">
+    <article class="card" id="sec-speed" aria-labelledby="t-spd">
       <header class="card-h">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
-        <h2 class="ttl" id="t-lat">Задержка до узлов</h2>
-        <span class="chip busy" id="lat-chip">измеряем…</span>
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+        <h2 class="ttl" id="t-spd">Спидтест канала (Cloudflare Edge)</h2>
+        <span class="chip" id="spd-chip">готов</span>
       </header>
-      <div class="bigms"><span id="lat-val">…</span><small>мс (медиана)</small></div>
-      <dl class="kv four">
-        <div class="k"><dt>Мин.</dt><dd id="lat-min">…</dd></div>
-        <div class="k"><dt>Макс.</dt><dd id="lat-max">…</dd></div>
-        <div class="k"><dt>Джиттер</dt><dd id="lat-jit">…</dd></div>
-        <div class="k"><dt>Потери</dt><dd id="lat-loss">…</dd></div>
+
+      <dl class="kv three">
+        <div class="k"><dt>Скачивание</dt><dd id="spd-dl">— <span class="sub">Мбит/с</span></dd></div>
+        <div class="k"><dt>Загрузка</dt><dd id="spd-ul">— <span class="sub">Мбит/с</span></dd></div>
+        <div class="k"><dt>Пинг Edge</dt><dd id="spd-ping">— <span class="sub">мс</span></dd></div>
       </dl>
-      <div class="targets" id="lat-targets"></div>
-      <p class="note" id="lat-note"></p>
+
+      <canvas class="spd-canvas" id="spd-chart" width="460" height="76" aria-hidden="true"></canvas>
+
+      <div class="spd-foot">
+        <span class="note" id="spd-note" style="margin-top: 0;">Замер до ближайшего узла Cloudflare.</span>
+        <button class="btn-accent" id="spd-run" type="button">Замерить скорость</button>
+      </div>
     </article>
 
-    <!-- 3. Connection -->
     <article class="card" id="card-conn" aria-labelledby="t-conn">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg></span>
-        <h2 class="ttl" id="t-conn">Соединение с сервером</h2>
+        <h2 class="ttl" id="t-conn">Тайминги соединения</h2>
         <span class="chip busy" id="conn-chip">измеряем…</span>
       </header>
       <dl class="kv three">
@@ -748,8 +951,36 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </dl>
     </article>
 
-    <!-- 4. WebRTC -->
-    <article class="card" id="card-rtc" aria-labelledby="t-rtc">
+    <article class="card span-2" id="card-lat" aria-labelledby="t-lat">
+      <header class="card-h">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+        <h2 class="ttl" id="t-lat">Задержка и доступность сервисов</h2>
+        <span class="chip busy" id="lat-chip">измеряем…</span>
+      </header>
+      <div class="lat-top">
+        <div class="bigms"><span id="lat-val">…</span><small>мс (медиана)</small></div>
+        <dl class="kv four" style="flex:1; min-width:280px;">
+          <div class="k"><dt>Мин.</dt><dd id="lat-min">…</dd></div>
+          <div class="k"><dt>Макс.</dt><dd id="lat-max">…</dd></div>
+          <div class="k"><dt>Джиттер</dt><dd id="lat-jit">…</dd></div>
+          <div class="k"><dt>Потери</dt><dd id="lat-loss">…</dd></div>
+        </dl>
+      </div>
+
+      <div class="lat-groups">
+        <div>
+          <div class="targets-lbl">РФ-сегмент и локальные узлы</div>
+          <div class="targets" id="lat-targets-ru"></div>
+        </div>
+        <div>
+          <div class="targets-lbl">Зарубежные сервисы и CDN</div>
+          <div class="targets" id="lat-targets-gl"></div>
+        </div>
+      </div>
+      <p class="note" id="lat-note"></p>
+    </article>
+
+    <article class="card" id="sec-leaks" aria-labelledby="t-rtc">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
         <h2 class="ttl" id="t-rtc">Утечки WebRTC</h2>
@@ -765,7 +996,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </div>
     </article>
 
-    <!-- 5. DNS Leak -->
     <article class="card" id="dnsx" aria-labelledby="dx-title">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span>
@@ -773,7 +1003,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         <span class="chip" id="dx-chip">готов к тесту</span>
       </header>
       <p class="dx-lead">Проверяет, какие DNS-серверы обрабатывают ваши запросы. Если используете VPN — включите его перед запуском.</p>
-      <button class="dx-run" id="dx-run" type="button">Запустить тест утечки DNS</button>
+      <button class="btn-accent dx-run" id="dx-run" type="button">Запустить тест утечки DNS</button>
       <div class="dx-bar" id="dx-bar" hidden><i id="dx-prog"></i></div>
       <ol class="dx-steps" id="dx-steps" hidden aria-live="polite">
         <li data-st="wait"><i></i><span>Регистрация сессии теста</span><em></em></li>
@@ -792,15 +1022,42 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       <p class="dx-foot" id="dx-foot" hidden></p>
     </article>
 
-    <!-- 6. Browser & Device -->
-    <article class="card span-2" id="card-dev" aria-labelledby="t-dev">
+    <article class="card span-2" id="sec-fp" aria-labelledby="t-dev">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-        <h2 class="ttl" id="t-dev">Браузер, устройство и отпечаток</h2>
+        <h2 class="ttl" id="t-dev">Браузер, устройство и цифровой отпечаток</h2>
         <span class="chip ok">собрано локально</span>
       </header>
-      <dl class="kv devk" id="dev"></dl>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="sys" role="tab" aria-selected="true">Система и экран</button>
+        <button class="tab-btn" data-tab="hw" role="tab" aria-selected="false">Железо и WebGL</button>
+        <button class="tab-btn" data-tab="hash" role="tab" aria-selected="false">Хэши и приватность</button>
+      </div>
+
+      <dl class="kv devk" id="dev-sys"></dl>
+      <dl class="kv devk hidden" id="dev-hw"></dl>
+      <dl class="kv devk hidden" id="dev-hash"></dl>
+
       <div class="chips" id="dev-chips"></div>
+    </article>
+
+    <article class="card span-2" id="sec-lookup" aria-labelledby="t-lkp">
+      <header class="card-h">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <h2 class="ttl" id="t-lkp">Проверка любого IP или домена (GeoIP + DNS записи)</h2>
+        <span class="chip" id="lkp-chip">инструмент</span>
+      </header>
+
+      <form class="lookup-form" id="lkp-form">
+        <input class="lookup-input" id="lkp-input" type="text" placeholder="Введите IP (например, 1.1.1.1) или домен (например, telegram.org)" autocomplete="off" spellcheck="false">
+        <button class="btn-accent" id="lkp-btn" type="submit">Проверить</button>
+      </form>
+
+      <div id="lkp-out" class="hidden">
+        <dl class="kv three" id="lkp-geo"></dl>
+        <div class="dns-recs" id="lkp-dns"></div>
+      </div>
     </article>
   </div>
 </main>
@@ -808,7 +1065,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 <footer class="wrap">
   <div class="fline">
     <div class="vis">
-      <span class="pill" title="Уникальных посетителей за всё время (один браузер — один раз)">
+      <span class="pill" title="Уникальных посетителей за всё время">
         <i></i><b id="vis-n" aria-live="polite">···</b> уникальных посетителей
       </span>
     </div>
@@ -830,6 +1087,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     let nebulaLayer = null, galaxySprite = null;
     let scrollTarget = window.scrollY || 0, scrollSmooth = scrollTarget;
     let pointerX = 0, pointerSmooth = 0;
+    let visible = !document.hidden;
     const glowSprites = {};
     const cosmosStars = [];
 
@@ -860,13 +1118,13 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     function glowSprite(rgb) {
       const key = rgb.join(',');
       if (glowSprites[key]) return glowSprites[key];
-      const S = 64, c = document.createElement('canvas');
+      const S = 48, c = document.createElement('canvas');
       c.width = c.height = S;
       const g = c.getContext('2d');
       const grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
       grd.addColorStop(0, `rgba(${key},1)`);
-      grd.addColorStop(0.16, `rgba(${key},0.55)`);
-      grd.addColorStop(0.42, `rgba(${key},0.14)`);
+      grd.addColorStop(0.2, `rgba(${key},0.5)`);
+      grd.addColorStop(0.5, `rgba(${key},0.12)`);
       grd.addColorStop(1, `rgba(${key},0)`);
       g.fillStyle = grd; g.fillRect(0, 0, S, S);
       return (glowSprites[key] = c);
@@ -875,33 +1133,33 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     function buildStars() {
       cosmosStars.length = 0;
       const area = Math.max(1, window.innerWidth * window.innerHeight);
-      const count = Math.min(520, Math.max(140, Math.round(area / 4200)));
+      const count = Math.min(280, Math.max(90, Math.round(area / 6500)));
       for (let i = 0; i < count; i++) {
         const depth = rnd();
         let nx = rnd(), ny = rnd();
-        if (rnd() < 0.42) {
+        if (rnd() < 0.4) {
           const t = rnd(), off = bell() * 0.1;
-          nx = t + off * 0.35;
-          ny = (0.88 - t * 0.78) + off;
-          nx = ((nx % 1) + 1) % 1; ny = ((ny % 1) + 1) % 1;
+          nx = ((t + off * 0.35) % 1 + 1) % 1;
+          ny = (((0.88 - t * 0.78) + off) % 1 + 1) % 1;
         }
         const tint = pickTint();
         cosmosStars.push({
           nx, ny, depth, tint,
           fill: `rgb(${tint[0]},${tint[1]},${tint[2]})`,
-          r: 0.4 + depth * depth * 1.3,
-          a: 0.24 + depth * 0.58,
-          tw: 0.5 + rnd() * 1.9,
+          r: 0.45 + depth * depth * 1.2,
+          a: 0.24 + depth * 0.56,
+          tw: 0.5 + rnd() * 1.8,
           ph: rnd() * 6.283,
-          glow: depth > 0.86 && rnd() < 0.6,
+          glow: depth > 0.88 && rnd() < 0.5,
         });
       }
     }
 
     function buildNebula() {
-      const s = 0.5;
+      const s = 0.4;
       const c = document.createElement('canvas');
-      c.width = Math.ceil(cvW * s); c.height = Math.ceil(cvH * s);
+      c.width = Math.max(1, Math.ceil(cvW * s));
+      c.height = Math.max(1, Math.ceil(cvH * s));
       const g = c.getContext('2d');
       g.scale(s, s);
       const W = cvW, H = cvH;
@@ -915,249 +1173,168 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         g.save(); g.translate(x * W, y * H); g.rotate(rot); g.scale(sx, sy);
         const grd = g.createRadialGradient(0, 0, 0, 0, 0, R);
         grd.addColorStop(0, `rgba(${rgb},${a})`);
-        grd.addColorStop(0.5, `rgba(${rgb},${a * 0.38})`);
+        grd.addColorStop(0.5, `rgba(${rgb},${a * 0.36})`);
         grd.addColorStop(1, `rgba(${rgb},0)`);
         g.fillStyle = grd; g.beginPath(); g.arc(0, 0, R, 0, 6.2832); g.fill();
         g.restore();
       };
       g.globalCompositeOperation = 'lighter';
-      cloud(0.14, 0.30, 0.55, '31,79,216', 0.16, 1.5, 0.8, -0.4);
-      cloud(0.78, 0.58, 0.50, '106,61,240', 0.13, 1.3, 0.9, 0.5);
-      cloud(0.62, 0.10, 0.34, '196,59,154', 0.06, 1.2, 0.8, 0.2);
+      cloud(0.14, 0.30, 0.55, '31,79,216', 0.15, 1.5, 0.8, -0.4);
+      cloud(0.78, 0.58, 0.50, '106,61,240', 0.12, 1.3, 0.9, 0.5);
       cloud(0.30, 0.90, 0.40, '23,182,201', 0.06, 1.4, 0.7, -0.2);
-      cloud(0.93, 0.12, 0.30, '41,121,255', 0.10, 1, 1, 0);
-
-      const ang = Math.atan2(-0.78 * H, W), len = Math.hypot(W, 0.78 * H), bw = Math.min(W, H) * 0.34;
-      g.save(); g.translate(W * 0.5, H * 0.49); g.rotate(ang);
-      const band = g.createLinearGradient(0, -bw, 0, bw);
-      band.addColorStop(0, 'rgba(150,175,255,0)');
-      band.addColorStop(0.40, 'rgba(150,175,255,0.045)');
-      band.addColorStop(0.50, 'rgba(195,208,255,0.085)');
-      band.addColorStop(0.60, 'rgba(150,175,255,0.045)');
-      band.addColorStop(1, 'rgba(150,175,255,0)');
-      g.fillStyle = band; g.fillRect(-len * 0.6, -bw, len * 1.2, bw * 2);
-      g.globalCompositeOperation = 'source-over';
-      const dust = g.createLinearGradient(0, -bw * 0.2, 0, bw * 0.2);
-      dust.addColorStop(0, 'rgba(3,5,13,0)'); dust.addColorStop(0.5, 'rgba(3,5,13,0.26)'); dust.addColorStop(1, 'rgba(3,5,13,0)');
-      g.fillStyle = dust; g.fillRect(-len * 0.6, -bw * 0.2, len * 1.2, bw * 0.4);
-      g.restore();
-
       nebulaLayer = c;
     }
 
     function buildGalaxy() {
-      const S = 720, cx = S / 2, cy = S / 2, R = S * 0.42;
+      const S = 440, cx = S / 2, cy = S / 2, R = S * 0.42;
       const c = document.createElement('canvas');
       c.width = c.height = S;
       const g = c.getContext('2d');
       g.globalCompositeOperation = 'lighter';
 
       const halo = g.createRadialGradient(cx, cy, 0, cx, cy, S * 0.46);
-      halo.addColorStop(0, 'rgba(255,236,206,0.52)');
-      halo.addColorStop(0.08, 'rgba(255,220,180,0.30)');
-      halo.addColorStop(0.28, 'rgba(150,170,255,0.09)');
+      halo.addColorStop(0, 'rgba(255,236,206,0.5)');
+      halo.addColorStop(0.15, 'rgba(255,220,180,0.24)');
+      halo.addColorStop(0.4, 'rgba(150,170,255,0.08)');
       halo.addColorStop(1, 'rgba(90,70,200,0)');
       g.fillStyle = halo; g.fillRect(0, 0, S, S);
 
-      for (let i = 0; i < 7200; i++) {
+      for (let i = 0; i < 2400; i++) {
         const arm = i % 2;
         const t = Math.pow(rnd(), 0.72);
-        const r = 14 + t * R;
-        const theta = arm * Math.PI + Math.log(r / 14 + 1) * 2.9 + bell() * 0.2 * (0.6 + t);
-        const spread = (3 + r * 0.075) * 1.7;
+        const r = 10 + t * R;
+        const theta = arm * Math.PI + Math.log(r / 10 + 1) * 2.9 + bell() * 0.22;
+        const spread = 2.5 + r * 0.07;
         const x = cx + Math.cos(theta) * r + bell() * spread;
         const y = cy + Math.sin(theta) * r + bell() * spread;
         const k = r / R;
-        let rgb = k < 0.2 ? '255,232,200' : (k < 0.55 ? '190,206,255' : '150,125,245');
-        if (k > 0.25 && rnd() < 0.035) rgb = '255,150,215';
-        const a = (0.10 + rnd() * 0.48) * (1.05 - k * 0.55);
-        const sz = 0.5 + rnd() * 1.1 * (1 - k * 0.4);
-        g.fillStyle = `rgba(${rgb},${a})`;
-        g.fillRect(x, y, sz, sz);
-      }
-      for (let i = 0; i < 1600; i++) {
-        const x = cx + bell() * 46, y = cy + bell() * 46;
-        g.fillStyle = `rgba(255,230,195,${0.12 + rnd() * 0.38})`;
-        g.fillRect(x, y, 0.8 + rnd() * 0.9, 0.8 + rnd() * 0.9);
+        const rgb = k < 0.25 ? '255,232,200' : (k < 0.6 ? '190,206,255' : '150,125,245');
+        g.fillStyle = `rgba(${rgb},${(0.12 + rnd() * 0.42) * (1 - k * 0.45)})`;
+        g.fillRect(x, y, 1.1, 1.1);
       }
       galaxySprite = c;
     }
 
     const CONSTELLATIONS = [
-      { name: 'Кассиопея', x: 0.045, y: 0.075, size: 0.17, delay: 0.5,
+      { name: 'Кассиопея', x: 0.045, y: 0.075, size: 0.17, delay: 0.4,
         pts: [[0, 0.30], [0.20, 0.78], [0.50, 0.48], [0.78, 0.90], [1, 0.38]],
         lines: [[0, 1], [1, 2], [2, 3], [3, 4]] },
-      { name: 'Орион', x: 0.040, y: 0.40, size: 0.20, delay: 1.3,
-        pts: [[0.22, 0.08, 1.5, [255, 176, 128]], [0.74, 0.12, 1.1], [0.62, 0.50, 1.2], [0.50, 0.46, 1.2], [0.38, 0.43, 1.2],
-              [0.70, 0.92, 1.0], [0.20, 0.88, 1.5, [170, 205, 255]], [0.48, 0.0, 0.7]],
-        lines: [[0, 4], [1, 2], [4, 3], [3, 2], [6, 4], [5, 2], [0, 7], [7, 1]] },
-      { name: 'Большая Медведица', x: 0.79, y: 0.52, size: 0.19, delay: 2.1,
+      { name: 'Большая Медведица', x: 0.79, y: 0.52, size: 0.19, delay: 1.4,
         pts: [[0.00, 0.12], [0.17, 0.20], [0.33, 0.27], [0.50, 0.36], [0.54, 0.66], [0.88, 0.72], [0.92, 0.40]],
         lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
-      { name: 'Лебедь', x: 0.065, y: 0.74, size: 0.13, delay: 2.9,
-        pts: [[0.50, 0.0, 1.4], [0.50, 0.42, 1.1], [0.50, 1.0, 1.0], [0.06, 0.40, 0.8], [0.94, 0.32, 0.8]],
-        lines: [[0, 1], [1, 2], [3, 1], [1, 4]] },
     ];
 
-    let shootingStar = null, nextShootAt = 3 + rnd() * 4;
-    function drawShootingStar(t, dt) {
-      if (REDUCED_MOTION) return;
-      if (!shootingStar && t > nextShootAt) {
-        const dir = rnd() < 0.5 ? 1 : -1;
-        shootingStar = {
-          x: cvW * (0.15 + rnd() * 0.7), y: cvH * (0.03 + rnd() * 0.35),
-          vx: dir * (700 + rnd() * 500), vy: 260 + rnd() * 260,
-          life: 0, max: 0.9 + rnd() * 0.5, len: 130 + rnd() * 120
-        };
-        nextShootAt = t + 7 + rnd() * 10;
-      }
-      const s = shootingStar;
-      if (!s) return;
-      s.life += dt; s.x += s.vx * dt; s.y += s.vy * dt;
-      const p = s.life / s.max;
-      if (p >= 1) { shootingStar = null; return; }
-      const a = Math.sin(p * Math.PI);
-      const sp = Math.hypot(s.vx, s.vy), tx = s.x - (s.vx / sp) * s.len, ty = s.y - (s.vy / sp) * s.len;
-      const grd = bgCtx.createLinearGradient(s.x, s.y, tx, ty);
-      grd.addColorStop(0, `rgba(235,242,255,${0.9 * a})`);
-      grd.addColorStop(0.35, `rgba(150,185,255,${0.35 * a})`);
-      grd.addColorStop(1, 'rgba(150,185,255,0)');
-      bgCtx.strokeStyle = grd; bgCtx.lineWidth = 1.4; bgCtx.lineCap = 'round';
-      bgCtx.beginPath(); bgCtx.moveTo(s.x, s.y); bgCtx.lineTo(tx, ty); bgCtx.stroke();
-      const gs = glowSprite([210, 225, 255]);
-      bgCtx.globalAlpha = a; bgCtx.drawImage(gs, s.x - 9, s.y - 9, 18, 18);
-    }
-
     function drawConstellations(t) {
-      const unit = Math.max(120, Math.min(300, Math.min(cvW, cvH) * 0.34));
+      const unit = Math.max(120, Math.min(280, Math.min(cvW, cvH) * 0.32));
       CONSTELLATIONS.forEach((cn, ci) => {
-        const reveal = REDUCED_MOTION ? 1 : clamp01((t - cn.delay) / 2.6);
+        const reveal = REDUCED_MOTION ? 1 : clamp01((t - cn.delay) / 2.2);
         if (reveal <= 0) return;
         const sc = unit * (cn.size / 0.17) * 0.62;
-        const ox = cn.x * cvW - pointerSmooth * 5;
-        const oy = cn.y * cvH - scrollSmooth * 0.05;
+        const ox = cn.x * cvW - pointerSmooth * 4;
+        const oy = cn.y * cvH - scrollSmooth * 0.04;
         if (oy < -sc * 1.4 || oy > cvH + sc * 0.4) return;
         const P = cn.pts.map(p => [ox + p[0] * sc, oy + p[1] * sc]);
-        const pulse = REDUCED_MOTION ? 0 : Math.sin(t * 0.6 + ci) * 0.03;
 
-        bgCtx.globalCompositeOperation = 'lighter';
-        bgCtx.lineWidth = 0.8; bgCtx.lineCap = 'round';
+        bgCtx.lineWidth = 0.8;
         cn.lines.forEach(([a, b], li) => {
           const p = clamp01(reveal * cn.lines.length - li);
           if (p <= 0) return;
           const [x1, y1] = P[a], [x2, y2] = P[b];
-          bgCtx.strokeStyle = `rgba(140,178,255,${0.18 + pulse})`;
-          bgCtx.globalAlpha = 1;
+          bgCtx.strokeStyle = 'rgba(140,178,255,0.18)';
           bgCtx.beginPath(); bgCtx.moveTo(x1, y1); bgCtx.lineTo(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p); bgCtx.stroke();
         });
-        cn.pts.forEach((pt, i) => {
-          const m = pt[2] || 1, rgb = pt[3] || [205, 222, 255];
-          const tw = REDUCED_MOTION ? 1 : 0.8 + 0.2 * Math.sin(t * 1.3 + i * 1.7 + ci);
-          const sz = (12 + m * 15);
-          bgCtx.globalAlpha = reveal * tw * 0.8;
-          bgCtx.drawImage(glowSprite(rgb), P[i][0] - sz / 2, P[i][1] - sz / 2, sz, sz);
-          bgCtx.globalAlpha = reveal * tw;
-          bgCtx.fillStyle = '#f4f8ff';
-          bgCtx.beginPath(); bgCtx.arc(P[i][0], P[i][1], 0.9 + m * 0.55, 0, 6.2832); bgCtx.fill();
+        cn.pts.forEach(pt => {
+          bgCtx.fillStyle = '#e8f1ff';
+          bgCtx.beginPath(); bgCtx.arc(ox + pt[0] * sc, oy + pt[1] * sc, 1.3, 0, 6.2832); bgCtx.fill();
         });
-        bgCtx.globalCompositeOperation = 'source-over';
-        bgCtx.globalAlpha = reveal * 0.3;
+        bgCtx.globalAlpha = reveal * 0.28;
         bgCtx.fillStyle = 'rgb(150,185,255)';
         bgCtx.font = '500 9px "JetBrains Mono", monospace';
         bgCtx.fillText(cn.name.toUpperCase(), ox, oy + sc * 1.02 + 16);
+        bgCtx.globalAlpha = 1;
       });
-      bgCtx.globalAlpha = 1;
-    }
-
-    let cosmosQuality = 2, cosmosSlow = 0, cosmosEma = 16;
-    function cosmosGovern(rawMs) {
-      if (rawMs <= 0 || rawMs > 250) return;
-      cosmosEma += (rawMs - cosmosEma) * 0.08;
-      cosmosSlow = cosmosEma > 36 ? cosmosSlow + 1 : Math.max(0, cosmosSlow - 2);
-      if (cosmosSlow > 90 && cosmosQuality > 0) {
-        cosmosQuality--; cosmosSlow = 0; cosmosEma = 16;
-        sizeCosmos();
-      }
     }
 
     function sizeCosmos() {
-      const prevW = cvW, prevH = cvH;
       cvW = window.innerWidth; cvH = window.innerHeight;
-      cvDpr = cosmosQuality >= 2 ? Math.min(window.devicePixelRatio || 1, 2) : 1;
-      bgCanvas.width = Math.round(cvW * cvDpr);
-      bgCanvas.height = Math.round(cvH * cvDpr);
-      if (!nebulaLayer || Math.abs(cvW - prevW) > 0 || Math.abs(cvH - prevH) > 160) buildNebula();
+      cvDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      bgCanvas.width = Math.max(1, Math.round(cvW * cvDpr));
+      bgCanvas.height = Math.max(1, Math.round(cvH * cvDpr));
+      buildNebula();
     }
 
-    let cosmosT0 = performance.now(), cosmosLast = cosmosT0;
+    let cosmosT0 = performance.now(), cosmosLast = cosmosT0, rafId = 0;
     function drawCosmos(now) {
+      if (!visible) return;
       const t = (now - cosmosT0) / 1000;
       const dt = Math.min(0.05, (now - cosmosLast) / 1000);
-      cosmosGovern(now - cosmosLast);
       cosmosLast = now;
       scrollSmooth += (scrollTarget - scrollSmooth) * Math.min(1, dt * 6);
       pointerSmooth += (pointerX - pointerSmooth) * Math.min(1, dt * 3);
 
       const ctx = bgCtx;
       ctx.setTransform(cvDpr, 0, 0, cvDpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, cvW, cvH);
 
-      const dx = REDUCED_MOTION ? 0 : Math.sin(t * 0.03) * 14, dy = REDUCED_MOTION ? 0 : Math.cos(t * 0.025) * 10;
-      ctx.drawImage(nebulaLayer, -20 + dx - pointerSmooth * 6, -20 + dy - scrollSmooth * 0.02, cvW + 40, cvH + 40);
+      if (nebulaLayer) ctx.drawImage(nebulaLayer, -16 - pointerSmooth * 5, -16 - scrollSmooth * 0.02, cvW + 32, cvH + 32);
 
-      const narrow = cvW < 720;
-      const gSize = Math.min(cvW, cvH) * (narrow ? 0.95 : 0.78);
-      ctx.save();
-      ctx.translate(cvW * (narrow ? 0.78 : 0.82) - pointerSmooth * 10, cvH * 0.2 - scrollSmooth * 0.03);
-      ctx.rotate(-0.55); ctx.scale(1, 0.46);
-      ctx.rotate(REDUCED_MOTION ? 0.6 : t * 0.01);
-      ctx.globalAlpha = 0.88;
-      ctx.drawImage(galaxySprite, -gSize / 2, -gSize / 2, gSize, gSize);
-      ctx.restore();
+      if (galaxySprite) {
+        const gSize = Math.min(cvW, cvH) * 0.72;
+        ctx.save();
+        ctx.translate(cvW * 0.82 - pointerSmooth * 8, cvH * 0.2 - scrollSmooth * 0.03);
+        ctx.rotate(-0.55); ctx.scale(1, 0.46);
+        ctx.rotate(REDUCED_MOTION ? 0.6 : t * 0.008);
+        ctx.globalAlpha = 0.8;
+        ctx.drawImage(galaxySprite, -gSize / 2, -gSize / 2, gSize, gSize);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
 
-      ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < cosmosStars.length; i++) {
-        const s = cosmosStars[i], f = 0.015 + s.depth * 0.1;
-        let x = s.nx * cvW - pointerSmooth * f * 60;
-        let y = s.ny * cvH - scrollSmooth * f;
-        x = ((x % cvW) + cvW) % cvW; y = ((y % cvH) + cvH) % cvH;
-        const a = s.a * (REDUCED_MOTION ? 1 : 0.68 + 0.32 * Math.sin(t * s.tw + s.ph));
-        if (s.glow && cosmosQuality > 0) {
-          const sz = 14 + s.depth * 16;
-          ctx.globalAlpha = a * 0.85;
+        const s = cosmosStars[i], f = 0.015 + s.depth * 0.08;
+        const x = (((s.nx * cvW - pointerSmooth * f * 50) % cvW) + cvW) % cvW;
+        const y = (((s.ny * cvH - scrollSmooth * f) % cvH) + cvH) % cvH;
+        const a = s.a * (REDUCED_MOTION ? 1 : 0.72 + 0.28 * Math.sin(t * s.tw + s.ph));
+        if (s.glow) {
+          const sz = 16;
+          ctx.globalAlpha = a * 0.75;
           ctx.drawImage(glowSprite(s.tint), x - sz / 2, y - sz / 2, sz, sz);
         }
-        ctx.globalAlpha = Math.min(1, a * 1.1);
+        ctx.globalAlpha = Math.min(1, a);
         ctx.fillStyle = s.fill;
-        if (s.r > 1) { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.2832); ctx.fill(); }
-        else ctx.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2);
+        ctx.fillRect(x, y, s.r * 1.4, s.r * 1.4);
       }
       ctx.globalAlpha = 1;
 
       drawConstellations(t);
-      ctx.globalCompositeOperation = 'lighter';
-      drawShootingStar(t, dt);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-
       if (!bgCanvas.classList.contains('ready')) bgCanvas.classList.add('ready');
-      if (!REDUCED_MOTION) requestAnimationFrame(drawCosmos);
+      if (!REDUCED_MOTION && visible) rafId = requestAnimationFrame(drawCosmos);
     }
 
     buildStars();
     buildGalaxy();
     sizeCosmos();
-    if (REDUCED_MOTION) cosmosT0 -= 8000;
-    requestAnimationFrame(drawCosmos);
+    rafId = requestAnimationFrame(drawCosmos);
 
-    let cosmosResizeTimer = null;
+    document.addEventListener('visibilitychange', () => {
+      visible = !document.hidden;
+      cancelAnimationFrame(rafId);
+      if (visible && !REDUCED_MOTION) {
+        cosmosLast = performance.now();
+        rafId = requestAnimationFrame(drawCosmos);
+      }
+    });
+
+    let resizeTimer = null;
     window.addEventListener('resize', () => {
-      clearTimeout(cosmosResizeTimer);
-      cosmosResizeTimer = setTimeout(() => { sizeCosmos(); if (REDUCED_MOTION) requestAnimationFrame(drawCosmos); }, 120);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        sizeCosmos();
+        if (REDUCED_MOTION || !visible) requestAnimationFrame(drawCosmos);
+      }, 150);
     });
     window.addEventListener('scroll', () => { scrollTarget = window.scrollY || 0; }, { passive: true });
+    window.addEventListener('mousemove', e => { pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2; }, { passive: true });
   } catch (e) { console.warn('[cosmos]', e); }
 })();
 </script>
@@ -1166,16 +1343,24 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isV4 = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s || '');
   const isV6 = s => typeof s === 'string' && s.includes(':') && /^[0-9a-f:.]+$/i.test(s);
   const isIp = s => isV4(s) || isV6(s);
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN; };
-  const setChip = (el, kind, text) => { el.className = 'chip ' + kind; el.textContent = text; };
+  const setChip = (el, kind, text) => { if (!el) return; el.className = 'chip ' + kind; el.textContent = text; };
+  const setDot = (id, kind) => { const d = $(id); if (d) d.className = 'nav-dot ' + kind; };
   const regionRu = cc => { try { return new Intl.DisplayNames(['ru'], { type: 'region' }).of(String(cc).toUpperCase()); } catch (e) { return null; } };
 
-  /* Flags with fallback */
+  const maskAddr = ip => {
+    if (!ip) return '';
+    if (isV4(ip)) { const p = ip.split('.'); return '•••.•••.' + p[2] + '.' + p[3]; }
+    if (isV6(ip)) { const p = ip.split(':'); return '••••:••••::' + p[p.length - 1]; }
+    return '••••••••';
+  };
+
   const FLAG_SRC = [
     cc => 'https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/4x3/' + cc + '.svg',
     cc => 'https://flagcdn.com/' + cc + '.svg',
@@ -1191,8 +1376,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     if (!i || i.tagName !== 'IMG' || !i.classList.contains('flag')) return;
     const n = (+i.dataset.i || 0) + 1, cc = i.dataset.cc || '';
     if (n < FLAG_SRC.length) {
-      i.dataset.i = n;
-      i.src = FLAG_SRC[n](cc);
+      i.dataset.i = n; i.src = FLAG_SRC[n](cc);
     } else {
       const s = document.createElement('span');
       s.textContent = emojiFlag(cc) + ' ';
@@ -1205,14 +1389,9 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     const c = new AbortController(), t = setTimeout(() => c.abort(), o.ms || 6000);
     try {
       const r = await fetch(url, {
-        method: o.method || 'GET',
-        body: o.body,
-        headers: o.headers,
-        mode: o.mode,
-        cache: o.cache,
-        signal: c.signal,
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer'
+        method: o.method || 'GET', body: o.body, headers: o.headers,
+        mode: o.mode, cache: o.cache, signal: c.signal,
+        credentials: 'omit', referrerPolicy: 'no-referrer'
       });
       if (o.mode === 'no-cors') return '';
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1223,15 +1402,105 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
   const why = e => e && e.name === 'AbortError' ? 'таймаут' : (e && e.message === 'Failed to fetch' ? 'недоступен (блокировка/CORS)' : (e && e.message) || 'ошибка');
   const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
 
-  /* ---------- UTC Clock ---------- */
+  /* UTC Clock */
   const clk = $('#utc');
-  const tick = () => { clk.textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
+  const tick = () => { if (clk) clk.textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- IP + Geolocation ---------- */
+  /* Global State */
+  const STATE = {
+    webrtcLeak: false,
+    webrtcLocal: false,
+    dnsLeak: false,
+    dnsThird: false,
+    latMed: null,
+    spdDl: null,
+    spdUl: null,
+    fpHash: '',
+    canvasHash: '',
+    audioHash: ''
+  };
+
+  function syncLeakDot() {
+    if (STATE.webrtcLeak || STATE.dnsLeak) setDot('#nd-leaks', 'bad');
+    else if (STATE.webrtcLocal || STATE.dnsThird) setDot('#nd-leaks', 'warn');
+    else setDot('#nd-leaks', 'ok');
+  }
+
+  function updatePrivacyScore() {
+    let score = 100;
+    const items = [];
+    const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const sysLang = (navigator.language || '').slice(0, 2).toLowerCase();
+    const ipCc = (IPS.cc || '').toLowerCase();
+
+    if (STATE.webrtcLeak) {
+      score -= 35;
+      items.push({ cls: 'bad', text: 'Утечка реального IP через WebRTC' });
+    } else if (STATE.webrtcLocal) {
+      score -= 10;
+      items.push({ cls: 'warn', text: 'WebRTC раскрывает локальный IP' });
+    } else {
+      items.push({ cls: '', text: 'WebRTC защищён (утечек нет)' });
+    }
+
+    if (STATE.dnsLeak) {
+      score -= 30;
+      items.push({ cls: 'bad', text: 'DNS-запросы уходят в другую страну' });
+    } else if (STATE.dnsThird) {
+      score -= 10;
+      items.push({ cls: 'warn', text: 'DNS обрабатывается сторонней сетью' });
+    }
+
+    if (IPS.tz && sysTz && IPS.tz !== sysTz) {
+      score -= 15;
+      items.push({ cls: 'warn', text: 'Часовой пояс браузера ≠ часовому поясу IP' });
+    } else if (IPS.tz) {
+      items.push({ cls: '', text: 'Часовой пояс совпадает с IP' });
+    }
+
+    const LANG_CC = { ru: ['ru', 'by', 'kz'], en: ['us', 'gb', 'ca', 'au', 'nz', 'ie'], de: ['de', 'at', 'ch'], fr: ['fr', 'be', 'ch', 'ca'] };
+    if (ipCc && sysLang && LANG_CC[sysLang] && !LANG_CC[sysLang].includes(ipCc)) {
+      score -= 10;
+      items.push({ cls: 'warn', text: 'Язык браузера (' + sysLang.toUpperCase() + ') не совпадает со страной IP' });
+    }
+
+    if (IPS.typeKind === 'badc') {
+      score -= 15;
+      items.push({ cls: 'warn', text: 'IP определяется как узел Tor' });
+    } else if (IPS.typeKind === 'warnc') {
+      score -= 5;
+      items.push({ cls: 'warn', text: 'IP принадлежит дата-центру / VPN' });
+    }
+
+    if (navigator.webdriver) {
+      score -= 25;
+      items.push({ cls: 'bad', text: 'Обнаружен флаг автоматизации (webdriver)' });
+    }
+
+    score = Math.max(0, Math.min(100, score));
+    const ring = $('#score-ring');
+    const circumference = 238.76;
+    ring.style.strokeDashoffset = circumference - (score / 100) * circumference;
+
+    let color = 'var(--green)', chipKind = 'ok', chipTxt = 'высокий', title = 'Отличная согласованность';
+    if (score < 55) {
+      color = 'var(--red)'; chipKind = 'bad'; chipTxt = 'низкий'; title = 'Обнаружены критичные нестыковки';
+    } else if (score < 85) {
+      color = 'var(--amber)'; chipKind = 'warn'; chipTxt = 'средний'; title = 'Есть заметные следы для трекинга';
+    }
+    ring.style.stroke = color;
+    $('#score-num').textContent = score;
+    $('#score-title').textContent = title;
+    setChip($('#score-chip'), chipKind, chipTxt);
+    $('#score-list').innerHTML = items.slice(0, 4).map(i => '<li class="' + i.cls + '">' + esc(i.text) + '</li>').join('');
+  }
+
+  /* IP + Geolocation */
   const IPS = window.__netipIp = { v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '', isp: '', asn: '', tz: '', lat: null, lon: null, acc: null, net: '', type: '', typeKind: '', typeSub: '', src: [] };
   const ipLog = [];
+  let ipMasked = false;
   const txtIp = t => { t = String(t || '').trim(); return isIp(t) ? t : ((t.match(/^ip=(.+)$/m) || [])[1] || '').trim(); };
 
   const IP_SOURCES = [
@@ -1258,34 +1527,35 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       if (r[k] && !IPS[k]) IPS[k] = String(r[k]).trim();
     }
     if (IPS.lat == null && num(r.lat) != null && num(r.lon) != null) {
-      IPS.lat = num(r.lat);
-      IPS.lon = num(r.lon);
-      IPS.acc = num(r.acc);
+      IPS.lat = num(r.lat); IPS.lon = num(r.lon); IPS.acc = num(r.acc);
     }
     IPS.ip = IPS.v4 || IPS.v6;
     if (!IPS.src.includes(name)) IPS.src.push(name);
     return true;
   }
 
+  $('#mask-ip').addEventListener('click', () => {
+    ipMasked = !ipMasked;
+    const btn = $('#mask-ip');
+    btn.classList.toggle('active', ipMasked);
+    $('#mask-lbl').textContent = ipMasked ? 'Показать' : 'Скрыть';
+    renderIp(true);
+  });
+
   function setCopy(ok) {
     const b = $('#copy-ip'), lbl = $('#copy-label');
     b.classList.toggle('done', ok);
-    lbl.textContent = ok ? 'Скопировано' : 'Скопировать IP';
-    if (ok) setTimeout(() => { b.classList.remove('done'); lbl.textContent = 'Скопировать IP'; }, 1500);
+    lbl.textContent = ok ? 'Готово' : 'Копировать';
+    if (ok) setTimeout(() => { b.classList.remove('done'); lbl.textContent = 'Копировать'; }, 1500);
   }
 
   $('#copy-ip').addEventListener('click', async () => {
-    const ip = IPS.ip;
-    if (!ip) return;
-    try {
-      await navigator.clipboard.writeText(ip);
-      setCopy(true);
-    } catch (e) {
+    if (!IPS.ip) return;
+    try { await navigator.clipboard.writeText(IPS.ip); setCopy(true); }
+    catch (e) {
       try {
-        const t = document.createElement('textarea');
-        t.value = ip; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
-        setCopy(true);
+        const t = document.createElement('textarea'); t.value = IPS.ip; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); setCopy(true);
       } catch (e2) {}
     }
   });
@@ -1293,19 +1563,24 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
   function renderIp(final) {
     const S = IPS, none = !S.ip, ph = final ? '—' : '…', put = (id, v) => { $(id).textContent = v || ph; };
     $('#ip-big').classList.toggle('none', none);
-    $('#ip-main').textContent = S.ip || (final ? 'недоступно' : 'определяем…');
+    const dispIp = S.ip ? (ipMasked ? maskAddr(S.ip) : S.ip) : (final ? 'недоступно' : 'определяем…');
+    $('#ip-main').textContent = dispIp;
     $('#ip-flag').innerHTML = S.cc ? flagEl(S.cc) : '';
     $('#ip6line').classList.toggle('hidden', !(S.v4 && S.v6));
-    $('#ip6').textContent = S.v6;
+    $('#ip6').textContent = ipMasked ? maskAddr(S.v6) : S.v6;
 
     const cname = (S.cc && regionRu(S.cc)) || S.country;
+    const locParts = [cname, S.city].filter(Boolean);
+    $('#sum-loc').textContent = locParts.length ? locParts.join(', ') : ph;
+    $('#sum-isp').textContent = [S.isp, S.asn].filter(Boolean).join(' · ') || ph;
+
     $('#f-country').innerHTML = (S.cc || cname) ? flagEl(S.cc) + esc(cname || S.cc) : ph;
     put('#f-city', S.city);
     put('#f-region', S.region);
-    $('#f-coords').textContent = S.lat != null ? S.lat.toFixed(2) + ', ' + S.lon.toFixed(2) + (S.acc ? ' · ±' + Math.round(S.acc) + ' км' : '') : ph;
+    $('#f-coords').textContent = S.lat != null ? (ipMasked ? '••.••, ••.••' : S.lat.toFixed(2) + ', ' + S.lon.toFixed(2)) + (S.acc ? ' · ±' + Math.round(S.acc) + ' км' : '') : ph;
     put('#f-isp', S.isp);
     put('#f-asn', S.asn);
-    put('#f-net', S.net);
+    put('#f-net', ipMasked && S.net ? '•••.•••.0.0/••' : S.net);
 
     const ty = $('#f-type');
     ty.className = '';
@@ -1321,10 +1596,12 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     put('#f-src', S.src.join(', '));
 
     const chip = $('#ip-chip');
-    if (S.ip && S.cc && (S.isp || S.asn)) setChip(chip, 'ok', 'определён');
-    else if (S.ip) setChip(chip, final ? 'warn' : 'busy', final ? 'частично' : 'определяем…');
-    else setChip(chip, final ? 'bad' : 'busy', final ? 'нет данных' : 'определяем…');
-    $('#ip-log').textContent = ipLog.join('\n');
+    if (S.ip && S.cc && (S.isp || S.asn)) { setChip(chip, 'ok', 'определён'); setDot('#nd-ip', 'ok'); }
+    else if (S.ip) { setChip(chip, final ? 'warn' : 'busy', final ? 'частично' : 'определяем…'); if (final) setDot('#nd-ip', 'warn'); }
+    else { setChip(chip, final ? 'bad' : 'busy', final ? 'нет данных' : 'определяем…'); if (final) setDot('#nd-ip', 'bad'); }
+    $('#ip-log').textContent = ipLog.join('
+');
+    updatePrivacyScore();
   }
 
   async function enrichGeo(ip) {
@@ -1378,8 +1655,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     } catch (e) { ipLog.push('✗ ipapi.is (тип IP) — ' + why(e)); }
   }
 
-  let ipDoneResolve;
-  let ipDone = Promise.resolve();
+  let ipDoneResolve, ipDone = Promise.resolve();
   async function runIp() {
     ipDone = new Promise(r => ipDoneResolve = r);
     Object.assign(IPS, { v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '', isp: '', asn: '', tz: '', lat: null, lon: null, acc: null, net: '', type: '', typeKind: '', typeSub: '', src: [] });
@@ -1413,72 +1689,232 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     ipDoneResolve();
   }
 
-  /* ---------- Latency ---------- */
-  const LAT = [
-    ['Яндекс', 'https://ya.ru/favicon.ico'], ['VK', 'https://vk.com/favicon.ico'],
-    ['Telegram', 'https://telegram.org/favicon.ico'], ['Google', 'https://www.google.com/generate_204'],
-    ['YouTube', 'https://www.youtube.com/favicon.ico'], ['Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace'],
-    ['Mail.ru', 'https://mail.ru/favicon.ico'], ['Дзен', 'https://dzen.ru/favicon.ico'],
-    ['Wikipedia', 'https://www.wikipedia.org/favicon.ico'], ['GitHub', 'https://github.com/favicon.ico'],
-    ['Discord', 'https://discord.com/favicon.ico'], ['ipleak.net', 'https://ipleak.net/favicon.ico'],
+  /* Speedtest */
+  function drawSpeedGraph(points, color) {
+    const c = $('#spd-chart');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    if (points.length < 2) return;
+    const maxV = Math.max(10, ...points) * 1.15;
+    const stepX = W / (points.length - 1);
+
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    points.forEach((v, i) => {
+      const x = i * stepX, y = H - (v / maxV) * (H - 12) - 4;
+      ctx.lineTo(x, y);
+    });
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    const grd = ctx.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, color === 'ul' ? 'rgba(167, 139, 250, 0.35)' : 'rgba(52, 224, 255, 0.35)');
+    grd.addColorStop(1, 'rgba(5, 9, 18, 0)');
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    ctx.beginPath();
+    points.forEach((v, i) => {
+      const x = i * stepX, y = H - (v / maxV) * (H - 12) - 4;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = color === 'ul' ? '#a78bfa' : '#34e0ff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  let spdBusy = false;
+  async function runSpeedtest() {
+    if (spdBusy) return;
+    spdBusy = true;
+    const btn = $('#spd-run'), chip = $('#spd-chip'), note = $('#spd-note');
+    btn.disabled = true; btn.textContent = 'Тестируем…';
+    setChip(chip, 'busy', 'тест канала');
+    $('#spd-dl').innerHTML = '…<span class="sub">Мбит/с</span>';
+    $('#spd-ul').innerHTML = '…<span class="sub">Мбит/с</span>';
+    $('#spd-ping').innerHTML = '…<span class="sub">мс</span>';
+
+    try {
+      const pings = [];
+      for (let i = 0; i < 4; i++) {
+        const t0 = performance.now();
+        await fetch('https://speed.cloudflare.com/__down?bytes=0&_=' + Math.random(), { cache: 'no-store' });
+        pings.push(performance.now() - t0);
+      }
+      const pMed = Math.round(median(pings));
+      $('#spd-ping').innerHTML = pMed + '<span class="sub">мс</span>';
+
+      note.textContent = 'Тест скачивания (Download)…';
+      const dlPoints = [];
+      const sizes = [1000000, 3000000, 6000000, 10000000];
+      let bestDl = 0;
+      for (const sz of sizes) {
+        const t0 = performance.now();
+        const r = await fetch('https://speed.cloudflare.com/__down?bytes=' + sz + '&_=' + Math.random(), { cache: 'no-store' });
+        const buf = await r.arrayBuffer();
+        const dt = (performance.now() - t0) / 1000;
+        const mbps = (buf.byteLength * 8) / (dt * 1e6);
+        dlPoints.push(mbps);
+        bestDl = Math.max(bestDl, mbps);
+        $('#spd-dl').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+        drawSpeedGraph(dlPoints, 'dl');
+        if (dt > 2.5) break;
+      }
+      STATE.spdDl = bestDl.toFixed(1);
+      $('#spd-dl').innerHTML = STATE.spdDl + '<span class="sub">Мбит/с</span>';
+
+      note.textContent = 'Тест отдачи (Upload)…';
+      const ulPoints = [];
+      let bestUl = 0;
+      const ulSizes = [500000, 1500000, 3000000];
+      for (const sz of ulSizes) {
+        const payload = new Uint8Array(sz);
+        const t0 = performance.now();
+        await fetch('https://speed.cloudflare.com/__up', { method: 'POST', body: payload, cache: 'no-store' });
+        const dt = (performance.now() - t0) / 1000;
+        const mbps = (sz * 8) / (dt * 1e6);
+        ulPoints.push(mbps);
+        bestUl = Math.max(bestUl, mbps);
+        $('#spd-ul').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+        drawSpeedGraph(ulPoints, 'ul');
+        if (dt > 2.5) break;
+      }
+      STATE.spdUl = bestUl.toFixed(1);
+      $('#spd-ul').innerHTML = STATE.spdUl + '<span class="sub">Мбит/с</span>';
+
+      setChip(chip, 'ok', 'завершён');
+      note.textContent = 'Замер завершён (до ближайшего узла Cloudflare Edge).';
+    } catch (e) {
+      setChip(chip, 'warn', 'ошибка');
+      note.textContent = 'Не удалось завершить спидтест: ' + why(e);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Замерить заново';
+      spdBusy = false;
+    }
+  }
+  $('#spd-run').addEventListener('click', runSpeedtest);
+
+  /* Latency Matrix */
+  const LAT_RU = [
+    ['Яндекс', 'https://ya.ru/favicon.ico'],
+    ['VK', 'https://vk.com/favicon.ico'],
+    ['Mail.ru', 'https://mail.ru/favicon.ico'],
+    ['Дзен', 'https://dzen.ru/favicon.ico'],
+    ['Госуслуги', 'https://www.gosuslugi.ru/favicon.ico'],
+    ['Ozon', 'https://www.ozon.ru/favicon.ico'],
   ];
+  const LAT_GL = [
+    ['Telegram', 'https://telegram.org/favicon.ico'],
+    ['YouTube', 'https://www.youtube.com/favicon.ico'],
+    ['Discord', 'https://discord.com/favicon.ico'],
+    ['Google', 'https://www.google.com/generate_204'],
+    ['Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace'],
+    ['GitHub', 'https://github.com/favicon.ico'],
+  ];
+
   async function probe(url) {
     const t = performance.now();
-    await http(url + (url.includes('?') ? '&' : '?') + '_=' + Math.random().toString(36).slice(2), { ms: 5000, mode: 'no-cors', cache: 'no-store' });
+    await http(url + (url.includes('?') ? '&' : '?') + '_=' + Math.random().toString(36).slice(2), { ms: 4500, mode: 'no-cors', cache: 'no-store' });
     return performance.now() - t;
   }
+
   async function runLatency() {
-    const val = $('#lat-val'), note = $('#lat-note'), box = $('#lat-targets'), chip = $('#lat-chip');
+    const val = $('#lat-val'), note = $('#lat-note'), chip = $('#lat-chip');
+    const boxRu = $('#lat-targets-ru'), boxGl = $('#lat-targets-gl');
     const st = ['min', 'max', 'jit', 'loss'].map(k => $('#lat-' + k));
-    setChip(chip, 'busy', 'измеряем…'); val.textContent = '…'; note.textContent = '';
+    setChip(chip, 'busy', 'измеряем…');
+    setDot('#nd-speed', '');
+    val.textContent = '…'; note.textContent = '';
     st.forEach(e => { e.textContent = '…'; e.className = ''; });
-    box.innerHTML = LAT.map(([n]) => '<div data-n="' + esc(n) + '"><span>' + esc(n) + '</span><b>…</b></div>').join('');
+
+    const renderGroup = arr => arr.map(([n]) =>
+      '<div class="t-item" data-n="' + esc(n) + '"><span>' + esc(n) + '</span><b>…</b><i class="t-bar"></i></div>'
+    ).join('');
+    boxRu.innerHTML = renderGroup(LAT_RU);
+    boxGl.innerHTML = renderGroup(LAT_GL);
+
+    const all = [
+      ...LAT_RU.map(x => ({ name: x[0], url: x[1], grp: 'ru' })),
+      ...LAT_GL.map(x => ({ name: x[0], url: x[1], grp: 'gl' }))
+    ];
 
     let sent = 0, failed = 0;
     const diffs = [];
-    const res = await Promise.all(LAT.map(async ([name, url]) => {
-      const row = box.querySelector('[data-n="' + CSS.escape(name) + '"]');
-      let med = NaN;
+    const res = await Promise.all(all.map(async item => {
+      const root = item.grp === 'ru' ? boxRu : boxGl;
+      const row = root.querySelector('[data-n="' + CSS.escape(item.name) + '"]');
       const s = [];
       sent++;
       try {
-        await probe(url);
-        for (let i = 0; i < 4; i++) {
+        await probe(item.url);
+        for (let i = 0; i < 3; i++) {
           sent++;
-          try { s.push(await probe(url)); } catch (e) { failed++; }
+          try { s.push(await probe(item.url)); } catch (e) { failed++; }
         }
       } catch (e) { failed++; }
-      med = median(s);
+      const med = median(s);
       for (let i = 1; i < s.length; i++) diffs.push(Math.abs(s[i] - s[i - 1]));
+
       if (row) {
-        row.className = isNaN(med) ? 'no' : 'ok';
-        row.querySelector('b').textContent = isNaN(med) ? 'нет ответа' : Math.round(med) + ' мс';
+        const bar = row.querySelector('.t-bar');
+        if (isNaN(med)) {
+          row.className = 't-item no';
+          row.querySelector('b').textContent = 'нет ответа';
+          if (bar) bar.style.width = '0%';
+        } else {
+          const r = Math.round(med);
+          const cls = r < 90 ? 'ok' : (r < 220 ? 'warn' : 'slow');
+          row.className = 't-item ' + cls;
+          row.querySelector('b').textContent = r + ' мс';
+          if (bar) bar.style.width = Math.min(100, Math.max(8, (r / 300) * 100)) + '%';
+        }
       }
-      return { name, med };
+      return { ...item, med };
     }));
 
-    const okr = res.filter(r => !isNaN(r.med)), loss = sent ? failed / sent * 100 : 0;
+    const okr = res.filter(r => !isNaN(r.med));
+    const loss = sent ? failed / sent * 100 : 0;
     $('#lat-loss').textContent = loss.toFixed(loss && loss < 10 ? 1 : 0) + ' %';
     $('#lat-loss').className = loss === 0 ? 'good' : loss < 20 ? 'warnc' : 'badc';
 
     if (!okr.length) {
+      STATE.latMed = null;
       val.textContent = '—';
       ['min', 'max', 'jit'].forEach(k => { $('#lat-' + k).textContent = '—'; });
       setChip(chip, 'bad', 'нет ответа');
+      setDot('#nd-speed', 'bad');
       note.textContent = 'Ни один из ' + res.length + ' узлов не ответил.';
       return;
     }
+
     const meds = okr.map(r => r.med);
-    val.textContent = Math.round(median(meds));
+    const totalMed = Math.round(median(meds));
+    STATE.latMed = totalMed;
+    val.textContent = totalMed;
     $('#lat-min').textContent = Math.round(Math.min(...meds)) + ' мс';
     $('#lat-max').textContent = Math.round(Math.max(...meds)) + ' мс';
     const jit = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
     $('#lat-jit').textContent = jit.toFixed(1) + ' мс';
-    setChip(chip, okr.length === res.length ? 'ok' : 'warn', okr.length === res.length ? 'в сети' : okr.length + ' из ' + res.length);
-    note.textContent = 'Медиана по ' + okr.length + ' узлам (5 запросов на каждый).' + (okr.length < res.length ? ' Не ответили: ' + res.filter(r => isNaN(r.med)).map(r => r.name).join(', ') + '.' : '');
+
+    const downGl = res.filter(r => r.grp === 'gl' && isNaN(r.med)).map(r => r.name);
+    const downRu = res.filter(r => r.grp === 'ru' && isNaN(r.med)).map(r => r.name);
+
+    if (okr.length === res.length) {
+      setChip(chip, 'ok', 'все узлы ок');
+      setDot('#nd-speed', 'ok');
+    } else {
+      setChip(chip, 'warn', okr.length + ' из ' + res.length);
+      setDot('#nd-speed', 'warn');
+    }
+
+    let summary = 'Медиана по ' + okr.length + ' узлам (4 замера на каждый).';
+    if (downGl.length) summary += ' Недоступны зарубежные: ' + downGl.join(', ') + '.';
+    if (downRu.length) summary += ' Недоступны РФ: ' + downRu.join(', ') + '.';
+    note.textContent = summary;
   }
 
-  /* ---------- Connection ---------- */
+  /* Connection Timing */
   const ms = v => (v == null || !isFinite(v) || v < 0) ? '—' : (v < 1 ? '< 1 мс' : Math.round(v) + ' мс');
   async function runConn() {
     const chip = $('#conn-chip'), n = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -1525,10 +1961,9 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     }
   }
 
-  /* ---------- WebRTC ---------- */
+  /* WebRTC */
   const STUN_IPS = [];
-  let stunResolve;
-  let stunReady = new Promise(r => stunResolve = r);
+  let stunResolve, stunReady = new Promise(r => stunResolve = r);
   const isPriv4 = a => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(a);
   const isLocal6 = a => /^(fe80|fc|fd)/i.test(a);
 
@@ -1555,6 +1990,9 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
   async function runWebrtc() {
     stunReady = new Promise(r => stunResolve = r);
     STUN_IPS.length = 0;
+    STATE.webrtcLeak = false;
+    STATE.webrtcLocal = false;
+
     const chip = $('#rtc-chip'), V = $('#rtc-verdict');
     const say = (k, t, p) => { V.className = 'verdict ' + k; $('#rtc-vt').textContent = t; $('#rtc-vp').textContent = p; };
     setChip(chip, 'busy', 'проверяем…');
@@ -1568,10 +2006,12 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       setChip(chip, 'ok', 'отключён');
       say('ok', 'Утечек через WebRTC нет', 'В этом браузере WebRTC отключён — раскрыть адрес через него невозможно.');
       stunResolve();
+      syncLeakDot();
+      updatePrivacyScore();
       return;
     }
 
-    const cands = await gather(6000);
+    const cands = await gather(5000);
     const uniq = a => [...new Set(a)];
     const mdns = uniq(cands.filter(c => /\.local$/i.test(c.addr)).map(c => c.addr));
     const locals = uniq(cands.filter(c => !/\.local$/i.test(c.addr) && (isPriv4(c.addr) || isLocal6(c.addr))).map(c => c.addr));
@@ -1579,30 +2019,34 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     pubs.forEach(a => STUN_IPS.push(a));
     stunResolve();
 
-    await Promise.race([ipDone, sleep(15000)]);
-    $('#rtc-local').innerHTML = locals.length ? locals.map(esc).join('<br>') : (mdns.length ? 'скрыты (mDNS)<span class="sub">виден только анонимный адрес</span>' : 'не обнаружены');
+    await Promise.race([ipDone, sleep(12000)]);
+    $('#rtc-local').innerHTML = locals.length ? locals.map(a => esc(ipMasked ? maskAddr(a) : a)).join('<br>') : (mdns.length ? 'скрыты (mDNS)<span class="sub">виден только анонимный адрес</span>' : 'не обнаружены');
     const known = [IPS.v4, IPS.v6].filter(Boolean), mism = [];
     $('#rtc-pub').innerHTML = pubs.length
       ? pubs.map(a => {
           const m = known.includes(a);
           if (known.length && !m) mism.push(a);
-          return esc(a) + (known.length ? '<span class="tag ' + (m ? 'ok' : 'bad') + '">' + (m ? '= IP сайта' : '≠ IP сайта') + '</span>' : '');
+          return esc(ipMasked ? maskAddr(a) : a) + (known.length ? '<span class="tag ' + (m ? 'ok' : 'bad') + '">' + (m ? '= IP сайта' : '≠ IP сайта') + '</span>' : '');
         }).join('<br>')
       : 'не обнаружены<span class="sub">STUN недоступен или WebRTC ограничен</span>';
 
     if (mism.length) {
+      STATE.webrtcLeak = true;
       setChip(chip, 'bad', 'утечка ip');
       say('bad', 'WebRTC выдаёт другой IP', 'Через WebRTC виден ' + mism.join(', ') + ', а сайты видят ' + known.join(' / ') + '. При VPN это утечка настоящего адреса.');
     } else if (locals.length) {
+      STATE.webrtcLocal = true;
       setChip(chip, 'warn', 'локальный ip');
       say('warn', 'Локальный IP раскрыт', 'Браузер отдал локальный IP через ICE-кандидат. Публичный адрес ' + (pubs.length ? 'совпадает с IP сайта.' : 'не виден.'));
     } else {
       setChip(chip, 'ok', 'утечек нет');
       say('ok', 'Утечек через WebRTC нет', (mdns.length ? 'Локальный адрес скрыт (mDNS). ' : '') + (pubs.length ? 'Публичный адрес совпадает с IP сайта.' : 'Публичный адрес через STUN не передаётся.'));
     }
+    syncLeakDot();
+    updatePrivacyScore();
   }
 
-  /* ---------- DNS Leak Test ---------- */
+  /* DNS Leak Test */
   function initDnsBlock(root) {
     const el = {
       run: $('#dx-run', root), chip: $('#dx-chip', root), bar: $('#dx-bar', root),
@@ -1617,7 +2061,8 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 
     function log(ok, msg) {
       lines.push('[' + ((performance.now() - T0) / 1000).toFixed(1) + 'с] ' + (ok === true ? '✓ ' : ok === false ? '✗ ' : '· ') + msg);
-      el.log.textContent = lines.join('\n');
+      el.log.textContent = lines.join('
+');
     }
     const bust = u => u + (u.includes('?') ? '&' : '?') + '_=' + Date.now();
     const randId = n => Array.from({ length: n }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
@@ -1627,7 +2072,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         await http('https://' + host + '/', { ms: 6000, mode: 'no-cors' });
         return host + ': сервер доступен, но блокирует чтение ответа (CORS)';
       } catch (e) {
-        return host + ': недоступен из вашей сети (блокировка, фильтр или нет связи)';
+        return host + ': недоступен из вашей сети';
       }
     }
 
@@ -1665,11 +2110,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         const a = r && r.data && r.data.asns && r.data.asns[0];
         if (a && !out.asn) out.asn = 'AS' + a.asn + ' ' + (a.holder || '');
       } catch (e) {}
-      try {
-        const g = await jget('https://stat.ripe.net/data/geoloc/data.json?resource=' + encodeURIComponent(ip), 7000);
-        const l = g && g.data && g.data.locations && g.data.locations[0];
-        if (l && !out.country) out.country = l.country || '';
-      } catch (e) {}
       return out;
     }
 
@@ -1681,322 +2121,474 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         if (typeof j === 'string' && isIp(j)) return j;
         if (j && typeof j.ip === 'string' && isIp(j.ip)) return j.ip;
       } catch (e) {}
-      const m = txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+      const m = txt.match(/(?:\d{1,3}\.){3}\d{1,3}/);
       return m && isIp(m[0]) ? m[0] : null;
     }
 
     async function ipleak() {
       setStep(0, 'run', 'ipleak.net'); log(null, 'Сервис: ipleak.net');
-      const N = 16, ips = {};
+      const N = 12, ips = {};
       let okc = 0, done = 0;
       setStep(0, 'ok', N + ' уникальных имён'); setStep(1, 'run', '0 / ' + N); progress(30);
       await Promise.all(Array.from({ length: N }, async () => {
         try {
-          const txt = await http('https://' + randId(40) + '.ipleak.net/dnsdetect/', { ms: 9000 });
+          const txt = await http('https://' + randId(36) + '.ipleak.net/dnsdetect/', { ms: 8500 });
           okc++;
           const ip = pickIp(txt);
           if (ip) ips[ip] = (ips[ip] || 0) + 1;
         } catch (e) {}
-        done++; setStep(1, 'run', done + ' / ' + N); progress(30 + Math.round(done / N * 45));
+        done++; setStep(1, 'run', done + ' / ' + N); progress(30 + Math.round(done / N * 40));
       }));
-      log(okc > 0, 'ipleak.net ответил на ' + okc + ' из ' + N + ' запросов');
-      if (!okc) { log(false, await diagnose('ipleak.net')); throw new Error('нет ответа'); }
-      const list = Object.keys(ips);
-      if (!list.length) throw new Error('в ответах нет IP-адресов');
-      setStep(1, 'ok', okc + ' запросов'); setStep(2, 'run', 'геолокация резолверов'); progress(82);
-      const resolvers = await Promise.all(list.map(enrich));
-      log(true, 'найдено резолверов: ' + resolvers.length);
-      return { provider: 'ipleak.net', clients: [], resolvers, conclusion: '' };
+      log(okc > 0, 'Ответило ' + okc + ' из ' + N + ' запросов');
+      if (!okc) throw new Error(await diagnose('ipleak.net'));
+      setStep(1, 'ok', okc + ' из ' + N);
+      const list = Object.keys(ips).sort((a, b) => ips[b] - ips[a]);
+      if (!list.length) throw new Error('ipleak.net: не вернул IP резолверов');
+      return { src: 'ipleak.net', list, counts: ips };
     }
 
-    async function bashWs() {
+    async function bashws() {
       setStep(0, 'run', 'bash.ws'); log(null, 'Сервис: bash.ws');
-      let id;
-      try { id = (await http(bust('https://bash.ws/id'), { ms: 4500 })).trim(); log(true, 'bash.ws/id → ' + id); }
-      catch (e) { log(false, 'bash.ws/id: ' + why(e)); log(false, await diagnose('bash.ws')); throw e; }
-      if (!/^[A-Za-z0-9-]{3,64}$/.test(id)) throw new Error('bad id');
-      await Promise.allSettled(['ipv4', 'ipv6'].map(f => http(bust('https://' + f + '.bash.ws/myip/test/' + id), { ms: 5000 })));
-      setStep(0, 'ok', 'id ' + id); setStep(1, 'run', '0 / 30'); progress(20);
-      const urls = Array.from({ length: 30 }, (_, k) => 'https://' + (k + 1) + '.' + id + '.bash.ws/img.png');
-      const n = await lookups(urls, 9000, (a, t) => { setStep(1, 'run', a + ' / ' + t); progress(20 + Math.round(a / t * 55)); });
-      log(n >= 25, 'DNS-запросов выполнено: ' + n + ' из 30');
-      if (n < 5) throw new Error('lookups failed');
-      setStep(1, 'ok', n + ' запросов'); setStep(2, 'run', ''); progress(82);
-      let recs = null, last = -1;
-      for (let i = 0; i < 4; i++) {
-        let txt;
-        try { txt = await http(bust('https://bash.ws/dnsleak/test/' + id + '?json=2'), { ms: 10000 }); }
-        catch (e) { txt = await http(bust('https://bash.ws/dnsleak/test/' + id + '?json'), { ms: 10000 }); }
-        const r = JSON.parse(txt);
-        if (!Array.isArray(r) || r.some(x => x && x.type === 'error')) throw new Error('bad result');
-        recs = r;
-        const cnt = r.filter(x => x && x.type === 'dns').length;
-        if (cnt > 0 && cnt === last) break;
-        last = cnt; await sleep(1600);
+      const tok = ((await jget(bust('https://bash.ws/dnsleak/testnew'), 6000)) || {}).token;
+      if (!tok) throw new Error('bash.ws: не вернул токен сессии');
+      setStep(0, 'ok', 'сессия создана'); setStep(1, 'run', '0 / 12'); progress(30);
+      const N = 12, urls = Array.from({ length: N }, (_, i) => 'https://' + i + '-' + tok + '.bash.ws/');
+      const n = await lookups(urls, 9000, (d, t) => { setStep(1, 'run', d + ' / ' + t); progress(30 + Math.round(d / t * 40)); });
+      log(n > 0, 'Отправлено ' + n + ' из ' + N + ' запросов');
+      if (!n) throw new Error(await diagnose('bash.ws'));
+      setStep(1, 'ok', n + ' / ' + N); setStep(2, 'run', 'запрос отчёта'); progress(78);
+      for (let i = 0; i < 6; i++) {
+        await sleep(i === 0 ? 500 : 800);
+        const rows = await jget(bust('https://bash.ws/dnsleak/test/' + tok), 6000).catch(() => null);
+        if (!Array.isArray(rows)) continue;
+        const dns = rows.filter(r => r && r.type === 'dns' && isIp(r.ip));
+        if (dns.length) {
+          const ips = {}, info = {};
+          dns.forEach(r => {
+            ips[r.ip] = (ips[r.ip] || 0) + 1;
+            info[r.ip] = { country: r.country_code || '', country_name: r.country_name || '', asn: r.asn || '' };
+          });
+          return { src: 'bash.ws', list: Object.keys(ips), counts: ips, info };
+        }
       }
-      const clients = recs.filter(r => r && r.type === 'ip' && isIp(r.ip));
-      const seen = {}, resolvers = [];
-      recs.forEach(r => { if (r && r.type === 'dns' && isIp(r.ip) && !seen[r.ip]) { seen[r.ip] = 1; resolvers.push({ ip: r.ip, country: r.country, country_name: r.country_name, asn: r.asn }); } });
-      const c = recs.find(r => r && r.type === 'conclusion');
-      return { provider: 'bash.ws', clients, resolvers, conclusion: c ? String(c.ip || c.text || '') : '' };
+      throw new Error('bash.ws: резолверы не зафиксированы');
     }
 
     async function dnsleaktest() {
       setStep(0, 'run', 'dnsleaktest.com'); log(null, 'Сервис: dnsleaktest.com');
-      const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
-      const ids = Array.from({ length: 12 }, uuid);
-      try {
-        await http('https://www.dnsleaktest.com/api/v1/identifiers', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ identifiers: ids }), ms: 6000 });
-      } catch (e) { log(false, 'identifiers: ' + why(e)); log(false, await diagnose('www.dnsleaktest.com')); throw e; }
-      setStep(0, 'ok', '12 идентификаторов'); setStep(1, 'run', '0 / 12'); progress(30);
-      const n = await lookups(ids.map(id => 'https://' + id + '.test.dnsleaktest.com/'), 9000, (a, t) => { setStep(1, 'run', a + ' / ' + t); progress(30 + Math.round(a / t * 45)); });
-      setStep(1, 'ok', n + ' запросов'); setStep(2, 'run', ''); progress(82);
-      const arr = JSON.parse(await http('https://www.dnsleaktest.com/api/v1/servers-for-result', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ queries: ids }), ms: 10000 }));
-      if (!Array.isArray(arr)) throw new Error('bad result');
-      const resolvers = arr.filter(x => x && isIp(x.ip_address)).map(x => ({ ip: x.ip_address, country: /^[A-Za-z]{2}$/.test(x.country || '') ? x.country : '', country_name: x.country || '', asn: x.isp || '' }));
-      return { provider: 'dnsleaktest.com', clients: [], resolvers, conclusion: '' };
-    }
-
-    const parseAsn = a => { const m = /(?:AS)?\s*(\d{1,10})\s*(.*)$/i.exec(String(a || '').trim()); return m ? { num: m[1], org: m[2].trim() } : { num: '', org: String(a || '').trim() }; };
-    const PUBLIC_DNS = /google|cloudflare|quad9|opendns|cisco|yandex|adguard|nextdns|mullvad|cleanbrowsing|dns\.sb|comodo|neustar|verisign|level ?3|control ?d|alidns|alibaba/i;
-    const PUBLIC_ASN = { '15169': 1, '13335': 1, '19281': 1, '36692': 1, '13238': 1, '212772': 1, '39351': 1 };
-    const GENERIC = /^(ltd|llc|inc|corp|gmbh|company|telecom|telecommunications|communications|network|networks|internet|services|group|pjsc|ojsc|jsc|cjsc|ooo|llp|limited|the|and|data|center|centre|hosting|cloud|online|broadband|mobile)$/i;
-    const tokens = s => { const o = {}; String(s || '').toLowerCase().split(/[^a-zа-я0-9]+/i).forEach(w => { if (w.length >= 4 && !GENERIC.test(w)) o[w] = 1; }); return o; };
-    const shareToken = (a, b) => { const A = tokens(a), B = tokens(b); for (const t in B) if (A[t]) return true; return false; };
-
-    let ownCache = null;
-    async function ownCtx() {
-      if (ownCache) return ownCache;
-      const s = window.__netipIp;
-      if (s && (s.asn || s.isp)) { const a = parseAsn(s.asn); return (ownCache = { cc: s.cc || '', countryName: s.country || '', asnNum: a.num, org: s.isp || a.org, ip: s.v4 || s.ip || '' }); }
-      try { const d = await jget('https://ipwho.is/', 6000); if (d && d.ip) return (ownCache = { cc: d.country_code || '', countryName: d.country || '', asnNum: d.connection && d.connection.asn ? String(d.connection.asn) : '', org: d.connection && (d.connection.isp || d.connection.org) || '', ip: d.ip }); } catch (e) {}
-      return { cc: '', countryName: '', asnNum: '', org: '', ip: '' };
-    }
-    function clientCtx(clients) {
-      const rec = clients.find(r => isV4(r.ip)) || clients[0];
-      if (rec) { const a = parseAsn(rec.asn); return { cc: /^[A-Za-z]{2}$/.test(rec.country || '') ? rec.country : '', countryName: rec.country_name || '', asnNum: a.num, org: a.org, ip: rec.ip }; }
-      return ownCache || { cc: '', countryName: '', asnNum: '', org: '', ip: '' };
-    }
-    function classify(res, c) {
-      const a = parseAsn(res.asn), cc = (/^[A-Za-z]{2}$/.test(res.country || '') ? res.country : '').toUpperCase(), ccC = (c.cc || '').toUpperCase();
-      if (PUBLIC_ASN[a.num] || PUBLIC_DNS.test(a.org)) return { kind: 'public', label: 'публичный DNS', cls: '' };
-      if (c.asnNum && a.num && c.asnNum === a.num) return { kind: 'own', label: 'ваша сеть', cls: 'ok' };
-      if (shareToken(a.org, c.org) && (!cc || !ccC || cc === ccC)) return { kind: 'own', label: 'ваша сеть', cls: 'ok' };
-      const same = (cc && ccC) ? cc === ccC : (res.country_name && c.countryName ? res.country_name === c.countryName : null);
-      if (same === false) return { kind: 'foreign', label: 'другая страна', cls: 'bad' };
-      return { kind: 'third', label: 'другая сеть', cls: 'warn' };
-    }
-
-    function render(t) {
-      progress(100); setStep(2, 'ok', 'резолверов: ' + t.resolvers.length);
-      const ctx = clientCtx(t.clients);
-      const rows = t.resolvers.map(r => ({ r, c: classify(r, ctx) }));
-      el.list.innerHTML = rows.map(x => {
-        const r = x.r, c = x.c, a = parseAsn(r.asn), cc = /^[A-Za-z]{2}$/.test(r.country || '') ? r.country : '', nm = (cc && regionRu(cc)) || r.country_name || '';
-        return '<li><div class="dx-ip">' + esc(r.ip) + '</div><div class="dx-meta">' + flagEl(cc) + esc([nm, a.org, a.num ? 'AS' + a.num : ''].filter(Boolean).join(' · ')) + '</div><span class="chip ' + c.cls + '">' + esc(c.label) + '</span></li>';
-      }).join('');
-
-      const by = k => rows.filter(x => x.c.kind === k);
-      const foreign = by('foreign'), third = by('third'), pub = by('public');
-      const where = arr => arr.map(x => x.r.ip + ' (' + [((/^[A-Za-z]{2}$/.test(x.r.country || '') && regionRu(x.r.country)) || x.r.country_name), parseAsn(x.r.asn).org].filter(Boolean).join(', ') + ')').join('; ');
-      const yours = ctx.ip ? ' Ваш IP: ' + ctx.ip + (ctx.org ? ' (' + ctx.org + ')' : '') + '.' : '';
-      let kind, chip, title, text;
-
-      if (!rows.length) {
-        kind = 'warn'; chip = 'не найдены'; title = 'Резолверы не определены';
-        text = 'Ответы могли закэшироваться или запросы блокируются сетью/расширением.';
-      } else if (foreign.length) {
-        kind = 'bad'; chip = 'утечка dns'; title = 'Возможна утечка DNS';
-        text = 'Запросы идут через DNS другой страны: ' + where(foreign) + '.' + yours + ' Включите защиту от DNS-утечек в VPN.';
-      } else if (third.length) {
-        kind = 'warn'; chip = 'другая сеть'; title = 'DNS обрабатывает другая сеть';
-        text = 'Резолверы принадлежат сторонней сети: ' + where(third) + '.' + yours;
-      } else {
-        kind = 'ok'; chip = 'утечек нет'; title = 'Утечки DNS не обнаружено';
-        text = (rows.length - pub.length ? 'Запросы обрабатываются резолверами вашей сети. ' : '') + (pub.length ? 'Используется публичный DNS (' + pub.map(x => x.r.ip).join(', ') + '). ' : '') + yours;
-      }
-      setChip(el.chip, kind, chip);
-      el.verdict.className = 'verdict ' + kind; el.verdict.hidden = false;
-      el.vt.textContent = title; el.vp.textContent = text;
-      el.foot.hidden = false;
-      el.foot.textContent = 'Источник: ' + t.provider + '.' + (t.conclusion ? ' Вердикт bash.ws: «' + t.conclusion + '».' : '');
-    }
-
-    let running = false;
-    async function run() {
-      if (running) return;
-      running = true; T0 = performance.now(); lines.length = 0; el.log.textContent = '';
-      el.run.disabled = true; el.run.textContent = 'Идёт тест DNS…';
-      el.verdict.hidden = true; el.foot.hidden = true; el.list.innerHTML = ''; el.details.hidden = false; el.details.open = false;
-      el.steps.hidden = false; el.bar.hidden = false; progress(4);
-      stepEls.forEach((_, i) => setStep(i, 'wait', ''));
-      setChip(el.chip, 'busy', 'идёт тест');
-
-      let result = null;
-      const failed = [], list = [['ipleak.net', ipleak], ['bash.ws', bashWs], ['dnsleaktest.com', dnsleaktest]];
-      for (let i = 0; i < list.length; i++) {
-        try { result = await list[i][1](); if (result) break; }
-        catch (e) {
-          failed.push(list[i][0]);
-          log(false, list[i][0] + ' не сработал (' + why(e) + ')');
-          stepEls.forEach((s, k) => { if (s.dataset.st === 'run') setStep(k, 'fail', list[i][0] + ': ' + why(e)); });
-          await sleep(500);
-          stepEls.forEach((_, k) => setStep(k, 'wait', ''));
-          progress(8);
+      const id = randId(24);
+      setStep(0, 'ok', 'сессия создана'); setStep(1, 'run', '0 / 12'); progress(30);
+      const N = 12, urls = Array.from({ length: N }, (_, i) => 'https://' + i + '-' + id + '.dnsleaktest.com/test');
+      const n = await lookups(urls, 9000, (d, t) => { setStep(1, 'run', d + ' / ' + t); progress(30 + Math.round(d / t * 40)); });
+      log(n > 0, 'Отправлено ' + n + ' из ' + N + ' запросов');
+      if (!n) throw new Error(await diagnose('www.dnsleaktest.com'));
+      setStep(1, 'ok', n + ' / ' + N); setStep(2, 'run', 'запрос отчёта'); progress(78);
+      for (let i = 0; i < 6; i++) {
+        await sleep(i === 0 ? 500 : 800);
+        const data = await jget(bust('https://www.dnsleaktest.com/api/v1/dnsleak/' + id), 6000).catch(() => null);
+        const rows = data && (data.dns || data.results || (Array.isArray(data) ? data : null));
+        if (Array.isArray(rows) && rows.length) {
+          const ips = {}, info = {};
+          rows.forEach(r => {
+            const ip = r.ip || r.Ip;
+            if (!isIp(ip)) return;
+            ips[ip] = (ips[ip] || 0) + 1;
+            info[ip] = { country: r.country || r.country_code || '', country_name: r.country_name || '', asn: [r.asn, r.isp].filter(Boolean).join(' ') };
+          });
+          if (Object.keys(ips).length) return { src: 'dnsleaktest.com', list: Object.keys(ips), counts: ips, info };
         }
       }
-      if (result) {
-        if (!result.clients.length) await ownCtx();
-        render(result);
-      } else {
-        progress(100); setChip(el.chip, 'warn', 'не выполнен');
-        stepEls.forEach((_, k) => setStep(k, 'fail', ''));
-        el.verdict.className = 'verdict warn'; el.verdict.hidden = false;
-        el.vt.textContent = 'Проверка DNS не выполнена';
-        el.vp.textContent = 'Сервисы теста (' + failed.join(', ') + ') недоступны из вашей сети или заблокированы расширением.';
-        el.details.open = true;
-      }
-      el.run.disabled = false; el.run.textContent = 'Запустить тест заново'; running = false;
+      throw new Error('dnsleaktest.com: резолверы не зафиксированы');
     }
+
+    function show(kind, title, text) {
+      el.verdict.hidden = false; el.verdict.className = 'verdict ' + kind;
+      el.vt.textContent = title; el.vp.textContent = text;
+    }
+
+    async function run() {
+      T0 = performance.now(); lines = [];
+      el.run.disabled = true; el.run.textContent = 'Проверяем…';
+      setChip(el.chip, 'busy', 'тест идёт');
+      el.bar.hidden = false; el.steps.hidden = false; el.verdict.hidden = true;
+      el.list.innerHTML = ''; el.foot.hidden = true; el.details.hidden = true; el.log.textContent = '';
+      stepEls.forEach((_, i) => setStep(i, 'wait', '')); progress(8);
+
+      let found;
+      for (const fn of [ipleak, bashws, dnsleaktest]) {
+        try { found = await fn(); break; }
+        catch (e) {
+          const m = (e && e.message) || 'ошибка';
+          log(false, m);
+          const f = stepEls.findIndex(s => s.dataset.st === 'run');
+          setStep(f < 0 ? 2 : f, 'fail', m);
+        }
+      }
+
+      if (!found) {
+        progress(100); setChip(el.chip, 'warn', 'не удалось');
+        el.details.hidden = false;
+        show('warn', 'Не удалось провести тест', 'Ни один внешний сервис проверки DNS не ответил. Откройте «Подробности теста DNS» — там причина.');
+        el.run.disabled = false; el.run.textContent = 'Запустить тест заново';
+        return;
+      }
+
+      setStep(2, 'run', 'определяем страны и сети'); progress(84);
+      const meta = {};
+      await Promise.all(found.list.map(async ip => {
+        meta[ip] = (found.info && found.info[ip]) || { ip };
+        const e = await enrich(ip);
+        meta[ip] = {
+          ip,
+          country: e.country || meta[ip].country || '',
+          country_name: e.country_name || meta[ip].country_name || '',
+          asn: e.asn || meta[ip].asn || ''
+        };
+      }));
+      setStep(2, 'ok', found.list.length + ' резолв.'); progress(100);
+
+      await Promise.race([ipDone, sleep(10000)]);
+      const siteCc = (IPS.cc || '').toUpperCase();
+      const siteAsn = (IPS.asn || '').toUpperCase();
+      const siteIsp = (IPS.isp || '').toLowerCase();
+      const sameNet = m => {
+        const a = (m.asn || '').toLowerCase();
+        if (siteAsn && a.includes(siteAsn.toLowerCase())) return true;
+        if (siteIsp && siteIsp.length > 3 && a.includes(siteIsp)) return true;
+        return false;
+      };
+
+      const foreign = [], otherNet = [];
+      found.list.forEach(ip => {
+        const m = meta[ip] || {}, cc = (m.country || '').toUpperCase();
+        const sameC = !siteCc || !cc || cc === siteCc;
+        const sameN = sameNet(m);
+        if (!sameC) foreign.push(ip);
+        else if (!sameN && (siteAsn || siteIsp)) otherNet.push(ip);
+
+        const li = document.createElement('li');
+        const cName = (cc && regionRu(cc)) || m.country_name || cc || '';
+        const cnt = found.counts[ip] > 1 ? ' · ' + found.counts[ip] + ' зап.' : '';
+        li.innerHTML =
+          '<span class="dx-ip">' + esc(ipMasked ? maskAddr(ip) : ip) + '</span>' +
+          '<span class="dx-meta">' + (cc ? flagEl(cc) : '') + esc([cName, m.asn].filter(Boolean).join(' · ') || 'нет данных') + esc(cnt) + '</span>';
+        const ch = document.createElement('span');
+        if (!sameC) setChip(ch, 'bad', 'другая страна');
+        else if (!sameN && (siteAsn || siteIsp)) setChip(ch, 'warn', 'другая сеть');
+        else setChip(ch, 'ok', 'свой регион');
+        li.appendChild(ch);
+        el.list.appendChild(li);
+      });
+
+      STATE.dnsLeak = foreign.length > 0;
+      STATE.dnsThird = otherNet.length > 0;
+      syncLeakDot();
+      updatePrivacyScore();
+
+      if (foreign.length) {
+        setChip(el.chip, 'bad', 'утечка dns');
+        show('bad', 'DNS-запросы уходят в другую страну',
+          'Резолверы в другой стране (' + foreign.join(', ') + ') видят ваши запросы. Если включён VPN — DNS может идти мимо туннеля.');
+      } else if (otherNet.length) {
+        setChip(el.chip, 'warn', 'другой провайдер');
+        show('warn', 'Запросы идут через сторонний DNS',
+          'Страна совпадает с IP сайта, но резолвер принадлежит другой сети (' + otherNet.join(', ') + '). Обычно это публичный DNS (1.1.1.1, 8.8.8.8) или DNS самого VPN.');
+      } else {
+        setChip(el.chip, 'ok', 'утечек нет');
+        show('ok', 'Утечек DNS не обнаружено',
+          'Все резолверы относятся к вашему региону и сети.');
+      }
+
+      el.foot.hidden = false;
+      el.foot.textContent = 'Источник: ' + found.src + '. В браузере может работать DoH или локальный кэш.';
+      el.run.disabled = false; el.run.textContent = 'Запустить тест заново';
+    }
+
     el.run.addEventListener('click', run);
   }
+  initDnsBlock($('#dnsx'));
 
-  /* ---------- Browser & Device ---------- */
-  function parseUA(ua) {
-    const m = [
-      ['YaBrowser', /YaBrowser\/([\d.]+)/, 'Яндекс Браузер'],
-      ['Edge', /Edg(?:A|iOS)?\/([\d.]+)/, 'Edge'],
-      ['Opera', /OPR\/([\d.]+)/, 'Opera'],
-      ['Samsung', /SamsungBrowser\/([\d.]+)/, 'Samsung Internet'],
-      ['Firefox', /(?:Firefox|FxiOS)\/([\d.]+)/, 'Firefox'],
-      ['Chrome', /(?:Chrome|CriOS)\/([\d.]+)/, 'Chrome'],
-      ['Safari', /Version\/([\d.]+).*Safari/, 'Safari']
-    ];
-    let b = '—';
-    for (const [, re, name] of m) { const r = re.exec(ua); if (r) { b = name + ' ' + r[1].split('.')[0]; break; } }
-    let os = '—';
-    if (/Android ([\d.]+)/.test(ua)) os = 'Android ' + RegExp.$1;
-    else if (/(iPhone|iPad).*OS ([\d_]+)/.test(ua)) os = 'iOS ' + RegExp.$2.replace(/_/g, '.');
-    else if (/Windows NT ([\d.]+)/.test(ua)) os = 'Windows ' + ({ '10.0': '10/11', '6.3': '8.1', '6.2': '8', '6.1': '7' }[RegExp.$1] || RegExp.$1);
-    else if (/Mac OS X/.test(ua)) os = 'macOS';
-    else if (/Linux/.test(ua)) os = 'Linux';
-    else if (/CrOS/.test(ua)) os = 'ChromeOS';
-    return { b, os };
+  /* Browser & Device Fingerprint + Hashes */
+  async function sha256Hex(str) {
+    try {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
   }
 
-  function gpuName() {
+  function getCanvasHashSync() {
     try {
       const c = document.createElement('canvas');
-      const g = c.getContext('webgl') || c.getContext('experimental-webgl');
-      if (!g) return '';
-      const e = g.getExtension('WEBGL_debug_renderer_info');
-      return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '';
-    } catch (e) { return ''; }
+      c.width = 200; c.height = 40;
+      const g = c.getContext('2d');
+      g.textBaseline = 'top';
+      g.font = '14px "Inter", sans-serif';
+      g.fillStyle = '#34e0ff';
+      g.fillRect(10, 6, 60, 20);
+      g.fillStyle = '#edf2fb';
+      g.fillText('netip.icu fp 123', 12, 10);
+      return c.toDataURL().slice(-32);
+    } catch (e) { return 'недоступно'; }
   }
 
-  async function fingerprint(parts) {
+  async function getAudioHash() {
     try {
-      if (!(crypto && crypto.subtle)) return '';
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('|')));
-      return [...new Uint8Array(buf)].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    } catch (e) { return ''; }
+      const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC) return 'недоступно';
+      const ctx = new AC(1, 4410, 44100);
+      const osc = ctx.createOscillator();
+      const comp = ctx.createDynamicsCompressor();
+      osc.type = 'triangle';
+      osc.frequency.value = 10000;
+      osc.connect(comp);
+      comp.connect(ctx.destination);
+      osc.start(0);
+      const rendered = await ctx.startRendering();
+      const data = rendered.getChannelData(0);
+      let sum = 0;
+      for (let i = 400; i < 900; i++) sum += Math.abs(data[i]);
+      return sum.toFixed(6);
+    } catch (e) { return 'заблокировано'; }
   }
 
-  async function renderDevice() {
-    const n = navigator, ua = parseUA(n.userAgent), gpu = gpuName();
-    const plat = (n.userAgentData && n.userAgentData.platform) || n.platform || '—';
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '—';
-    const dnt = n.doNotTrack === '1' || window.doNotTrack === '1' || n.msDoNotTrack === '1' ? 'передаётся' : 'не передаётся';
-    const langs = (n.languages && n.languages.length ? n.languages : [n.language]).join(', ');
-    const scr = screen.width + '×' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x';
-    const fp = await fingerprint([n.userAgent, langs, tz, scr, screen.colorDepth, n.hardwareConcurrency, n.deviceMemory, n.maxTouchPoints, gpu, plat]);
+  async function runDev() {
+    const n = navigator, s = screen, dpr = window.devicePixelRatio || 1;
+    let gpu = '—', gpuV = '';
+    try {
+      const gl = document.createElement('canvas').getContext('webgl') || document.createElement('canvas').getContext('experimental-webgl');
+      if (gl) {
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        if (ext) {
+          gpu = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '—';
+          gpuV = gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) || '';
+        }
+      }
+    } catch (e) {}
 
-    const rows = [
-      ['Браузер', ua.b],
-      ['Система', ua.os],
-      ['Платформа', plat],
-      ['Экран', scr, 'окно ' + innerWidth + '×' + innerHeight + ' · ' + screen.colorDepth + ' бит'],
-      ['Процессор', (n.hardwareConcurrency || '—') + ' ядер', n.deviceMemory ? '≈ ' + n.deviceMemory + ' ГБ памяти' : ''],
-      ['Видеокарта (WebGL)', gpu || '—'],
-      ['Часовой пояс системы', tz],
-      ['Языки', langs],
-      ['Сенсорный ввод', n.maxTouchPoints ? n.maxTouchPoints + ' касаний' : 'нет'],
-      ['Тема оформления', dark ? 'тёмная' : 'светлая'],
-      ['Do Not Track', dnt],
-      ['Отпечаток (Canvas/HW)', fp || '—', fp ? 'SHA-256 хэш конфигурации' : ''],
-    ];
-
-    $('#dev').innerHTML =
-      rows.map(([k, v, s]) => '<div class="k"><dt>' + esc(k) + '</dt><dd>' + esc(v) + (s ? '<span class="sub">' + esc(s) + '</span>' : '') + '</dd></div>').join('') +
-      '<div class="k wide"><dt>User-Agent</dt><dd style="font-weight:500;font-size:12px">' + esc(n.userAgent) + '</dd></div>';
-
-    const chips = $('#dev-chips');
-    const draw = () => {
-      const on = (t, ok) => '<span class="chip ' + (ok ? 'ok' : 'warn') + '">' + t + '</span>';
-      chips.innerHTML =
-        on('Cookies: ' + (n.cookieEnabled ? 'ON' : 'OFF'), n.cookieEnabled) +
-        on('HTTPS: ' + (location.protocol === 'https:' ? 'ON' : 'OFF'), location.protocol === 'https:') +
-        on(n.onLine ? 'Online' : 'Offline', n.onLine);
-    };
-    draw();
-    addEventListener('online', draw);
-    addEventListener('offline', draw);
-  }
-
-  /* ---------- Unique Visitors ---------- */
-  async function loadCounter() {
-    const NS = 'netip-icu', KEY = 'unique-visitors', FLAG = 'netip_visit_counted_v1', out = $('#vis-n');
-    let counted = false;
-    try { counted = localStorage.getItem(FLAG) === '1'; } catch (e) {}
-    const P = [
-      ['https://abacus.jasoncameron.dev/hit/' + NS + '/' + KEY, 'https://abacus.jasoncameron.dev/get/' + NS + '/' + KEY],
-      ['https://countapi.mileshilliard.com/api/v1/hit/netip_icu_unique_visitors_v1', 'https://countapi.mileshilliard.com/api/v1/get/netip_icu_unique_visitors_v1']
-    ];
-    const draw = v => { out.textContent = Math.round(v).toLocaleString('ru-RU').replace(/\u00a0|\u202f/g, ' '); };
-    for (const [hit, get] of P) {
-      try {
-        const d = await jget(counted ? get : hit, 6000), v = parseInt(d && d.value, 10);
-        if (isNaN(v)) throw 0;
-        if (!counted) { try { localStorage.setItem(FLAG, '1'); } catch (e) {} }
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(v); return; }
-        const t0 = performance.now();
-        const step = now => {
-          const p = Math.min(1, (now - t0) / 1100);
-          draw(v * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step); else draw(v);
-        };
-        requestAnimationFrame(step);
-        return;
-      } catch (e) {}
+    let plat = (n.userAgentData && n.userAgentData.platform) || n.platform || '';
+    if (!plat) {
+      const ua = n.userAgent || '';
+      if (/Android/i.test(ua)) plat = 'Android';
+      else if (/iPhone|iPad|iPod/i.test(ua)) plat = 'iOS';
+      else if (/Mac/i.test(ua)) plat = 'macOS';
+      else if (/Win/i.test(ua)) plat = 'Windows';
+      else if (/Linux/i.test(ua)) plat = 'Linux';
+      else plat = '—';
     }
-    out.textContent = 'н/д';
+
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '—';
+    const langs = (n.languages && n.languages.length ? n.languages : [n.language]).filter(Boolean).join(', ') || '—';
+    const dnt = (n.doNotTrack === '1' || n.doNotTrack === 'yes' || window.doNotTrack === '1');
+    const cHash = getCanvasHashSync();
+    const aHash = await getAudioHash();
+
+    let permsTxt = 'проверяем…';
+    try {
+      if (n.permissions && n.permissions.query) {
+        const names = ['notifications', 'geolocation', 'camera', 'microphone'];
+        const res = await Promise.all(names.map(async nm => {
+          try { const st = await n.permissions.query({ name: nm }); return nm.slice(0, 4) + ':' + st.state; }
+          catch (e) { return null; }
+        }));
+        permsTxt = res.filter(Boolean).join(', ') || '—';
+      } else permsTxt = 'API недоступен';
+    } catch (e) { permsTxt = '—'; }
+
+    const rawFp = [n.userAgent, plat, langs, tz, s.width + 'x' + s.height, dpr, n.hardwareConcurrency, n.deviceMemory, gpu, gpuV, cHash, aHash].join('|');
+    const fpFull = await sha256Hex(rawFp);
+    STATE.fpHash = fpFull.slice(0, 16);
+    STATE.canvasHash = cHash;
+    STATE.audioHash = aHash;
+
+    const tile = (t, v, sub) => '<div class="k"><dt>' + esc(t) + '</dt><dd>' + esc(v) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</dd></div>';
+
+    $('#dev-sys').innerHTML =
+      tile('Платформа', plat) +
+      tile('Языки', langs) +
+      tile('Часовой пояс', tz) +
+      tile('Экран', s.width + '×' + s.height, dpr !== 1 ? 'scale ' + dpr + '×' : null) +
+      tile('Окно', innerWidth + '×' + innerHeight, 'viewport') +
+      tile('Cookies', n.cookieEnabled ? 'включены' : 'отключены') +
+      tile('Do Not Track', dnt ? 'включён' : 'выключен') +
+      tile('Автоматизация', n.webdriver ? 'да (webdriver)' : 'нет');
+
+    $('#dev-hw').innerHTML =
+      tile('Ядра CPU', n.hardwareConcurrency ? n.hardwareConcurrency + ' логич.' : '—') +
+      tile('Память RAM', n.deviceMemory ? '~' + n.deviceMemory + ' ГБ' : '—') +
+      tile('Касания', n.maxTouchPoints > 0 ? n.maxTouchPoints + ' точек' : 'нет') +
+      tile('Видеокарта (WebGL)', gpu, gpuV && gpuV !== gpu ? gpuV : null);
+
+    $('#dev-hash').innerHTML =
+      tile('Отпечаток (SHA-256)', fpFull.slice(0, 16) + '…', 'локальный хэш конфигурации') +
+      tile('Canvas signature', cHash) +
+      tile('AudioContext', aHash) +
+      tile('Разрешения', permsTxt);
+
+    const chips = [];
+    if (n.webdriver) chips.push(['bad', 'webdriver']);
+    if (dnt) chips.push(['ok', 'dnt']);
+    if (n.globalPrivacyControl) chips.push(['ok', 'gpc']);
+    if (n.maxTouchPoints > 0) chips.push(['', 'touch']);
+    if (/Mobi|Android|iPhone|iPad/i.test(n.userAgent || '')) chips.push(['', 'mobile']);
+    $('#dev-chips').innerHTML = chips.map(c => '<span class="chip ' + c[0] + '">' + esc(c[1]) + '</span>').join('');
+    updatePrivacyScore();
   }
 
-  /* ---------- Boot ---------- */
+  /* Tabs inside Fingerprint Card */
+  $$('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      $$('.tab-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      $('#dev-sys').classList.toggle('hidden', tab !== 'sys');
+      $('#dev-hw').classList.toggle('hidden', tab !== 'hw');
+      $('#dev-hash').classList.toggle('hidden', tab !== 'hash');
+    });
+  });
+
+  /* IP & Domain Lookup Tool */
+  $('#lkp-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('#lkp-input').value.trim();
+    if (!q) return;
+    const chip = $('#lkp-chip'), btn = $('#lkp-btn'), out = $('#lkp-out'), geoBox = $('#lkp-geo'), dnsBox = $('#lkp-dns');
+    btn.disabled = true;
+    setChip(chip, 'busy', 'проверяем…');
+    out.classList.remove('hidden');
+    geoBox.innerHTML = '<div class="k"><dt>Статус</dt><dd>Выполняем запрос…</dd></div>';
+    dnsBox.innerHTML = '';
+
+    const cleanDomain = q.replace(/^https?:\/\//i, '').split('/')[0].trim();
+
+    if (isIp(cleanDomain)) {
+      try {
+        const d = await jget('https://ipwho.is/' + encodeURIComponent(cleanDomain), 7000);
+        if (!d || d.success === false) throw new Error('IP не найден');
+        const cc = d.country_code || '';
+        const cname = (cc && regionRu(cc)) || d.country || '—';
+        geoBox.innerHTML =
+          '<div class="k"><dt>IP-адрес</dt><dd>' + esc(d.ip) + '</dd></div>' +
+          '<div class="k"><dt>Страна и город</dt><dd>' + flagEl(cc) + esc([cname, d.city].filter(Boolean).join(', ') || '—') + '</dd></div>' +
+          '<div class="k"><dt>Провайдер / ASN</dt><dd>' + esc([d.connection && d.connection.isp, d.connection && d.connection.asn ? 'AS' + d.connection.asn : ''].filter(Boolean).join(' · ') || '—') + '</dd></div>';
+        setChip(chip, 'ok', 'ip готов');
+      } catch (err) {
+        geoBox.innerHTML = '<div class="k"><dt>Ошибка</dt><dd class="badc">' + esc(why(err)) + '</dd></div>';
+        setChip(chip, 'warn', 'ошибка');
+      }
+    } else {
+      const types = ['A', 'AAAA', 'MX', 'NS', 'TXT'];
+      const rows = [];
+      let resolvedIp = '';
+      await Promise.all(types.map(async tp => {
+        try {
+          const d = await jget('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(cleanDomain) + '&type=' + tp, 6000);
+          if (d && Array.isArray(d.Answer)) {
+            d.Answer.forEach(a => {
+              if (tp === 'A' && !resolvedIp && isV4(a.data)) resolvedIp = a.data;
+              rows.push({ tp, val: a.data, ttl: a.TTL });
+            });
+          }
+        } catch (err) {}
+      }));
+
+      if (resolvedIp) {
+        try {
+          const g = await jget('https://ipwho.is/' + encodeURIComponent(resolvedIp), 6000);
+          const cc = g && g.country_code || '';
+          const cname = (cc && regionRu(cc)) || (g && g.country) || '—';
+          geoBox.innerHTML =
+            '<div class="k"><dt>Домен</dt><dd>' + esc(cleanDomain) + '</dd></div>' +
+            '<div class="k"><dt>Главный A-запись IP</dt><dd>' + esc(resolvedIp) + '</dd></div>' +
+            '<div class="k"><dt>Хостинг / локация</dt><dd>' + flagEl(cc) + esc([cname, g && g.connection && g.connection.isp].filter(Boolean).join(' · ') || '—') + '</dd></div>';
+        } catch (e2) {
+          geoBox.innerHTML = '<div class="k"><dt>Домен</dt><dd>' + esc(cleanDomain) + '</dd></div><div class="k"><dt>A-запись</dt><dd>' + esc(resolvedIp) + '</dd></div>';
+        }
+      } else {
+        geoBox.innerHTML = '<div class="k"><dt>Домен</dt><dd>' + esc(cleanDomain) + '</dd></div><div class="k"><dt>A-запись</dt><dd>не найдена</dd></div>';
+      }
+
+      if (rows.length) {
+        dnsBox.innerHTML = rows.slice(0, 12).map(r =>
+          '<div class="dns-rec-row"><span class="dns-rec-type">' + esc(r.tp) + '</span><span class="dns-rec-val">' + esc(r.val) + (r.ttl ? ' <small style="color:var(--faint)">(TTL ' + r.ttl + 'с)</small>' : '') + '</span></div>'
+        ).join('');
+        setChip(chip, 'ok', rows.length + ' записей');
+      } else {
+        dnsBox.innerHTML = '<div class="note">DNS-записи не найдены или домен не существует.</div>';
+        setChip(chip, 'warn', 'пусто');
+      }
+    }
+    btn.disabled = false;
+  });
+
+  /* Export Report to Clipboard */
+  $('#export-tg').addEventListener('click', async () => {
+    const lbl = $('#export-lbl'), btn = $('#export-tg');
+    const loc = [IPS.cc && regionRu(IPS.cc) || IPS.country, IPS.city].filter(Boolean).join(', ') || '—';
+    const report = [
+      'NETIP.ICU — Отчёт диагностики',
+      'IP: ' + (ipMasked ? maskAddr(IPS.ip) : (IPS.ip || '—')),
+      'Локация: ' + loc,
+      'Провайдер / ASN: ' + ([IPS.isp, IPS.asn].filter(Boolean).join(' · ') || '—'),
+      'Privacy Score: ' + ($('#score-num').textContent || '—') + '/100',
+      'WebRTC утечка: ' + (STATE.webrtcLeak ? 'ДА' : (STATE.webrtcLocal ? 'локальный IP' : 'нет')),
+      'DNS утечка: ' + (STATE.dnsLeak ? 'ДА' : (STATE.dnsThird ? 'сторонний резолвер' : 'не выявлено / не запускался')),
+      'Задержка (медиана): ' + (STATE.latMed != null ? STATE.latMed + ' мс' : '—'),
+      'Спидтест DL/UL: ' + (STATE.spdDl ? STATE.spdDl + ' / ' + (STATE.spdUl || '—') + ' Мбит/с' : 'не запускался'),
+      'Отпечаток (SHA-256): ' + (STATE.fpHash || '—')
+    ].join('
+');
+
+    try {
+      await navigator.clipboard.writeText(report);
+      btn.classList.add('done'); lbl.textContent = 'Скопировано';
+      setTimeout(() => { btn.classList.remove('done'); lbl.textContent = 'Отчёт'; }, 1800);
+    } catch (e) {}
+  });
+
+  /* Visitor Counter */
+  async function runVisitors() {
+    const el = $('#vis-n');
+    try {
+      let id = '';
+      try { id = localStorage.getItem('netip_vid') || ''; } catch (e) {}
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        try { localStorage.setItem('netip_vid', id); } catch (e) {}
+      }
+      const d = await jget('https://netip.icu/api/vis?id=' + encodeURIComponent(id), 4500);
+      if (d && typeof d.total === 'number') {
+        el.textContent = d.total.toLocaleString('ru-RU');
+        return;
+      }
+    } catch (e) {}
+    el.textContent = '—';
+  }
+
+  /* Refresh All */
   let busy = false;
   async function refreshAll() {
     if (busy) return;
     busy = true;
-    const btn = $('#refresh');
-    btn.disabled = true;
-    $('#refresh-label').textContent = 'Проверяем…';
-    try {
-      await Promise.allSettled([runIp(), runLatency(), runConn(), runWebrtc()]);
-    } finally {
-      const d = new Date(), p = n => String(n).padStart(2, '0');
-      $('#upd').textContent = 'обновлено: ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-      btn.disabled = false;
-      $('#refresh-label').textContent = 'Проверить заново';
-      busy = false;
-    }
+    const btn = $('#refresh'), lbl = $('#refresh-label');
+    btn.disabled = true; btn.classList.add('spin'); lbl.textContent = 'Обновляем…';
+    $('#upd').textContent = 'обновляем…';
+    await Promise.allSettled([runIp(), runWebrtc(), runConn(), runLatency(), runDev()]);
+    $('#upd').textContent = 'обновлено: ' + new Date().toTimeString().slice(0, 8);
+    btn.disabled = false; btn.classList.remove('spin'); lbl.textContent = 'Обновить';
+    busy = false;
   }
 
-  renderDevice();
-  initDnsBlock($('#dnsx'));
   $('#refresh').addEventListener('click', refreshAll);
-  loadCounter();
   refreshAll();
+  runVisitors();
 })();
 </script>
 </body>
