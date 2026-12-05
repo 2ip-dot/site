@@ -84,7 +84,6 @@ button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
 .hidden { display: none !important; }
 
-/* ---------- Header & Sticky Subnav ---------- */
 .top {
   position: sticky;
   top: 0;
@@ -215,14 +214,12 @@ button, input { font: inherit; color: inherit; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Layout ---------- */
 .wrap {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* ---------- Command Center Hero ---------- */
 .cmd {
   margin-top: 20px;
   display: grid;
@@ -316,7 +313,6 @@ button, input { font: inherit; color: inherit; }
 .sub6 { margin-top: 8px; color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }
 .sub6 b { color: var(--txt); font-weight: 600; }
 
-/* Privacy Score Ring */
 .score-box {
   display: flex;
   align-items: center;
@@ -358,7 +354,6 @@ button, input { font: inherit; color: inherit; }
 .score-list li.warn::before { background: var(--amber); }
 .score-list li.bad::before { background: var(--red); }
 
-/* ---------- Grid & Cards ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -439,7 +434,6 @@ button, input { font: inherit; color: inherit; }
 .chip.bad { color: var(--red); border-color: rgba(255, 107, 107, 0.5); background: rgba(255, 107, 107, 0.09); }
 .chip.busy { color: var(--cyan); border-color: rgba(52, 224, 255, 0.4); background: rgba(52, 224, 255, 0.07); animation: pulse 1.4s ease-in-out infinite; }
 
-/* ---------- Key-Value Tiles ---------- */
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .kv.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kv.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -471,7 +465,6 @@ button, input { font: inherit; color: inherit; }
 .k dd.warnc { color: var(--amber); }
 .k dd.badc { color: var(--red); }
 
-/* ---------- Speedtest ---------- */
 .spd-foot {
   display: flex;
   align-items: center;
@@ -513,7 +506,6 @@ button, input { font: inherit; color: inherit; }
 }
 .btn-accent:disabled { opacity: 0.6; cursor: default; }
 
-/* ---------- Latency & DPI Matrix ---------- */
 .lat-top {
   display: flex;
   align-items: center;
@@ -582,7 +574,6 @@ button, input { font: inherit; color: inherit; }
 .t-item.no b { color: var(--red); font-weight: 500; }
 .note { color: var(--faint); font-size: 11.5px; line-height: 1.55; }
 
-/* ---------- Flags, Tags & Verdicts ---------- */
 .flag {
   width: 20px;
   height: 15px;
@@ -622,7 +613,6 @@ button, input { font: inherit; color: inherit; }
 .verdict.bad { border-color: rgba(255, 107, 107, 0.45); background: rgba(255, 107, 107, 0.06); }
 .verdict.bad strong { color: var(--red); }
 
-/* ---------- DNS Leak Section ---------- */
 .dx-lead { color: var(--dim); font-size: 13px; line-height: 1.6; }
 .dx-run { width: 100%; margin-top: 14px; padding: 12px 16px; }
 .dx-bar { height: 3px; border-radius: 3px; background: rgba(130, 160, 200, 0.14); overflow: hidden; margin-top: 14px; }
@@ -635,9 +625,9 @@ button, input { font: inherit; color: inherit; }
 .dx-steps li[data-st=run] i { border-color: var(--cyan); box-shadow: 0 0 10px rgba(52, 224, 255, 0.5); animation: pulse 1s ease-in-out infinite; }
 .dx-steps li[data-st=ok] { color: var(--txt); }
 .dx-steps li[data-st=ok] i { border-color: var(--green); color: var(--green); }
-.dx-steps li[data-st=ok] i::before { content: '\2713'; }
+.dx-steps li[data-st=ok] i::before { content: '¹3'; }
 .dx-steps li[data-st=fail] i { border-color: var(--red); color: var(--red); }
-.dx-steps li[data-st=fail] i::before { content: '\2715'; }
+.dx-steps li[data-st=fail] i::before { content: '¹5'; }
 .dx-steps li[data-st=fail] em { color: var(--red); }
 .dx-res { list-style: none; margin-top: 12px; }
 .dx-res li {
@@ -653,7 +643,6 @@ button, input { font: inherit; color: inherit; }
 .dx-res .chip { grid-row: 1 / span 2; grid-column: 2; }
 .dx-foot { margin-top: 10px; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
 
-/* ---------- Tabs inside Fingerprint Card ---------- */
 .tabs {
   display: flex;
   gap: 6px;
@@ -681,7 +670,6 @@ button, input { font: inherit; color: inherit; }
   background: rgba(52, 224, 255, 0.09);
 }
 
-/* ---------- Lookup Form ---------- */
 .lookup-form {
   display: flex;
   gap: 8px;
@@ -718,7 +706,6 @@ button, input { font: inherit; color: inherit; }
 .dns-rec-type { font-weight: 700; color: var(--cyan); }
 .dns-rec-val { color: var(--txt); overflow-wrap: anywhere; }
 
-/* ---------- Details & Chips ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .chips .chip { padding: 5px 11px; font-size: 10px; }
 
@@ -748,7 +735,6 @@ details.dtl pre {
   overflow: auto;
 }
 
-/* ---------- Footer ---------- */
 footer { margin-top: 24px; padding-bottom: 34px; }
 .fline {
   border-top: 1px solid var(--line);
@@ -784,7 +770,6 @@ footer { margin-top: 24px; padding-bottom: 34px; }
 .fmeta a:hover { color: var(--cyan); }
 noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 
-/* ---------- Responsive ---------- */
 @media (min-width: 760px) {
   .kv.ipk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kv.devk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -850,7 +835,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 <main class="wrap">
   <noscript><p>Для работы диагностики необходим JavaScript — включите его в настройках браузера.</p></noscript>
 
-  <!-- COMMAND CENTER HERO -->
   <section class="cmd" aria-label="Сводка подключения">
     <div class="cmd-card">
       <div>
@@ -909,7 +893,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
   </section>
 
   <div class="grid">
-    <!-- 1. IP & Geolocation Details -->
     <article class="card span-2" id="sec-ip" aria-labelledby="t-ip">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
@@ -936,29 +919,27 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </details>
     </article>
 
-    <!-- 2. Speedtest -->
     <article class="card" id="sec-speed" aria-labelledby="t-spd">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
-        <h2 class="ttl" id="t-spd">Спидтест канала (Cloudflare Edge)</h2>
+        <h2 class="ttl" id="t-spd">Спидтест канала</h2>
         <span class="chip" id="spd-chip">готов</span>
       </header>
 
       <dl class="kv three">
         <div class="k"><dt>Скачивание</dt><dd id="spd-dl">— <span class="sub">Мбит/с</span></dd></div>
         <div class="k"><dt>Загрузка</dt><dd id="spd-ul">— <span class="sub">Мбит/с</span></dd></div>
-        <div class="k"><dt>Пинг Edge</dt><dd id="spd-ping">— <span class="sub">мс</span></dd></div>
+        <div class="k"><dt>Пинг</dt><dd id="spd-ping">— <span class="sub">мс</span></dd></div>
       </dl>
 
       <canvas class="spd-canvas" id="spd-chart" width="440" height="74" aria-hidden="true"></canvas>
 
       <div class="spd-foot">
-        <span class="note" id="spd-note">Измеряет пропускную способность до ближайшего узла Cloudflare.</span>
+        <span class="note" id="spd-note">Многопоточный замер скорости скачивания, отдачи и задержки.</span>
         <button class="btn-accent" id="spd-run" type="button">Замерить скорость</button>
       </div>
     </article>
 
-    <!-- 3. Connection Timing -->
     <article class="card" id="card-conn" aria-labelledby="t-conn">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg></span>
@@ -978,7 +959,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </dl>
     </article>
 
-    <!-- 4. Latency & DPI / Availability Matrix -->
     <article class="card span-2" id="card-lat" aria-labelledby="t-lat">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
@@ -1008,7 +988,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       <p class="note" id="lat-note" style="margin-top:10px;"></p>
     </article>
 
-    <!-- 5. WebRTC -->
     <article class="card" id="sec-leaks" aria-labelledby="t-rtc">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -1025,7 +1004,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       </div>
     </article>
 
-    <!-- 6. DNS Leak -->
     <article class="card" id="dnsx" aria-labelledby="dx-title">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span>
@@ -1052,7 +1030,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       <p class="dx-foot" id="dx-foot" hidden></p>
     </article>
 
-    <!-- 7. Browser & Fingerprint (Tabbed) -->
     <article class="card span-2" id="sec-fp" aria-labelledby="t-dev">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
@@ -1073,7 +1050,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       <div class="chips" id="dev-chips"></div>
     </article>
 
-    <!-- 8. IP & Domain Lookup Tool -->
     <article class="card span-2" id="sec-lookup" aria-labelledby="t-lkp">
       <header class="card-h">
         <span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -1112,6 +1088,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 (() => {
   try {
     const bgCanvas = document.getElementById('canvas-bg');
+    if (!bgCanvas) return;
     const bgCtx = bgCanvas.getContext('2d');
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1191,10 +1168,11 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     function buildNebula() {
       const s = 0.5;
       const c = document.createElement('canvas');
-      c.width = Math.ceil(cvW * s); c.height = Math.ceil(cvH * s);
+      c.width = Math.max(1, Math.ceil(cvW * s));
+      c.height = Math.max(1, Math.ceil(cvH * s));
       const g = c.getContext('2d');
       g.scale(s, s);
-      const W = cvW, H = cvH;
+      const W = Math.max(1, cvW), H = Math.max(1, cvH);
 
       const base = g.createLinearGradient(0, 0, 0, H);
       base.addColorStop(0, '#070b1f'); base.addColorStop(0.55, '#050816'); base.addColorStop(1, '#03050d');
@@ -1216,21 +1194,6 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       cloud(0.62, 0.10, 0.34, '196,59,154', 0.06, 1.2, 0.8, 0.2);
       cloud(0.30, 0.90, 0.40, '23,182,201', 0.06, 1.4, 0.7, -0.2);
       cloud(0.93, 0.12, 0.30, '41,121,255', 0.10, 1, 1, 0);
-
-      const ang = Math.atan2(-0.78 * H, W), len = Math.hypot(W, 0.78 * H), bw = Math.min(W, H) * 0.34;
-      g.save(); g.translate(W * 0.5, H * 0.49); g.rotate(ang);
-      const band = g.createLinearGradient(0, -bw, 0, bw);
-      band.addColorStop(0, 'rgba(150,175,255,0)');
-      band.addColorStop(0.40, 'rgba(150,175,255,0.045)');
-      band.addColorStop(0.50, 'rgba(195,208,255,0.085)');
-      band.addColorStop(0.60, 'rgba(150,175,255,0.045)');
-      band.addColorStop(1, 'rgba(150,175,255,0)');
-      g.fillStyle = band; g.fillRect(-len * 0.6, -bw, len * 1.2, bw * 2);
-      g.globalCompositeOperation = 'source-over';
-      const dust = g.createLinearGradient(0, -bw * 0.2, 0, bw * 0.2);
-      dust.addColorStop(0, 'rgba(3,5,13,0)'); dust.addColorStop(0.5, 'rgba(3,5,13,0.26)'); dust.addColorStop(1, 'rgba(3,5,13,0)');
-      g.fillStyle = dust; g.fillRect(-len * 0.6, -bw * 0.2, len * 1.2, bw * 0.4);
-      g.restore();
 
       nebulaLayer = c;
     }
@@ -1358,8 +1321,8 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       const prevW = cvW, prevH = cvH;
       cvW = window.innerWidth; cvH = window.innerHeight;
       cvDpr = Math.min(window.devicePixelRatio || 1, 2);
-      bgCanvas.width = Math.round(cvW * cvDpr);
-      bgCanvas.height = Math.round(cvH * cvDpr);
+      bgCanvas.width = Math.max(1, Math.round(cvW * cvDpr));
+      bgCanvas.height = Math.max(1, Math.round(cvH * cvDpr));
       if (!nebulaLayer || Math.abs(cvW - prevW) > 0 || Math.abs(cvH - prevH) > 160) buildNebula();
     }
 
@@ -1452,16 +1415,26 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const isV4 = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s || '');
-  const isV6 = s => typeof s === 'string' && s.includes(':') && /^[0-9a-f:.]+$/i.test(s);
-  const isIp = s => isV4(s) || isV6(s);
-  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN; };
-  const setChip = (el, kind, text) => { if (!el) return; el.className = 'chip ' + kind; el.textContent = text; };
-  const setDot = (id, kind) => { const d = $(id); if (d) d.className = 'nav-dot ' + kind; };
-  const regionRu = cc => { try { return new Intl.DisplayNames(['ru'], { type: 'region' }).of(String(cc).toUpperCase()); } catch (e) { return null; } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
 
+  const isV4 = s => /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/.test(String(s || '').trim());
+  const isV6 = s => typeof s === 'string' && s.includes(':') && /^[0-9a-f:.]+$/i.test(s.trim());
+  const isIp = s => isV4(s) || isV6(s);
+  const median = a => {
+    if (!a || !a.length) return NaN;
+    const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+  const setChip = (el, kind, text) => { if (el) { el.className = 'chip ' + kind; el.textContent = text; } };
+  const setDot = (id, kind) => { const d = $(id); if (d) d.className = 'nav-dot ' + kind; };
+  const regionRu = cc => {
+    try { return new Intl.DisplayNames(['ru'], { type: 'region' }).of(String(cc).toUpperCase()); }
+    catch { return null; }
+  };
   const maskAddr = ip => {
     if (!ip) return '';
     if (isV4(ip)) { const p = ip.split('.'); return '•••.•••.' + p[2] + '.' + p[3]; }
@@ -1469,55 +1442,67 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     return '••••••••';
   };
 
-  /* Flags */
+  /* ---------- UTC Clock ---------- */
+  const clk = $('#utc');
+  const tickClock = () => {
+    try { if (clk) clk.textContent = new Date().toISOString().slice(11, 19) + ' UTC'; } catch {}
+  };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* ---------- Flags ---------- */
   const FLAG_SRC = [
     cc => 'https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/4x3/' + cc + '.svg',
     cc => 'https://flagcdn.com/' + cc + '.svg',
     cc => 'https://purecatamphetamine.github.io/country-flag-icons/3x2/' + cc.toUpperCase() + '.svg'
   ];
-  const emojiFlag = cc => String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
+  const emojiFlag = cc => String.fromCodePoint(...[...String(cc).toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
   const flagEl = cc => /^[a-z]{2}$/i.test(cc || '')
     ? '<img class="flag" alt="" width="20" height="15" decoding="async" data-cc="' + esc(String(cc).toLowerCase()) + '" data-i="0" src="' + FLAG_SRC[0](String(cc).toLowerCase()) + '">'
     : '';
 
   document.addEventListener('error', e => {
-    const i = e.target;
-    if (!i || i.tagName !== 'IMG' || !i.classList.contains('flag')) return;
-    const n = (+i.dataset.i || 0) + 1, cc = i.dataset.cc || '';
-    if (n < FLAG_SRC.length) {
-      i.dataset.i = n; i.src = FLAG_SRC[n](cc);
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.classList.contains('flag')) return;
+    const next = (+img.dataset.i || 0) + 1;
+    const cc = img.dataset.cc || '';
+    if (next < FLAG_SRC.length) {
+      img.dataset.i = next;
+      img.src = FLAG_SRC[next](cc);
     } else {
-      const s = document.createElement('span');
-      s.textContent = emojiFlag(cc) + ' ';
-      i.replaceWith(s);
+      const span = document.createElement('span');
+      span.textContent = emojiFlag(cc) + ' ';
+      img.replaceWith(span);
     }
   }, true);
 
-  async function http(url, o) {
-    o = o || {};
-    const c = new AbortController(), t = setTimeout(() => c.abort(), o.ms || 6000);
+  /* ---------- HTTP Helper ---------- */
+  async function http(url, o = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), o.ms || 6000);
     try {
-      const r = await fetch(url, {
-        method: o.method || 'GET', body: o.body, headers: o.headers,
-        mode: o.mode, cache: o.cache, signal: c.signal,
-        credentials: 'omit', referrerPolicy: 'no-referrer'
+      const res = await fetch(url, {
+        method: o.method || 'GET',
+        body: o.body,
+        headers: o.headers,
+        mode: o.mode,
+        cache: o.cache || 'no-store',
+        signal: ctrl.signal,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
       });
       if (o.mode === 'no-cors') return '';
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return await r.text();
-    } finally { clearTimeout(t); }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.text();
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  const jget = async (u, ms) => JSON.parse(await http(u, { ms }));
-  const why = e => e && e.name === 'AbortError' ? 'таймаут' : (e && e.message === 'Failed to fetch' ? 'недоступен (блокировка/CORS)' : (e && e.message) || 'ошибка');
-  const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
+  const jget = async (u, ms = 6000) => JSON.parse(await http(u, { ms }));
+  const why = e => !e ? 'ошибка' : e.name === 'AbortError' ? 'таймаут' : (e.message === 'Failed to fetch' ? 'недоступно / блокировка' : (e.message || 'ошибка'));
+  const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
 
-  /* ---------- UTC Clock ---------- */
-  const clk = $('#utc');
-  const tick = () => { if (clk) clk.textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
-  tick();
-  setInterval(tick, 1000);
-
-  /* ---------- Global State for Privacy Score & Export ---------- */
+  /* ---------- State & Privacy Score ---------- */
   const STATE = {
     webrtcLeak: false,
     webrtcLocal: false,
@@ -1531,84 +1516,103 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     audioHash: ''
   };
 
+  const IPS = window.__netipIp = {
+    v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '',
+    isp: '', asn: '', tz: '', lat: null, lon: null, acc: null,
+    net: '', type: '', typeKind: '', typeSub: '', src: []
+  };
+  const ipLog = [];
+  let ipMasked = false;
+
   function updatePrivacyScore() {
-    let score = 100;
-    const items = [];
-    const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const sysLang = (navigator.language || '').slice(0, 2).toLowerCase();
-    const ipCc = (IPS.cc || '').toLowerCase();
+    try {
+      let score = 100;
+      const items = [];
+      const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const sysLang = (navigator.language || '').slice(0, 2).toLowerCase();
+      const ipCc = (IPS.cc || '').toLowerCase();
 
-    if (STATE.webrtcLeak) {
-      score -= 35;
-      items.push({ cls: 'bad', text: 'Утечка реального IP через WebRTC' });
-    } else if (STATE.webrtcLocal) {
-      score -= 10;
-      items.push({ cls: 'warn', text: 'WebRTC раскрывает локальный IP' });
-    } else {
-      items.push({ cls: '', text: 'WebRTC защищён (утечек нет)' });
-    }
+      if (STATE.webrtcLeak) {
+        score -= 35;
+        items.push({ cls: 'bad', text: 'Утечка реального IP через WebRTC' });
+      } else if (STATE.webrtcLocal) {
+        score -= 10;
+        items.push({ cls: 'warn', text: 'WebRTC раскрывает локальный IP' });
+      } else {
+        items.push({ cls: '', text: 'WebRTC проверен' });
+      }
 
-    if (STATE.dnsLeak) {
-      score -= 30;
-      items.push({ cls: 'bad', text: 'DNS-запросы уходят в другую страну' });
-    } else if (STATE.dnsThird) {
-      score -= 10;
-      items.push({ cls: 'warn', text: 'DNS обрабатывается сторонней сетью' });
-    }
+      if (STATE.dnsLeak) {
+        score -= 30;
+        items.push({ cls: 'bad', text: 'DNS-запросы уходят в другую страну' });
+      } else if (STATE.dnsThird) {
+        score -= 10;
+        items.push({ cls: 'warn', text: 'DNS обрабатывается сторонней сетью' });
+      }
 
-    if (IPS.tz && sysTz && IPS.tz !== sysTz) {
-      score -= 15;
-      items.push({ cls: 'warn', text: 'Часовой пояс браузера ≠ часовому поясу IP' });
-    } else if (IPS.tz) {
-      items.push({ cls: '', text: 'Часовой пояс совпадает с IP' });
-    }
+      if (IPS.tz && sysTz && IPS.tz !== sysTz) {
+        score -= 15;
+        items.push({ cls: 'warn', text: 'Таймзона браузера ≠ таймзоне IP' });
+      } else if (IPS.tz) {
+        items.push({ cls: '', text: 'Таймзона совпадает с IP' });
+      }
 
-    const LANG_CC = { ru: ['ru', 'by', 'kz'], en: ['us', 'gb', 'ca', 'au', 'nz', 'ie'], de: ['de', 'at', 'ch'], fr: ['fr', 'be', 'ch', 'ca'] };
-    if (ipCc && sysLang && LANG_CC[sysLang] && !LANG_CC[sysLang].includes(ipCc)) {
-      score -= 10;
-      items.push({ cls: 'warn', text: 'Язык браузера (' + sysLang.toUpperCase() + ') не совпадает со страной IP' });
-    }
+      const LANG_CC = {
+        ru: ['ru', 'by', 'kz'],
+        en: ['us', 'gb', 'ca', 'au', 'nz', 'ie'],
+        de: ['de', 'at', 'ch'],
+        fr: ['fr', 'be', 'ch', 'ca']
+      };
+      if (ipCc && sysLang && LANG_CC[sysLang] && !LANG_CC[sysLang].includes(ipCc)) {
+        score -= 10;
+        items.push({ cls: 'warn', text: 'Язык (' + sysLang.toUpperCase() + ') не совпадает со страной IP' });
+      }
 
-    if (IPS.typeKind === 'badc') {
-      score -= 15;
-      items.push({ cls: 'warn', text: 'IP определяется как узел Tor' });
-    } else if (IPS.typeKind === 'warnc') {
-      score -= 5;
-      items.push({ cls: 'warn', text: 'IP принадлежит дата-центру / VPN' });
-    }
+      if (IPS.typeKind === 'badc') {
+        score -= 15;
+        items.push({ cls: 'warn', text: 'IP определён как узел Tor' });
+      } else if (IPS.typeKind === 'warnc') {
+        score -= 5;
+        items.push({ cls: 'warn', text: 'IP дата-центра / VPN / прокси' });
+      }
 
-    if (navigator.webdriver) {
-      score -= 25;
-      items.push({ cls: 'bad', text: 'Обнаружен флаг автоматизации (webdriver)' });
-    }
+      if (navigator.webdriver) {
+        score -= 25;
+        items.push({ cls: 'bad', text: 'Активен флаг webdriver' });
+      }
 
-    score = Math.max(0, Math.min(100, score));
-    const ring = $('#score-ring');
-    const circumference = 238.76;
-    ring.style.strokeDashoffset = circumference - (score / 100) * circumference;
+      score = Math.max(0, Math.min(100, score));
+      const ring = $('#score-ring');
+      const circ = 238.76;
+      if (ring) ring.style.strokeDashoffset = String(circ - (score / 100) * circ);
 
-    let color = 'var(--green)', chipKind = 'ok', chipTxt = 'высокий', title = 'Отличная согласованность';
-    if (score < 55) {
-      color = 'var(--red)'; chipKind = 'bad'; chipTxt = 'низкий'; title = 'Обнаружены критичные нестыковки';
-    } else if (score < 85) {
-      color = 'var(--amber)'; chipKind = 'warn'; chipTxt = 'средний'; title = 'Есть заметные следы для трекинга';
-    }
-    ring.style.stroke = color;
-    $('#score-num').textContent = score;
-    $('#score-title').textContent = title;
-    setChip($('#score-chip'), chipKind, chipTxt);
-    $('#score-list').innerHTML = items.slice(0, 4).map(i => '<li class="' + i.cls + '">' + esc(i.text) + '</li>').join('');
+      let color = 'var(--green)', chipKind = 'ok', chipTxt = 'высокий', title = 'Хорошая согласованность';
+      if (score < 55) {
+        color = 'var(--red)'; chipKind = 'bad'; chipTxt = 'низкий'; title = 'Есть критичные риски приватности';
+      } else if (score < 85) {
+        color = 'var(--amber)'; chipKind = 'warn'; chipTxt = 'средний'; title = 'Есть заметные следы для трекинга';
+      }
+
+      if (ring) ring.style.stroke = color;
+      if ($('#score-num')) $('#score-num').textContent = String(score);
+      if ($('#score-title')) $('#score-title').textContent = title;
+      setChip($('#score-chip'), chipKind, chipTxt);
+      if ($('#score-list')) {
+        $('#score-list').innerHTML = (items.length ? items.slice(0, 4) : [{ cls: '', text: 'Базовые параметры в норме' }])
+          .map(i => '<li class="' + i.cls + '">' + esc(i.text) + '</li>').join('');
+      }
+    } catch {}
   }
 
   /* ---------- Export Report ---------- */
-  $('#export-tg').addEventListener('click', async () => {
+  $('#export-tg')?.addEventListener('click', async () => {
     const lines = [
       '📡 netip.icu — отчёт диагностики',
       'IP: ' + (IPS.ip || 'н/д') + (IPS.v6 && IPS.v4 ? ' (IPv6: ' + IPS.v6 + ')' : ''),
-      'Локация: ' + [(IPS.cc && regionRu(IPS.cc)) || IPS.country, IPS.city].filter(Boolean).join(', ') || 'н/д',
-      'Провайдер / ASN: ' + [IPS.isp, IPS.asn].filter(Boolean).join(' · ') || 'н/д',
+      'Локация: ' + ([(IPS.cc && regionRu(IPS.cc)) || IPS.country, IPS.city].filter(Boolean).join(', ') || 'н/д'),
+      'Провайдер / ASN: ' + ([IPS.isp, IPS.asn].filter(Boolean).join(' · ') || 'н/д'),
       'Тип IP: ' + (IPS.type || 'н/д'),
-      'Privacy Score: ' + ($('#score-num').textContent || '—') + '/100',
+      'Privacy Score: ' + (($('#score-num')?.textContent) || '—') + '/100',
       'Медиана задержки: ' + (STATE.latMed != null ? STATE.latMed + ' мс' : 'н/д'),
       STATE.spdDl ? 'Скорость: ↓ ' + STATE.spdDl + ' / ↑ ' + (STATE.spdUl || '—') + ' Мбит/с' : '',
       'WebRTC утечка: ' + (STATE.webrtcLeak ? 'ДА' : 'нет'),
@@ -1616,32 +1620,47 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       'Отпечаток HW: ' + (STATE.fpHash || 'н/д')
     ].filter(Boolean);
 
-    const text = lines.join('\n');
-    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    try { await navigator.clipboard.writeText(lines.join('
+')); } catch {}
     const btn = $('#export-tg'), lbl = $('#export-lbl');
-    btn.classList.add('done'); lbl.textContent = 'Скопировано';
-    setTimeout(() => { btn.classList.remove('done'); lbl.textContent = 'Отчёт'; }, 1600);
+    btn?.classList.add('done');
+    if (lbl) lbl.textContent = 'Скопировано';
+    setTimeout(() => { btn?.classList.remove('done'); if (lbl) lbl.textContent = 'Отчёт'; }, 1500);
   });
 
   /* ---------- IP + Geolocation ---------- */
-  const IPS = window.__netipIp = { v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '', isp: '', asn: '', tz: '', lat: null, lon: null, acc: null, net: '', type: '', typeKind: '', typeSub: '', src: [] };
-  const ipLog = [];
-  let ipMasked = false;
-  const txtIp = t => { t = String(t || '').trim(); return isIp(t) ? t : ((t.match(/^ip=(.+)$/m) || [])[1] || '').trim(); };
+  const txtIp = t => {
+    t = String(t || '').trim();
+    if (isIp(t)) return t;
+    const m = t.match(/^ip=(.+)$/m);
+    return m && isIp(m[1].trim()) ? m[1].trim() : '';
+  };
 
   const IP_SOURCES = [
-    ['ipleak.net', 'https://ipv4.ipleak.net/?mode=json', d => d && d.ip ? { ip: d.ip, cc: d.country_code, country: d.country_name, city: d.city_name, region: d.region_name, isp: d.isp_name, asn: d.as_number ? 'AS' + d.as_number : '', tz: d.time_zone, lat: d.latitude, lon: d.longitude, acc: d.accuracy_radius } : null],
-    ['ipwho.is', 'https://ipwho.is/', d => d && d.success !== false && d.ip ? { ip: d.ip, cc: d.country_code, country: d.country, city: d.city, region: d.region, isp: d.connection && (d.connection.isp || d.connection.org), asn: d.connection && d.connection.asn ? 'AS' + d.connection.asn : '', tz: d.timezone && d.timezone.id, lat: d.latitude, lon: d.longitude } : null],
-    ['geojs.io', 'https://get.geojs.io/v1/ip/geo.json', d => d && d.ip ? { ip: d.ip, cc: d.country_code, country: d.country, city: d.city, region: d.region, isp: d.organization_name, asn: d.asn ? 'AS' + d.asn : '', tz: d.timezone, lat: d.latitude, lon: d.longitude, acc: d.accuracy } : null],
-    ['ipinfo.io', 'https://ipinfo.io/json', d => { if (!(d && d.ip)) return null; const l = String(d.loc || '').split(','); return { ip: d.ip, cc: d.country, city: d.city, region: d.region, isp: String(d.org || '').replace(/^AS\d+\s*/, ''), asn: (/^AS\d+/.exec(d.org || '') || [''])[0], tz: d.timezone, lat: l[0], lon: l[1] }; }],
-    ['ipapi.co', 'https://ipapi.co/json/', d => d && d.ip && !d.error ? { ip: d.ip, cc: d.country_code, country: d.country_name, city: d.city, region: d.region, isp: d.org, asn: d.asn, tz: d.timezone, lat: d.latitude, lon: d.longitude } : null],
-    ['freeipapi.com', 'https://freeipapi.com/api/json', d => d && d.ipAddress ? { ip: d.ipAddress, cc: d.countryCode, country: d.countryName, city: d.cityName, region: d.regionName, tz: (d.timeZones && d.timeZones[0]) || d.timeZone, lat: d.latitude, lon: d.longitude } : null],
-    ['ifconfig.co', 'https://ifconfig.co/json', d => d && d.ip ? { ip: d.ip, cc: d.country_iso, country: d.country, city: d.city, region: d.region_name, isp: d.asn_org, asn: d.asn, tz: d.time_zone, lat: d.latitude, lon: d.longitude } : null],
-    ['cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace', null, t => { const ip = txtIp(t), loc = ((t.match(/^loc=(.+)$/m) || [])[1] || '').trim(); return ip ? { ip, cc: loc } : null; }],
+    ['ipwho.is', 'https://ipwho.is/', d => d && d.success !== false && d.ip ? {
+      ip: d.ip, cc: d.country_code, country: d.country, city: d.city, region: d.region,
+      isp: d.connection && (d.connection.isp || d.connection.org),
+      asn: d.connection && d.connection.asn ? 'AS' + d.connection.asn : '',
+      tz: d.timezone && d.timezone.id, lat: d.latitude, lon: d.longitude
+    } : null],
+    ['geojs.io', 'https://get.geojs.io/v1/ip/geo.json', d => d && d.ip ? {
+      ip: d.ip, cc: d.country_code, country: d.country, city: d.city, region: d.region,
+      isp: d.organization_name, asn: d.asn ? 'AS' + d.asn : '',
+      tz: d.timezone, lat: d.latitude, lon: d.longitude, acc: d.accuracy
+    } : null],
+    ['cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace', null, t => {
+      const ip = txtIp(t);
+      const loc = ((t.match(/^loc=(.+)$/m) || [])[1] || '').trim();
+      return ip ? { ip, cc: loc } : null;
+    }],
     ['ipify', 'https://api.ipify.org?format=json', d => d && d.ip ? { ip: d.ip } : null],
-    ['icanhazip', 'https://ipv4.icanhazip.com', null, t => { const ip = txtIp(t); return ip ? { ip } : null; }],
-    ['ipv6.ipleak.net', 'https://ipv6.ipleak.net/?mode=json', d => d && d.ip ? { ip: d.ip, cc: d.country_code, country: d.country_name, city: d.city_name, region: d.region_name, isp: d.isp_name, asn: d.as_number ? 'AS' + d.as_number : '', tz: d.time_zone } : null],
-    ['api6.ipify', 'https://api6.ipify.org?format=json', d => d && d.ip ? { ip: d.ip } : null],
+    ['freeipapi', 'https://freeipapi.com/api/json', d => d && d.ipAddress ? {
+      ip: d.ipAddress, cc: d.countryCode, country: d.countryName,
+      city: d.cityName, region: d.regionName,
+      tz: (d.timeZones && d.timeZones[0]) || d.timeZone,
+      lat: d.latitude, lon: d.longitude
+    } : null],
+    ['api6.ipify', 'https://api6.ipify.org?format=json', d => d && d.ip ? { ip: d.ip } : null]
   ];
 
   function mergeIp(name, r) {
@@ -1649,139 +1668,147 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     if (isV4(r.ip)) { if (!IPS.v4) IPS.v4 = r.ip; }
     else if (isV6(r.ip)) { if (!IPS.v6) IPS.v6 = r.ip; }
     else return false;
+
     for (const k of ['cc', 'country', 'city', 'region', 'isp', 'asn', 'tz', 'net']) {
       if (r[k] && !IPS[k]) IPS[k] = String(r[k]).trim();
     }
     if (IPS.lat == null && num(r.lat) != null && num(r.lon) != null) {
-      IPS.lat = num(r.lat); IPS.lon = num(r.lon); IPS.acc = num(r.acc);
+      IPS.lat = num(r.lat);
+      IPS.lon = num(r.lon);
+      IPS.acc = num(r.acc);
     }
     IPS.ip = IPS.v4 || IPS.v6;
     if (!IPS.src.includes(name)) IPS.src.push(name);
     return true;
   }
 
-  $('#mask-ip').addEventListener('click', () => {
+  $('#mask-ip')?.addEventListener('click', () => {
     ipMasked = !ipMasked;
-    $('#mask-ip').classList.toggle('active', ipMasked);
-    $('#mask-lbl').textContent = ipMasked ? 'Показать' : 'Скрыть';
+    $('#mask-ip')?.classList.toggle('active', ipMasked);
+    if ($('#mask-lbl')) $('#mask-lbl').textContent = ipMasked ? 'Показать' : 'Скрыть';
     renderIp(true);
   });
 
-  function setCopy(ok) {
-    const b = $('#copy-ip'), lbl = $('#copy-label');
-    b.classList.toggle('done', ok);
-    lbl.textContent = ok ? 'Готово' : 'Копировать';
-    if (ok) setTimeout(() => { b.classList.remove('done'); lbl.textContent = 'Копировать'; }, 1500);
-  }
-
-  $('#copy-ip').addEventListener('click', async () => {
+  $('#copy-ip')?.addEventListener('click', async () => {
     if (!IPS.ip) return;
-    try { await navigator.clipboard.writeText(IPS.ip); setCopy(true); }
-    catch (e) {
-      try {
-        const t = document.createElement('textarea'); t.value = IPS.ip; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); setCopy(true);
-      } catch (e2) {}
-    }
+    try { await navigator.clipboard.writeText(IPS.ip); } catch {}
+    const btn = $('#copy-ip'), lbl = $('#copy-label');
+    btn?.classList.add('done');
+    if (lbl) lbl.textContent = 'Готово';
+    setTimeout(() => { btn?.classList.remove('done'); if (lbl) lbl.textContent = 'Копировать'; }, 1400);
   });
 
-  function renderIp(final) {
-    const S = IPS, none = !S.ip, ph = final ? '—' : '…', put = (id, v) => { $(id).textContent = v || ph; };
-    $('#ip-big').classList.toggle('none', none);
-    $('#ip-main').textContent = S.ip ? (ipMasked ? maskAddr(S.ip) : S.ip) : (final ? 'недоступно' : 'определяем…');
-    $('#ip-flag').innerHTML = S.cc ? flagEl(S.cc) : '';
-    $('#ip6line').classList.toggle('hidden', !(S.v4 && S.v6));
-    $('#ip6').textContent = ipMasked ? maskAddr(S.v6) : S.v6;
+  function renderIp(final = false) {
+    const S = IPS, none = !S.ip, ph = final ? '—' : '…';
+    const put = (id, v) => { const el = $(id); if (el) el.textContent = v || ph; };
+
+    $('#ip-big')?.classList.toggle('none', none);
+    if ($('#ip-main')) $('#ip-main').textContent = S.ip ? (ipMasked ? maskAddr(S.ip) : S.ip) : (final ? 'недоступно' : 'определяем…');
+    if ($('#ip-flag')) $('#ip-flag').innerHTML = S.cc ? flagEl(S.cc) : '';
+    $('#ip6line')?.classList.toggle('hidden', !(S.v4 && S.v6));
+    if ($('#ip6')) $('#ip6').textContent = ipMasked ? maskAddr(S.v6) : S.v6;
 
     const cname = (S.cc && regionRu(S.cc)) || S.country;
     const locParts = [cname, S.city].filter(Boolean);
-    $('#sum-loc').textContent = locParts.length ? locParts.join(', ') : ph;
-    $('#sum-isp').textContent = [S.isp, S.asn].filter(Boolean).join(' · ') || ph;
+    put('#sum-loc', locParts.length ? locParts.join(', ') : ph);
+    put('#sum-isp', [S.isp, S.asn].filter(Boolean).join(' · ') || ph);
 
-    $('#f-country').innerHTML = (S.cc || cname) ? flagEl(S.cc) + esc(cname || S.cc) : ph;
+    if ($('#f-country')) $('#f-country').innerHTML = (S.cc || cname) ? flagEl(S.cc) + esc(cname || S.cc) : ph;
     put('#f-city', S.city);
     put('#f-region', S.region);
-    $('#f-coords').textContent = S.lat != null ? (ipMasked ? '••.••, ••.••' : S.lat.toFixed(2) + ', ' + S.lon.toFixed(2)) + (S.acc ? ' · ±' + Math.round(S.acc) + ' км' : '') : ph;
+    put('#f-coords', S.lat != null ? (ipMasked ? '••.••, ••.••' : S.lat.toFixed(2) + ', ' + S.lon.toFixed(2)) + (S.acc ? ' · ±' + Math.round(S.acc) + ' км' : '') : ph);
     put('#f-isp', S.isp);
     put('#f-asn', S.asn);
     put('#f-net', ipMasked && S.net ? '•••.•••.0.0/••' : S.net);
 
     const ty = $('#f-type');
-    ty.className = '';
-    ty.innerHTML = S.type ? esc(S.type) + (S.typeSub ? '<span class="sub">' + esc(S.typeSub) + '</span>' : '') : ph;
-    if (S.typeKind) ty.className = S.typeKind;
+    if (ty) {
+      ty.className = S.typeKind || '';
+      ty.innerHTML = S.type ? esc(S.type) + (S.typeSub ? '<span class="sub">' + esc(S.typeSub) + '</span>' : '') : ph;
+    }
 
-    if (S.tz) {
-      const sys = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      $('#f-tz').innerHTML = esc(S.tz) + (sys && sys !== S.tz ? '<span class="sub warn">отличается от системного (' + esc(sys) + ')</span>' : '');
-    } else {
-      $('#f-tz').textContent = ph;
+    const tzEl = $('#f-tz');
+    if (tzEl) {
+      if (S.tz) {
+        const sys = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        tzEl.innerHTML = esc(S.tz) + (sys && sys !== S.tz ? '<span class="sub warn">отличается от системного (' + esc(sys) + ')</span>' : '');
+      } else {
+        tzEl.textContent = ph;
+      }
     }
     put('#f-src', S.src.join(', '));
 
     const chip = $('#ip-chip');
-    if (S.ip && S.cc && (S.isp || S.asn)) { setChip(chip, 'ok', 'определён'); setDot('#nd-ip', 'ok'); }
-    else if (S.ip) { setChip(chip, final ? 'warn' : 'busy', final ? 'частично' : 'определяем…'); if (final) setDot('#nd-ip', 'warn'); }
-    else { setChip(chip, final ? 'bad' : 'busy', final ? 'нет данных' : 'определяем…'); if (final) setDot('#nd-ip', 'bad'); }
-    $('#ip-log').textContent = ipLog.join('\n');
+    if (S.ip && S.cc && (S.isp || S.asn)) {
+      setChip(chip, 'ok', 'определён');
+      setDot('#nd-ip', 'ok');
+    } else if (S.ip) {
+      setChip(chip, final ? 'warn' : 'busy', final ? 'частично' : 'определяем…');
+      if (final) setDot('#nd-ip', 'warn');
+    } else {
+      setChip(chip, final ? 'bad' : 'busy', final ? 'нет данных' : 'определяем…');
+      if (final) setDot('#nd-ip', 'bad');
+    }
+
+    if ($('#ip-log')) $('#ip-log').textContent = ipLog.join('
+');
     updatePrivacyScore();
   }
 
-  async function enrichGeo(ip) {
-    const jobs = [
-      ['ipleak.net', async () => { const d = await jget('https://ipleak.net/?mode=json&ip=' + encodeURIComponent(ip), 6000); return d && { ip, cc: d.country_code, country: d.country_name, city: d.city_name, region: d.region_name, isp: d.isp_name, asn: d.as_number ? 'AS' + d.as_number : '', tz: d.time_zone, lat: d.latitude, lon: d.longitude, acc: d.accuracy_radius }; }],
-      ['ipwho.is', async () => { const d = await jget('https://ipwho.is/' + encodeURIComponent(ip), 6000); return d && d.success !== false && { ip, cc: d.country_code, country: d.country, city: d.city, region: d.region, isp: d.connection && (d.connection.isp || d.connection.org), asn: d.connection && d.connection.asn ? 'AS' + d.connection.asn : '', tz: d.timezone && d.timezone.id, lat: d.latitude, lon: d.longitude }; }],
-    ];
-    for (const [name, fn] of jobs) {
-      if (IPS.cc && IPS.city && (IPS.isp || IPS.asn) && IPS.tz) return;
-      const t0 = performance.now();
-      try {
-        const r = await fn();
-        if (r) { mergeIp(name, r); ipLog.push('✓ ' + name + ' (по IP) — ' + Math.round(performance.now() - t0) + ' мс'); renderIp(false); }
-        else ipLog.push('· ' + name + ' (по IP) — пустой ответ');
-      } catch (e) { ipLog.push('✗ ' + name + ' (по IP) — ' + why(e)); }
+  async function enrichFromRipe(ip) {
+    const t0 = performance.now();
+    try {
+      const [pRes, gRes] = await Promise.allSettled([
+        jget('https://stat.ripe.net/data/prefix-overview/data.json?resource=' + encodeURIComponent(ip), 5000),
+        jget('https://stat.ripe.net/data/geoloc/data.json?resource=' + encodeURIComponent(ip), 5000)
+      ]);
+      const pData = pRes.status === 'fulfilled' ? pRes.value?.data : null;
+      const gData = gRes.status === 'fulfilled' ? gRes.value?.data?.locations?.[0] : null;
+      const asnObj = pData?.asns?.[0];
+      const net = pData?.resource && String(pData.resource).includes('/') ? pData.resource : '';
+      if (asnObj || gData || net) {
+        mergeIp('RIPE', {
+          ip, net,
+          cc: gData?.country,
+          city: gData?.city,
+          isp: asnObj ? String(asnObj.holder || '').replace(/^[A-Z0-9-]+\s+/, '') : '',
+          asn: asnObj ? 'AS' + asnObj.asn : ''
+        });
+        ipLog.push('✓ RIPE — ' + Math.round(performance.now() - t0) + ' мс');
+        renderIp(false);
+      }
+    } catch (e) {
+      ipLog.push('✗ RIPE — ' + why(e));
     }
   }
 
-  async function ripeInfo(ip) {
-    const t0 = performance.now();
-    const [a, g] = await Promise.allSettled([
-      jget('https://stat.ripe.net/data/prefix-overview/data.json?resource=' + encodeURIComponent(ip), 7000),
-      jget('https://stat.ripe.net/data/geoloc/data.json?resource=' + encodeURIComponent(ip), 7000)
-    ]);
-    const d = a.value && a.value.data, as = d && d.asns && d.asns[0], lo = g.value && g.value.data && g.value.data.locations && g.value.data.locations[0];
-    const net = d && d.resource && String(d.resource).includes('/') ? d.resource : '';
-    if (as || lo || net) {
-      mergeIp('RIPE', { ip, net, cc: lo && lo.country, city: lo && lo.city, isp: as && (as.holder || '').replace(/^[A-Z0-9-]+\s+/, ''), asn: as ? 'AS' + as.asn : '' });
-      ipLog.push('✓ RIPE (подсеть, ASN) — ' + Math.round(performance.now() - t0) + ' мс');
-      renderIp(false);
-    } else ipLog.push('✗ RIPE — нет данных');
-  }
-
-  async function ipType(ip) {
+  async function enrichIpType(ip) {
     const t0 = performance.now();
     try {
-      const d = await jget('https://api.ipapi.is/?q=' + encodeURIComponent(ip), 7000);
-      if (!d || !d.ip) throw new Error('пустой ответ');
+      const d = await jget('https://api.ipapi.is/?q=' + encodeURIComponent(ip), 5000);
+      if (!d || !d.ip) return;
       const T = { isp: 'провайдер', hosting: 'хостинг', business: 'бизнес', education: 'образование', government: 'госсектор', banking: 'банк' };
       const at = d.asn && d.asn.type;
-      let type, kind = 'good';
-      if (d.is_tor) { type = 'Tor'; kind = 'badc'; }
-      else if (d.is_vpn) { type = 'VPN'; kind = 'warnc'; }
-      else if (d.is_proxy) { type = 'Прокси'; kind = 'warnc'; }
-      else if (d.is_datacenter) { type = 'Дата-центр / хостинг'; kind = 'warnc'; }
-      else if (d.is_mobile) { type = 'Мобильная сеть'; }
-      else type = 'Обычный (жилой / офисный)';
-      IPS.type = type; IPS.typeKind = kind; IPS.typeSub = at ? 'сеть: ' + (T[at] || at) : '';
-      ipLog.push('✓ ipapi.is (тип IP) — ' + Math.round(performance.now() - t0) + ' мс');
+      if (d.is_tor) { IPS.type = 'Tor'; IPS.typeKind = 'badc'; }
+      else if (d.is_vpn) { IPS.type = 'VPN'; IPS.typeKind = 'warnc'; }
+      else if (d.is_proxy) { IPS.type = 'Прокси'; IPS.typeKind = 'warnc'; }
+      else if (d.is_datacenter) { IPS.type = 'Дата-центр / хостинг'; IPS.typeKind = 'warnc'; }
+      else if (d.is_mobile) { IPS.type = 'Мобильная сеть'; IPS.typeKind = 'good'; }
+      else { IPS.type = 'Обычный (жилой / офисный)'; IPS.typeKind = 'good'; }
+      IPS.typeSub = at ? 'сеть: ' + (T[at] || at) : '';
+      ipLog.push('✓ ipapi.is — ' + Math.round(performance.now() - t0) + ' мс');
       renderIp(false);
-    } catch (e) { ipLog.push('✗ ipapi.is (тип IP) — ' + why(e)); }
+    } catch (e) {
+      ipLog.push('✗ ipapi.is — ' + why(e));
+    }
   }
 
-  let ipDoneResolve, ipDone = Promise.resolve();
   async function runIp() {
-    ipDone = new Promise(r => ipDoneResolve = r);
-    Object.assign(IPS, { v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '', isp: '', asn: '', tz: '', lat: null, lon: null, acc: null, net: '', type: '', typeKind: '', typeSub: '', src: [] });
+    Object.assign(IPS, {
+      v4: '', v6: '', ip: '', cc: '', country: '', city: '', region: '',
+      isp: '', asn: '', tz: '', lat: null, lon: null, acc: null,
+      net: '', type: '', typeKind: '', typeSub: '', src: []
+    });
     ipLog.length = 0;
     setChip($('#ip-chip'), 'busy', 'определяем…');
     renderIp(false);
@@ -1789,43 +1816,37 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     await Promise.allSettled(IP_SOURCES.map(async ([name, url, jparse, tparse]) => {
       const t0 = performance.now();
       try {
-        const raw = await http(url, { ms: 6500 });
-        const r = tparse ? tparse(raw) : jparse(JSON.parse(raw));
-        const ok = mergeIp(name, r);
-        ipLog.push((ok ? '✓ ' : '· ') + name + ' — ' + (ok ? Math.round(performance.now() - t0) + ' мс' : 'нет IP в ответе'));
+        const raw = await http(url, { ms: 4500 });
+        const data = tparse ? tparse(raw) : jparse(JSON.parse(raw));
+        const ok = mergeIp(name, data);
+        ipLog.push((ok ? '✓ ' : '· ') + name + ' — ' + Math.round(performance.now() - t0) + ' мс');
         if (ok) renderIp(false);
-      } catch (e) { ipLog.push('✗ ' + name + ' — ' + why(e)); }
+      } catch (e) {
+        ipLog.push('✗ ' + name + ' — ' + why(e));
+      }
     }));
-    renderIp(false);
 
-    let known = IPS.v4 || IPS.v6;
-    if (!known) {
-      await Promise.race([stunReady, sleep(7000)]);
-      if (STUN_IPS.length) { mergeIp('WebRTC/STUN', { ip: STUN_IPS[0] }); known = STUN_IPS[0]; }
-    }
+    const known = IPS.v4 || IPS.v6;
     if (known) {
-      const jobs = [ripeInfo(known), ipType(known)];
-      if (!(IPS.cc && IPS.city && (IPS.isp || IPS.asn))) jobs.push(enrichGeo(known));
-      await Promise.race([Promise.allSettled(jobs), sleep(12000)]);
+      await Promise.allSettled([enrichFromRipe(known), enrichIpType(known)]);
     }
     renderIp(true);
-    ipDoneResolve();
   }
 
-  /* ---------- Speedtest (Cloudflare Edge) ---------- */
+  /* ---------- Speedtest (Multi-source with live chart) ---------- */
   function drawSpeedGraph(points, mode) {
     const c = $('#spd-chart');
-    if (!c) return;
+    if (!c || !points.length) return;
     const ctx = c.getContext('2d');
     const W = c.width, H = c.height;
     ctx.clearRect(0, 0, W, H);
-    if (points.length < 2) return;
     const maxV = Math.max(10, ...points) * 1.15;
-    const stepX = W / (points.length - 1);
+    const pts = points.length === 1 ? [points[0], points[0]] : points;
+    const stepX = W / (pts.length - 1);
 
     ctx.beginPath();
     ctx.moveTo(0, H);
-    points.forEach((v, i) => {
+    pts.forEach((v, i) => {
       const x = i * stepX, y = H - (v / maxV) * (H - 12) - 4;
       ctx.lineTo(x, y);
     });
@@ -1838,7 +1859,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     ctx.fill();
 
     ctx.beginPath();
-    points.forEach((v, i) => {
+    pts.forEach((v, i) => {
       const x = i * stepX, y = H - (v / maxV) * (H - 12) - 4;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
@@ -1847,75 +1868,193 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     ctx.stroke();
   }
 
+  const DL_ENDPOINTS = [
+    sz => 'https://speed.cloudflare.com/__down?bytes=' + sz + '&_=' + Math.random(),
+    sz => 'https://cachefly.cachefly.net/' + (sz >= 5000000 ? '10mb.test' : '1mb.test') + '?_=' + Math.random(),
+    () => 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Fronalpstock_big.jpg?_=' + Math.random()
+  ];
+
+  const UL_ENDPOINTS = [
+    'https://speed.cloudflare.com/__up',
+    'https://httpbin.org/post',
+    'https://postman-echo.com/post'
+  ];
+
   let spdBusy = false;
   async function runSpeedtest() {
     if (spdBusy) return;
     spdBusy = true;
     const btn = $('#spd-run'), chip = $('#spd-chip'), note = $('#spd-note');
-    btn.disabled = true; btn.textContent = 'Тестируем…';
+    if (btn) { btn.disabled = true; btn.textContent = 'Тестируем…'; }
     setChip(chip, 'busy', 'тест канала');
-    $('#spd-dl').innerHTML = '…<span class="sub">Мбит/с</span>';
-    $('#spd-ul').innerHTML = '…<span class="sub">Мбит/с</span>';
-    $('#spd-ping').innerHTML = '…<span class="sub">мс</span>';
+    if ($('#spd-dl')) $('#spd-dl').innerHTML = '…<span class="sub">Мбит/с</span>';
+    if ($('#spd-ul')) $('#spd-ul').innerHTML = '…<span class="sub">Мбит/с</span>';
+    if ($('#spd-ping')) $('#spd-ping').innerHTML = '…<span class="sub">мс</span>';
 
     try {
+      const pingTargets = [
+        'https://speed.cloudflare.com/__down?bytes=0',
+        'https://www.cloudflare.com/cdn-cgi/trace',
+        'https://www.google.com/generate_204'
+      ];
       const pings = [];
-      for (let i = 0; i < 4; i++) {
-        const t0 = performance.now();
-        await fetch('https://speed.cloudflare.com/__down?bytes=0&_=' + Math.random(), { cache: 'no-store' });
-        pings.push(performance.now() - t0);
+      for (const base of pingTargets) {
+        const batch = [];
+        for (let i = 0; i < 3; i++) {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 3000);
+          try {
+            const t0 = performance.now();
+            await fetch(base + (base.includes('?') ? '&' : '?') + '_=' + Math.random(), {
+              cache: 'no-store', mode: 'no-cors', signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+            });
+            batch.push(performance.now() - t0);
+          } catch {}
+          finally { clearTimeout(tid); }
+        }
+        if (batch.length) {
+          pings.push(...batch);
+          break;
+        }
       }
-      $('#spd-ping').innerHTML = Math.round(median(pings)) + '<span class="sub">мс</span>';
+      if (pings.length && $('#spd-ping')) {
+        $('#spd-ping').innerHTML = Math.round(median(pings)) + '<span class="sub">мс</span>';
+      } else if ($('#spd-ping')) {
+        $('#spd-ping').innerHTML = '—<span class="sub">мс</span>';
+      }
 
-      note.textContent = 'Замер скачивания (Download)…';
+      if (note) note.textContent = 'Замер скачивания (Download)…';
       const dlPoints = [];
       const dlSizes = [1000000, 3000000, 6000000, 12000000];
       let bestDl = 0;
-      for (const sz of dlSizes) {
-        const t0 = performance.now();
-        const r = await fetch('https://speed.cloudflare.com/__down?bytes=' + sz + '&_=' + Math.random(), { cache: 'no-store' });
-        const buf = await r.arrayBuffer();
-        const dt = Math.max(0.01, (performance.now() - t0) / 1000);
-        const mbps = (buf.byteLength * 8) / (dt * 1e6);
-        dlPoints.push(mbps);
-        bestDl = Math.max(bestDl, mbps);
-        $('#spd-dl').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
-        drawSpeedGraph(dlPoints, 'dl');
-        if (dt > 2.2) break;
-      }
-      STATE.spdDl = bestDl.toFixed(1);
-      $('#spd-dl').innerHTML = STATE.spdDl + '<span class="sub">Мбит/с</span>';
+      let activeDlFn = null;
 
-      note.textContent = 'Замер отдачи (Upload)…';
+      for (const fn of DL_ENDPOINTS) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 4000);
+        try {
+          const t0 = performance.now();
+          const r = await fetch(fn(1000000), { cache: 'no-store', signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const buf = await r.arrayBuffer();
+          const dt = Math.max(0.015, (performance.now() - t0) / 1000);
+          const mbps = (buf.byteLength * 8) / (dt * 1e6);
+          if (mbps > 0.05) {
+            activeDlFn = fn;
+            dlPoints.push(mbps);
+            bestDl = Math.max(bestDl, mbps);
+            if ($('#spd-dl')) $('#spd-dl').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+            drawSpeedGraph(dlPoints, 'dl');
+            break;
+          }
+        } catch {}
+        finally { clearTimeout(tid); }
+      }
+
+      if (activeDlFn) {
+        for (const sz of dlSizes.slice(1)) {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            const t0 = performance.now();
+            const r = await fetch(activeDlFn(sz), { cache: 'no-store', signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+            if (!r.ok) break;
+            const buf = await r.arrayBuffer();
+            const dt = Math.max(0.015, (performance.now() - t0) / 1000);
+            const mbps = (buf.byteLength * 8) / (dt * 1e6);
+            dlPoints.push(mbps);
+            bestDl = Math.max(bestDl, mbps);
+            if ($('#spd-dl')) $('#spd-dl').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+            drawSpeedGraph(dlPoints, 'dl');
+            if (dt > 2.2) break;
+          } catch { break; }
+          finally { clearTimeout(tid); }
+        }
+      }
+
+      if (bestDl > 0) {
+        STATE.spdDl = bestDl.toFixed(1);
+        if ($('#spd-dl')) $('#spd-dl').innerHTML = STATE.spdDl + '<span class="sub">Мбит/с</span>';
+      } else {
+        if ($('#spd-dl')) $('#spd-dl').innerHTML = '—<span class="sub">Мбит/с</span>';
+      }
+
+      if (note) note.textContent = 'Замер отдачи (Upload)…';
       const ulPoints = [];
-      const ulSizes = [500000, 1500000, 3500000];
+      const ulSizes = [400000, 1200000, 2500000];
       let bestUl = 0;
-      for (const sz of ulSizes) {
-        const payload = new Uint8Array(sz);
-        const t0 = performance.now();
-        await fetch('https://speed.cloudflare.com/__up', { method: 'POST', body: payload, cache: 'no-store' });
-        const dt = Math.max(0.01, (performance.now() - t0) / 1000);
-        const mbps = (sz * 8) / (dt * 1e6);
-        ulPoints.push(mbps);
-        bestUl = Math.max(bestUl, mbps);
-        $('#spd-ul').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
-        drawSpeedGraph(ulPoints, 'ul');
-        if (dt > 2.2) break;
-      }
-      STATE.spdUl = bestUl.toFixed(1);
-      $('#spd-ul').innerHTML = STATE.spdUl + '<span class="sub">Мбит/с</span>';
+      let activeUlUrl = null;
 
-      setChip(chip, 'ok', 'завершён');
-      note.textContent = 'Замер завершён (пиковая скорость до узла Cloudflare Edge).';
+      for (const u of UL_ENDPOINTS) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 4500);
+        try {
+          const payload = new Uint8Array(250000);
+          const t0 = performance.now();
+          const r = await fetch(u + '?_=' + Math.random(), {
+            method: 'POST', body: payload, cache: 'no-store',
+            signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const dt = Math.max(0.015, (performance.now() - t0) / 1000);
+          const mbps = (payload.byteLength * 8) / (dt * 1e6);
+          activeUlUrl = u;
+          ulPoints.push(mbps);
+          bestUl = Math.max(bestUl, mbps);
+          if ($('#spd-ul')) $('#spd-ul').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+          drawSpeedGraph(ulPoints, 'ul');
+          break;
+        } catch {}
+        finally { clearTimeout(tid); }
+      }
+
+      if (activeUlUrl) {
+        for (const sz of ulSizes.slice(1)) {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            const payload = new Uint8Array(sz);
+            const t0 = performance.now();
+            const r = await fetch(activeUlUrl + '?_=' + Math.random(), {
+              method: 'POST', body: payload, cache: 'no-store',
+              signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+            });
+            if (!r.ok) break;
+            const dt = Math.max(0.015, (performance.now() - t0) / 1000);
+            const mbps = (sz * 8) / (dt * 1e6);
+            ulPoints.push(mbps);
+            bestUl = Math.max(bestUl, mbps);
+            if ($('#spd-ul')) $('#spd-ul').innerHTML = mbps.toFixed(1) + '<span class="sub">Мбит/с</span>';
+            drawSpeedGraph(ulPoints, 'ul');
+            if (dt > 2.2) break;
+          } catch { break; }
+          finally { clearTimeout(tid); }
+        }
+      }
+
+      if (bestUl > 0) {
+        STATE.spdUl = bestUl.toFixed(1);
+        if ($('#spd-ul')) $('#spd-ul').innerHTML = STATE.spdUl + '<span class="sub">Мбит/с</span>';
+      } else {
+        if ($('#spd-ul')) $('#spd-ul').innerHTML = '—<span class="sub">Мбит/с</span>';
+      }
+
+      if (bestDl > 0 || bestUl > 0) {
+        setChip(chip, 'ok', 'завершён');
+        if (note) note.textContent = 'Замер завершён (пиковая скорость по доступным тестовым узлам).';
+      } else {
+        setChip(chip, 'warn', 'ограничено');
+        if (note) note.textContent = 'Тестовые серверы скорости заблокированы сетью, файрволом или расширением.';
+      }
     } catch (e) {
       setChip(chip, 'warn', 'ошибка');
-      note.textContent = 'Не удалось завершить спидтест: ' + why(e);
+      if (note) note.textContent = 'Спидтест не выполнен: ' + why(e);
     } finally {
-      btn.disabled = false; btn.textContent = 'Замерить заново';
+      if (btn) { btn.disabled = false; btn.textContent = 'Замерить заново'; }
       spdBusy = false;
     }
   }
-  $('#spd-run').addEventListener('click', runSpeedtest);
+  $('#spd-run')?.addEventListener('click', runSpeedtest);
 
   /* ---------- Latency & DPI Matrix ---------- */
   const LAT_RU = [
@@ -1937,7 +2076,9 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
 
   async function probe(url) {
     const t = performance.now();
-    await http(url + (url.includes('?') ? '&' : '?') + '_=' + Math.random().toString(36).slice(2), { ms: 4500, mode: 'no-cors', cache: 'no-store' });
+    await http(url + (url.includes('?') ? '&' : '?') + '_=' + Math.random().toString(36).slice(2), {
+      ms: 4000, mode: 'no-cors', cache: 'no-store'
+    });
     return performance.now() - t;
   }
 
@@ -1945,14 +2086,16 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     const val = $('#lat-val'), note = $('#lat-note'), chip = $('#lat-chip');
     const ruBox = $('#lat-targets-ru'), glBox = $('#lat-targets-gl');
     const st = ['min', 'max', 'jit', 'loss'].map(k => $('#lat-' + k));
-    setChip(chip, 'busy', 'измеряем…'); val.textContent = '…'; note.textContent = '';
-    st.forEach(e => { e.textContent = '…'; e.className = ''; });
+    setChip(chip, 'busy', 'измеряем…');
+    if (val) val.textContent = '…';
+    if (note) note.textContent = '';
+    st.forEach(e => { if (e) { e.textContent = '…'; e.className = ''; } });
 
     const renderList = arr => arr.map(([n]) =>
       '<div class="t-item" data-n="' + esc(n) + '"><span>' + esc(n) + '</span><b>…</b><i class="t-bar"></i></div>'
     ).join('');
-    ruBox.innerHTML = renderList(LAT_RU);
-    glBox.innerHTML = renderList(LAT_GL);
+    if (ruBox) ruBox.innerHTML = renderList(LAT_RU);
+    if (glBox) glBox.innerHTML = renderList(LAT_GL);
 
     const all = [...LAT_RU, ...LAT_GL];
     let sent = 0, failed = 0;
@@ -1966,15 +2109,17 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         await probe(url);
         for (let i = 0; i < 3; i++) {
           sent++;
-          try { s.push(await probe(url)); } catch (e) { failed++; }
+          try { s.push(await probe(url)); } catch { failed++; }
         }
-      } catch (e) { failed++; }
+      } catch {
+        failed++;
+      }
       const med = median(s);
       for (let i = 1; i < s.length; i++) diffs.push(Math.abs(s[i] - s[i - 1]));
 
       if (row) {
         const bar = row.querySelector('.t-bar');
-        if (isNaN(med)) {
+        if (Number.isNaN(med)) {
           row.className = 't-item no';
           row.querySelector('b').textContent = 'недоступен';
           if (bar) bar.style.width = '0';
@@ -1989,382 +2134,388 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       return { name, med };
     }));
 
-    const okr = res.filter(r => !isNaN(r.med)), loss = sent ? failed / sent * 100 : 0;
-    $('#lat-loss').textContent = loss.toFixed(loss && loss < 10 ? 1 : 0) + ' %';
-    $('#lat-loss').className = loss === 0 ? 'good' : loss < 20 ? 'warnc' : 'badc';
+    const okr = res.filter(r => !Number.isNaN(r.med));
+    const loss = sent ? (failed / sent) * 100 : 0;
+    if ($('#lat-loss')) {
+      $('#lat-loss').textContent = loss.toFixed(loss && loss < 10 ? 1 : 0) + ' %';
+      $('#lat-loss').className = loss === 0 ? 'good' : loss < 20 ? 'warnc' : 'badc';
+    }
 
     if (!okr.length) {
-      val.textContent = '—'; STATE.latMed = null;
-      ['min', 'max', 'jit'].forEach(k => { $('#lat-' + k).textContent = '—'; });
-      setChip(chip, 'bad', 'нет ответа'); setDot('#nd-speed', 'bad');
-      note.textContent = 'Ни один из ' + res.length + ' узлов не ответил.';
+      if (val) val.textContent = '—';
+      STATE.latMed = null;
+      ['min', 'max', 'jit'].forEach(k => { const el = $('#lat-' + k); if (el) el.textContent = '—'; });
+      setChip(chip, 'bad', 'нет ответа');
+      setDot('#nd-speed', 'bad');
+      if (note) note.textContent = 'Ни один из ' + res.length + ' узлов не ответил.';
       return;
     }
+
     const meds = okr.map(r => r.med);
     const totalMed = Math.round(median(meds));
     STATE.latMed = totalMed;
-    val.textContent = totalMed;
-    $('#lat-min').textContent = Math.round(Math.min(...meds)) + ' мс';
-    $('#lat-max').textContent = Math.round(Math.max(...meds)) + ' мс';
+    if (val) val.textContent = String(totalMed);
+    if ($('#lat-min')) $('#lat-min').textContent = Math.round(Math.min(...meds)) + ' мс';
+    if ($('#lat-max')) $('#lat-max').textContent = Math.round(Math.max(...meds)) + ' мс';
     const jit = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
-    $('#lat-jit').textContent = jit.toFixed(1) + ' мс';
+    if ($('#lat-jit')) $('#lat-jit').textContent = jit.toFixed(1) + ' мс';
 
-    const down = res.filter(r => isNaN(r.med)).map(r => r.name);
+    const down = res.filter(r => Number.isNaN(r.med)).map(r => r.name);
     setChip(chip, down.length === 0 ? 'ok' : 'warn', down.length === 0 ? 'все доступны' : (res.length - down.length) + ' из ' + res.length);
     setDot('#nd-speed', down.length === 0 ? 'ok' : 'warn');
-    note.textContent = 'Медиана по ' + okr.length + ' узлам.' + (down.length ? ' Не ответили (возможна блокировка или недоступность): ' + down.join(', ') + '.' : '');
+    if (note) {
+      note.textContent = 'Медиана по ' + okr.length + ' узлам.' +
+        (down.length ? ' Не ответили: ' + down.join(', ') + '.' : '');
+    }
   }
 
   /* ---------- Connection Timing ---------- */
-  const ms = v => (v == null || !isFinite(v) || v < 0) ? '—' : (v < 1 ? '< 1 мс' : Math.round(v) + ' мс');
-  async function runConn() {
-    const chip = $('#conn-chip'), n = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    let nav = null;
-    try { nav = performance.getEntriesByType('navigation')[0] || null; } catch (e) {}
-    const proto = nav && nav.nextHopProtocol ? ({ h2: 'HTTP/2', h3: 'HTTP/3 (QUIC)', 'http/1.1': 'HTTP/1.1', 'http/1.0': 'HTTP/1.0' }[nav.nextHopProtocol] || nav.nextHopProtocol) : '';
-    const https = location.protocol === 'https:';
-    $('#c-proto').innerHTML = (proto ? esc(proto) : (https ? 'HTTPS' : 'HTTP')) + '<span class="sub">' + (https ? 'TLS · зашифровано' : (location.protocol === 'file:' ? 'локальный файл' : 'без шифрования')) + '</span>';
+  const fmtMs = v => (v == null || !Number.isFinite(v) || v < 0) ? '—' : (v < 1 ? '< 1 мс' : Math.round(v) + ' мс');
 
-    if (nav) {
-      $('#c-dns').textContent = nav.domainLookupEnd - nav.domainLookupStart <= 0 ? '0 мс (кэш)' : ms(nav.domainLookupEnd - nav.domainLookupStart);
-      $('#c-tcp').textContent = nav.connectEnd - nav.connectStart <= 0 ? '0 мс (повтор)' : ms((nav.secureConnectionStart > 0 ? nav.secureConnectionStart : nav.connectEnd) - nav.connectStart);
-      $('#c-tls').textContent = nav.secureConnectionStart > 0 ? ms(nav.connectEnd - nav.secureConnectionStart) : (https ? '—' : 'нет');
-      $('#c-ttfb').textContent = ms(nav.responseStart - nav.requestStart);
-      $('#c-load').textContent = nav.loadEventEnd > 0 ? ms(nav.loadEventEnd - nav.startTime) : ms(nav.domContentLoadedEventEnd - nav.startTime);
-      $('#c-size').textContent = nav.transferSize ? (nav.transferSize / 1024).toFixed(0) + ' КБ' : (nav.encodedBodySize ? (nav.encodedBodySize / 1024).toFixed(0) + ' КБ' : '—');
-    } else {
-      ['dns', 'tcp', 'tls', 'ttfb', 'load', 'size'].forEach(k => { $('#c-' + k).textContent = '—'; });
+  async function runConn() {
+    const chip = $('#conn-chip');
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let nav = null;
+    try { nav = performance.getEntriesByType('navigation')[0] || null; } catch {}
+
+    const proto = nav?.nextHopProtocol
+      ? ({ h2: 'HTTP/2', h3: 'HTTP/3 (QUIC)', 'http/1.1': 'HTTP/1.1', 'http/1.0': 'HTTP/1.0' }[nav.nextHopProtocol] || nav.nextHopProtocol)
+      : '';
+    const https = location.protocol === 'https:';
+
+    if ($('#c-proto')) {
+      $('#c-proto').innerHTML = (proto ? esc(proto) : (https ? 'HTTPS' : 'HTTP')) +
+        '<span class="sub">' + (https ? 'TLS · зашифровано' : (location.protocol === 'file:' ? 'локальный файл' : 'без шифрования')) + '</span>';
     }
 
-    $('#c-net').innerHTML = n
-      ? esc([n.effectiveType, n.downlink ? '~' + n.downlink + ' Мбит/с' : ''].filter(Boolean).join(', ') || '—') + (n.rtt != null ? '<span class="sub">RTT ' + n.rtt + ' мс' + (n.saveData ? ' · экономия' : '') + '</span>' : '')
-      : 'API недоступен';
+    if (nav) {
+      if ($('#c-dns')) $('#c-dns').textContent = nav.domainLookupEnd - nav.domainLookupStart <= 0 ? '0 мс (кэш)' : fmtMs(nav.domainLookupEnd - nav.domainLookupStart);
+      if ($('#c-tcp')) $('#c-tcp').textContent = nav.connectEnd - nav.connectStart <= 0 ? '0 мс (повтор)' : fmtMs((nav.secureConnectionStart > 0 ? nav.secureConnectionStart : nav.connectEnd) - nav.connectStart);
+      if ($('#c-tls')) $('#c-tls').textContent = nav.secureConnectionStart > 0 ? fmtMs(nav.connectEnd - nav.secureConnectionStart) : (https ? '—' : 'нет');
+      if ($('#c-ttfb')) $('#c-ttfb').textContent = fmtMs(nav.responseStart - nav.requestStart);
+      if ($('#c-load')) $('#c-load').textContent = nav.loadEventEnd > 0 ? fmtMs(nav.loadEventEnd - nav.startTime) : fmtMs(nav.domContentLoadedEventEnd - nav.startTime);
+      if ($('#c-size')) $('#c-size').textContent = nav.transferSize ? (nav.transferSize / 1024).toFixed(0) + ' КБ' : (nav.encodedBodySize ? (nav.encodedBodySize / 1024).toFixed(0) + ' КБ' : '—');
+    }
+
+    if ($('#c-net')) {
+      $('#c-net').innerHTML = conn
+        ? esc([conn.effectiveType, conn.downlink ? '~' + conn.downlink + ' Мбит/с' : ''].filter(Boolean).join(', ') || '—') +
+          (conn.rtt != null ? '<span class="sub">RTT ' + conn.rtt + ' мс' + (conn.saveData ? ' · экономия' : '') + '</span>' : '')
+        : 'API недоступен';
+    }
 
     if (location.protocol === 'file:') {
-      $('#c-rtt').textContent = '—';
+      if ($('#c-rtt')) $('#c-rtt').textContent = '—';
       setChip(chip, 'warn', 'файл на диске');
       return;
     }
-    const s = [];
-    for (let i = 0; i < 4; i++) {
+
+    const samples = [];
+    for (let i = 0; i < 3; i++) {
       try {
         const t = performance.now();
-        await http(location.pathname + '?_=' + Math.random().toString(36).slice(2), { ms: 5000, method: 'HEAD', cache: 'no-store' });
-        s.push(performance.now() - t);
-      } catch (e) {}
+        await http(location.pathname + '?_=' + Math.random().toString(36).slice(2), { ms: 4000, method: 'HEAD' });
+        samples.push(performance.now() - t);
+      } catch {}
     }
-    if (s.length) {
-      $('#c-rtt').textContent = ms(median(s));
+
+    if (samples.length) {
+      if ($('#c-rtt')) $('#c-rtt').textContent = fmtMs(median(samples));
       setChip(chip, https ? 'ok' : 'warn', https ? 'защищено' : 'без шифрования');
     } else {
-      $('#c-rtt').textContent = '—';
+      if ($('#c-rtt')) $('#c-rtt').textContent = '—';
       setChip(chip, 'warn', 'нет ответа');
     }
   }
 
   /* ---------- WebRTC ---------- */
-  const STUN_IPS = [];
-  let stunResolve, stunReady = new Promise(r => stunResolve = r);
   const isPriv4 = a => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(a);
   const isLocal6 = a => /^(fe80|fc|fd)/i.test(a);
 
-  function gather(msx) {
+  function gatherIce(maxMs = 4500) {
     return new Promise(resolve => {
       const out = [];
-      let pc, done = false;
-      const fin = () => { if (done) return; done = true; try { pc && pc.close(); } catch (e) {} resolve(out); };
+      let pc = null, done = false;
+      const fin = () => {
+        if (done) return;
+        done = true;
+        try { pc?.close(); } catch {}
+        resolve(out);
+      };
       try {
-        pc = new RTCPeerConnection({ iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478', 'stun:stun.nextcloud.com:443', 'stun:stun.services.mozilla.com:3478'] }] });
+        if (!('RTCPeerConnection' in window)) return fin();
+        pc = new RTCPeerConnection({
+          iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }]
+        });
         pc.createDataChannel('netip');
         pc.onicecandidate = e => {
           if (!e.candidate) return fin();
-          const p = e.candidate.candidate.trim().split(/\s+/), i = p.indexOf('typ');
-          if (p.length > 7 && i > 0) out.push({ addr: p[4], type: p[i + 1] });
+          const p = e.candidate.candidate.trim().split(/\s+/);
+          const idx = p.indexOf('typ');
+          if (p.length > 7 && idx > 0) out.push({ addr: p[4], type: p[idx + 1] });
         };
-        pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') fin(); };
+        pc.onicegatheringstatechange = () => {
+          if (pc.iceGatheringState === 'complete') fin();
+        };
         pc.createOffer().then(o => pc.setLocalDescription(o)).catch(fin);
-        setTimeout(fin, msx);
-      } catch (e) { fin(); }
+        setTimeout(fin, maxMs);
+      } catch {
+        fin();
+      }
     });
   }
 
   async function runWebrtc() {
-    stunReady = new Promise(r => stunResolve = r);
-    STUN_IPS.length = 0;
-    STATE.webrtcLeak = false; STATE.webrtcLocal = false;
+    STATE.webrtcLeak = false;
+    STATE.webrtcLocal = false;
     const chip = $('#rtc-chip'), V = $('#rtc-verdict');
-    const say = (k, t, p) => { V.className = 'verdict ' + k; $('#rtc-vt').textContent = t; $('#rtc-vp').textContent = p; };
+    const say = (k, t, p) => {
+      if (!V) return;
+      V.className = 'verdict ' + k;
+      V.hidden = false;
+      if ($('#rtc-vt')) $('#rtc-vt').textContent = t;
+      if ($('#rtc-vp')) $('#rtc-vp').textContent = p;
+    };
+
     setChip(chip, 'busy', 'проверяем…');
-    $('#rtc-local').textContent = '…'; $('#rtc-pub').textContent = '…';
-    V.classList.add('hidden');
+    if ($('#rtc-local')) $('#rtc-local').textContent = '…';
+    if ($('#rtc-pub')) $('#rtc-pub').textContent = '…';
+    if (V) V.hidden = true;
 
-    if (!('RTCPeerConnection' in window)) {
-      $('#rtc-local').textContent = 'недоступен'; $('#rtc-pub').textContent = 'недоступен';
-      setChip(chip, 'ok', 'отключён'); setDot('#nd-leaks', 'ok');
-      say('ok', 'Утечек через WebRTC нет', 'В этом браузере WebRTC отключён — раскрыть адрес через него невозможно.');
-      stunResolve(); updatePrivacyScore(); return;
-    }
-
-    const cands = await gather(6000);
+    const cands = await gatherIce(4500);
     const uniq = a => [...new Set(a)];
     const mdns = uniq(cands.filter(c => /\.local$/i.test(c.addr)).map(c => c.addr));
     const locals = uniq(cands.filter(c => !/\.local$/i.test(c.addr) && (isPriv4(c.addr) || isLocal6(c.addr))).map(c => c.addr));
     const pubs = uniq(cands.filter(c => isIp(c.addr) && !isPriv4(c.addr) && !isLocal6(c.addr)).map(c => c.addr));
-    pubs.forEach(a => STUN_IPS.push(a));
-    stunResolve();
 
-    await Promise.race([ipDone, sleep(15000)]);
-    $('#rtc-local').innerHTML = locals.length ? locals.map(esc).join('<br>') : (mdns.length ? 'скрыты (mDNS)<span class="sub">виден только анонимный адрес</span>' : 'не обнаружены');
-    const known = [IPS.v4, IPS.v6].filter(Boolean), mism = [];
-    $('#rtc-pub').innerHTML = pubs.length
-      ? pubs.map(a => {
-          const m = known.includes(a);
-          if (known.length && !m) mism.push(a);
-          return esc(a) + (known.length ? '<span class="tag ' + (m ? 'ok' : 'bad') + '">' + (m ? '= IP сайта' : '≠ IP сайта') + '</span>' : '');
-        }).join('<br>')
-      : 'не обнаружены<span class="sub">STUN недоступен или WebRTC ограничен</span>';
+    if (!IPS.ip && pubs.length) {
+      mergeIp('WebRTC/STUN', { ip: pubs[0] });
+      renderIp(true);
+    }
+
+    if ($('#rtc-local')) {
+      $('#rtc-local').innerHTML = locals.length
+        ? locals.map(esc).join('<br>')
+        : (mdns.length ? 'скрыты (mDNS)' : 'не обнаружены');
+    }
+
+    const known = [IPS.v4, IPS.v6].filter(Boolean);
+    const mism = [];
+    if ($('#rtc-pub')) {
+      $('#rtc-pub').innerHTML = pubs.length
+        ? pubs.map(a => {
+            const match = known.includes(a);
+            if (known.length && !match) mism.push(a);
+            return esc(a) + (known.length ? '<span class="tag ' + (match ? 'ok' : 'bad') + '">' + (match ? '= IP сайта' : '≠ IP сайта') + '</span>' : '');
+          }).join('<br>')
+        : 'не обнаружены';
+    }
 
     if (mism.length) {
       STATE.webrtcLeak = true;
-      setChip(chip, 'bad', 'утечка ip'); setDot('#nd-leaks', 'bad');
-      say('bad', 'WebRTC выдаёт другой IP', 'Через WebRTC виден ' + mism.join(', ') + ', а сайты видят ' + known.join(' / ') + '. При VPN это утечка настоящего адреса.');
+      setChip(chip, 'bad', 'утечка ip');
+      setDot('#nd-leaks', 'bad');
+      say('bad', 'WebRTC выдаёт другой IP', 'Через WebRTC виден ' + mism.join(', ') + ', тогда как сайты видят ' + known.join(' / ') + '.');
     } else if (locals.length) {
       STATE.webrtcLocal = true;
-      setChip(chip, 'warn', 'локальный ip'); setDot('#nd-leaks', 'warn');
-      say('warn', 'Локальный IP раскрыт', 'Браузер отдал локальный IP через ICE-кандидат. Публичный адрес ' + (pubs.length ? 'совпадает с IP сайта.' : 'не виден.'));
+      setChip(chip, 'warn', 'локальный ip');
+      setDot('#nd-leaks', 'warn');
+      say('warn', 'Локальный IP раскрыт', 'Браузер отдал локальный адрес через ICE-кандидат.');
     } else {
-      setChip(chip, 'ok', 'утечек нет'); setDot('#nd-leaks', 'ok');
-      say('ok', 'Утечек через WebRTC нет', (mdns.length ? 'Локальный адрес скрыт (mDNS). ' : '') + (pubs.length ? 'Публичный адрес совпадает с IP сайта.' : 'Публичный адрес через STUN не передаётся.'));
+      setChip(chip, 'ok', 'утечек нет');
+      setDot('#nd-leaks', 'ok');
+      say('ok', 'Утечек через WebRTC нет', pubs.length ? 'Публичный адрес совпадает с IP сайта.' : 'Публичный адрес через STUN не раскрывается.');
     }
     updatePrivacyScore();
   }
 
   /* ---------- DNS Leak Test ---------- */
   function initDnsBlock(root) {
+    if (!root) return;
     const el = {
       run: $('#dx-run', root), chip: $('#dx-chip', root), bar: $('#dx-bar', root),
       prog: $('#dx-prog', root), steps: $('#dx-steps', root), verdict: $('#dx-verdict', root),
       vt: $('#dx-vt', root), vp: $('#dx-vp', root), list: $('#dx-list', root),
       details: $('#dx-details', root), log: $('#dx-log', root), foot: $('#dx-foot', root)
     };
-    const stepEls = Array.from(el.steps.querySelectorAll('li'));
-    const progress = p => { el.prog.style.width = p + '%'; };
-    const setStep = (i, st, note) => { stepEls[i].dataset.st = st; stepEls[i].querySelector('em').textContent = note || ''; };
-    let T0 = 0, lines = [];
+    const stepEls = el.steps ? Array.from(el.steps.querySelectorAll('li')) : [];
+    const progress = p => { if (el.prog) el.prog.style.width = p + '%'; };
+    const setStep = (i, st, note = '') => {
+      if (!stepEls[i]) return;
+      stepEls[i].dataset.st = st;
+      const em = stepEls[i].querySelector('em');
+      if (em) em.textContent = note;
+    };
+    let T0 = 0, lines = [], running = false;
 
-    function log(ok, msg) {
+    const log = (ok, msg) => {
       lines.push('[' + ((performance.now() - T0) / 1000).toFixed(1) + 'с] ' + (ok === true ? '✓ ' : ok === false ? '✗ ' : '· ') + msg);
-      el.log.textContent = lines.join('\n');
-    }
-    const bust = u => u + (u.includes('?') ? '&' : '?') + '_=' + Date.now();
+      if (el.log) el.log.textContent = lines.join('
+');
+    };
     const randId = n => Array.from({ length: n }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
 
-    async function diagnose(host) {
-      try {
-        await http('https://' + host + '/', { ms: 6000, mode: 'no-cors' });
-        return host + ': сервер доступен, но блокирует чтение ответа (CORS)';
-      } catch (e) {
-        return host + ': недоступен из вашей сети (блокировка, фильтр или нет связи)';
-      }
-    }
-
-    function lookups(urls, maxMs, onStep) {
-      return new Promise(resolve => {
-        let left = urls.length, done = false;
-        const fin = () => { if (!done) { done = true; resolve(urls.length - left); } };
-        urls.forEach(u => {
-          const i = new Image();
-          const s = () => { left--; if (onStep) onStep(urls.length - left, urls.length); if (left <= 0) fin(); };
-          i.onload = s; i.onerror = s; i.referrerPolicy = 'no-referrer'; i.src = u;
-        });
-        setTimeout(fin, maxMs);
-      });
-    }
-
-    async function enrich(ip) {
-      const out = { ip, country: '', country_name: '', asn: '' };
-      try {
-        const j = await jget('https://ipleak.net/?mode=json&ip=' + encodeURIComponent(ip), 6000);
-        out.country = j.country_code || ''; out.country_name = j.country_name || '';
-        out.asn = [j.as_number ? 'AS' + j.as_number : '', j.isp_name || j.isp || ''].filter(Boolean).join(' ');
-        if (out.country && out.asn) return out;
-      } catch (e) {}
-      try {
-        const d = await jget('https://ipwho.is/' + encodeURIComponent(ip), 6000);
-        if (d && d.success !== false && d.ip) {
-          out.country = out.country || d.country_code || ''; out.country_name = out.country_name || d.country || '';
-          out.asn = out.asn || [d.connection && d.connection.asn ? 'AS' + d.connection.asn : '', d.connection && (d.connection.isp || d.connection.org) || ''].filter(Boolean).join(' ');
-          if (out.country && out.asn) return out;
-        }
-      } catch (e) {}
-      return out;
-    }
-
-    function pickIp(txt) {
+    const pickIp = txt => {
       txt = String(txt || '').trim();
       if (isIp(txt)) return txt;
       try {
         const j = JSON.parse(txt);
         if (typeof j === 'string' && isIp(j)) return j;
         if (j && typeof j.ip === 'string' && isIp(j.ip)) return j.ip;
-      } catch (e) {}
-      const m = txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+      } catch {}
+      const m = txt.match(/(?:\d{1,3}\.){3}\d{1,3}/);
       return m && isIp(m[0]) ? m[0] : null;
+    };
+
+    async function enrichResolver(ip) {
+      const out = { ip, country: '', country_name: '', asn: '' };
+      try {
+        const d = await jget('https://ipwho.is/' + encodeURIComponent(ip), 5000);
+        if (d && d.success !== false && d.ip) {
+          out.country = d.country_code || '';
+          out.country_name = d.country || '';
+          out.asn = [d.connection?.asn ? 'AS' + d.connection.asn : '', d.connection?.isp || d.connection?.org || ''].filter(Boolean).join(' ');
+        }
+      } catch {}
+      return out;
     }
 
-    async function ipleak() {
-      setStep(0, 'run', 'ipleak.net'); log(null, 'Сервис: ipleak.net');
-      const N = 16, ips = {};
+    async function runIpLeakTest() {
+      setStep(0, 'run', 'ipleak.net');
+      const N = 12, ips = {};
       let okc = 0, done = 0;
-      setStep(0, 'ok', N + ' уникальных имён'); setStep(1, 'run', '0 / ' + N); progress(30);
+      setStep(0, 'ok', N + ' запросов');
+      setStep(1, 'run', '0 / ' + N);
+      progress(25);
+
       await Promise.all(Array.from({ length: N }, async () => {
         try {
-          const txt = await http('https://' + randId(40) + '.ipleak.net/dnsdetect/', { ms: 9000 });
+          const txt = await http('https://' + randId(36) + '.ipleak.net/dnsdetect/', { ms: 7000 });
           okc++;
           const ip = pickIp(txt);
           if (ip) ips[ip] = (ips[ip] || 0) + 1;
-        } catch (e) {}
-        done++; setStep(1, 'run', done + ' / ' + N); progress(30 + Math.round(done / N * 45));
+        } catch {}
+        done++;
+        setStep(1, 'run', done + ' / ' + N);
+        progress(25 + Math.round((done / N) * 50));
       }));
-      log(okc > 0, 'ipleak.net ответил на ' + okc + ' из ' + N + ' запросов');
-      if (!okc) { log(false, await diagnose('ipleak.net')); throw new Error('нет ответа'); }
+
+      log(okc > 0, 'Ответов получено: ' + okc + ' из ' + N);
       const list = Object.keys(ips);
-      if (!list.length) throw new Error('в ответах нет IP-адресов');
-      setStep(1, 'ok', okc + ' запросов'); setStep(2, 'run', 'геолокация резолверов'); progress(82);
-      const resolvers = await Promise.all(list.map(enrich));
-      return { provider: 'ipleak.net', clients: [], resolvers, conclusion: '' };
+      if (!okc || !list.length) throw new Error('нет ответа от сервиса DNS-теста');
+
+      setStep(1, 'ok', okc + ' запросов');
+      setStep(2, 'run', 'определяем сети резолверов');
+      progress(85);
+      const resolvers = await Promise.all(list.map(enrichResolver));
+      return { provider: 'ipleak.net', resolvers };
     }
 
-    async function bashWs() {
-      setStep(0, 'run', 'bash.ws'); log(null, 'Сервис: bash.ws');
-      let id;
-      try { id = (await http(bust('https://bash.ws/id'), { ms: 4500 })).trim(); }
-      catch (e) { log(false, await diagnose('bash.ws')); throw e; }
-      if (!/^[A-Za-z0-9-]{3,64}$/.test(id)) throw new Error('bad id');
-      await Promise.allSettled(['ipv4', 'ipv6'].map(f => http(bust('https://' + f + '.bash.ws/myip/test/' + id), { ms: 5000 })));
-      setStep(0, 'ok', 'id ' + id); setStep(1, 'run', '0 / 30'); progress(20);
-      const urls = Array.from({ length: 30 }, (_, k) => 'https://' + (k + 1) + '.' + id + '.bash.ws/img.png');
-      const n = await lookups(urls, 9000, (a, t) => { setStep(1, 'run', a + ' / ' + t); progress(20 + Math.round(a / t * 55)); });
-      if (n < 5) throw new Error('lookups failed');
-      setStep(1, 'ok', n + ' запросов'); setStep(2, 'run', ''); progress(82);
-      let recs = null, last = -1;
-      for (let i = 0; i < 4; i++) {
-        let txt;
-        try { txt = await http(bust('https://bash.ws/dnsleak/test/' + id + '?json=2'), { ms: 10000 }); }
-        catch (e) { txt = await http(bust('https://bash.ws/dnsleak/test/' + id + '?json'), { ms: 10000 }); }
-        const r = JSON.parse(txt);
-        if (!Array.isArray(r) || r.some(x => x && x.type === 'error')) throw new Error('bad result');
-        recs = r;
-        const cnt = r.filter(x => x && x.type === 'dns').length;
-        if (cnt > 0 && cnt === last) break;
-        last = cnt; await sleep(1600);
-      }
-      const clients = recs.filter(r => r && r.type === 'ip' && isIp(r.ip));
-      const seen = {}, resolvers = [];
-      recs.forEach(r => { if (r && r.type === 'dns' && isIp(r.ip) && !seen[r.ip]) { seen[r.ip] = 1; resolvers.push({ ip: r.ip, country: r.country, country_name: r.country_name, asn: r.asn }); } });
-      const c = recs.find(r => r && r.type === 'conclusion');
-      return { provider: 'bash.ws', clients, resolvers, conclusion: c ? String(c.ip || c.text || '') : '' };
-    }
+    const parseAsn = a => {
+      const m = /(?:AS)?\s*(\d{1,10})\s*(.*)$/i.exec(String(a || '').trim());
+      return m ? { num: m[1], org: m[2].trim() } : { num: '', org: String(a || '').trim() };
+    };
+    const PUBLIC_DNS = /google|cloudflare|quad9|opendns|cisco|yandex|adguard|nextdns|mullvad|cleanbrowsing|dns\.sb|comodo/i;
+    const PUBLIC_ASN = { '15169': 1, '13335': 1, '19281': 1, '36692': 1, '13238': 1 };
 
-    const parseAsn = a => { const m = /(?:AS)?\s*(\d{1,10})\s*(.*)$/i.exec(String(a || '').trim()); return m ? { num: m[1], org: m[2].trim() } : { num: '', org: String(a || '').trim() }; };
-    const PUBLIC_DNS = /google|cloudflare|quad9|opendns|cisco|yandex|adguard|nextdns|mullvad|cleanbrowsing|dns\.sb|comodo|control ?d/i;
-    const PUBLIC_ASN = { '15169': 1, '13335': 1, '19281': 1, '36692': 1, '13238': 1, '212772': 1 };
+    function classify(res, own) {
+      const a = parseAsn(res.asn);
+      const cc = (/^[A-Za-z]{2}$/.test(res.country || '') ? res.country : '').toUpperCase();
+      const ownCc = (own.cc || '').toUpperCase();
+      const ownAsn = parseAsn(own.asn).num;
 
-    let ownCache = null;
-    async function ownCtx() {
-      if (ownCache) return ownCache;
-      const s = window.__netipIp;
-      if (s && (s.asn || s.isp)) { const a = parseAsn(s.asn); return (ownCache = { cc: s.cc || '', countryName: s.country || '', asnNum: a.num, org: s.isp || a.org, ip: s.v4 || s.ip || '' }); }
-      try { const d = await jget('https://ipwho.is/', 6000); if (d && d.ip) return (ownCache = { cc: d.country_code || '', countryName: d.country || '', asnNum: d.connection && d.connection.asn ? String(d.connection.asn) : '', org: d.connection && (d.connection.isp || d.connection.org) || '', ip: d.ip }); } catch (e) {}
-      return { cc: '', countryName: '', asnNum: '', org: '', ip: '' };
-    }
-
-    function classify(res, c) {
-      const a = parseAsn(res.asn), cc = (/^[A-Za-z]{2}$/.test(res.country || '') ? res.country : '').toUpperCase(), ccC = (c.cc || '').toUpperCase();
       if (PUBLIC_ASN[a.num] || PUBLIC_DNS.test(a.org)) return { kind: 'public', label: 'публичный DNS', cls: '' };
-      if (c.asnNum && a.num && c.asnNum === a.num) return { kind: 'own', label: 'ваша сеть', cls: 'ok' };
-      const same = (cc && ccC) ? cc === ccC : (res.country_name && c.countryName ? res.country_name === c.countryName : null);
-      if (same === false) return { kind: 'foreign', label: 'другая страна', cls: 'bad' };
+      if (ownAsn && a.num && ownAsn === a.num) return { kind: 'own', label: 'ваша сеть', cls: 'ok' };
+      if (cc && ownCc && cc !== ownCc) return { kind: 'foreign', label: 'другая страна', cls: 'bad' };
       return { kind: 'third', label: 'другая сеть', cls: 'warn' };
     }
 
-    function render(t) {
-      progress(100); setStep(2, 'ok', 'резолверов: ' + t.resolvers.length);
-      const ctx = ownCache || { cc: IPS.cc || '', countryName: IPS.country || '', asnNum: parseAsn(IPS.asn).num, org: IPS.isp || '', ip: IPS.v4 || IPS.ip || '' };
-      const rows = t.resolvers.map(r => ({ r, c: classify(r, ctx) }));
-      el.list.innerHTML = rows.map(x => {
-        const r = x.r, c = x.c, a = parseAsn(r.asn), cc = /^[A-Za-z]{2}$/.test(r.country || '') ? r.country : '', nm = (cc && regionRu(cc)) || r.country_name || '';
-        return '<li><div class="dx-ip">' + esc(r.ip) + '</div><div class="dx-meta">' + flagEl(cc) + esc([nm, a.org, a.num ? 'AS' + a.num : ''].filter(Boolean).join(' · ')) + '</div><span class="chip ' + c.cls + '">' + esc(c.label) + '</span></li>';
-      }).join('');
+    function renderResult(data) {
+      progress(100);
+      setStep(2, 'ok', 'резолверов: ' + data.resolvers.length);
+      const rows = data.resolvers.map(r => ({ r, c: classify(r, IPS) }));
+      if (el.list) {
+        el.list.innerHTML = rows.map(({ r, c }) => {
+          const a = parseAsn(r.asn);
+          const cc = /^[A-Za-z]{2}$/.test(r.country || '') ? r.country : '';
+          const nm = (cc && regionRu(cc)) || r.country_name || '';
+          return '<li><div class="dx-ip">' + esc(r.ip) + '</div><div class="dx-meta">' +
+            flagEl(cc) + esc([nm, a.org, a.num ? 'AS' + a.num : ''].filter(Boolean).join(' · ')) +
+            '</div><span class="chip ' + c.cls + '">' + esc(c.label) + '</span></li>';
+        }).join('');
+      }
 
-      const by = k => rows.filter(x => x.c.kind === k);
-      const foreign = by('foreign'), third = by('third'), pub = by('public');
+      const foreign = rows.filter(x => x.c.kind === 'foreign');
+      const third = rows.filter(x => x.c.kind === 'third');
+      const pub = rows.filter(x => x.c.kind === 'public');
+
       STATE.dnsLeak = foreign.length > 0;
       STATE.dnsThird = third.length > 0;
 
-      let kind, chip, title, text;
-      if (!rows.length) {
-        kind = 'warn'; chip = 'не найдены'; title = 'Резолверы не определены';
-        text = 'Ответы могли закэшироваться или запросы блокируются сетью/расширением.';
-      } else if (foreign.length) {
-        kind = 'bad'; chip = 'утечка dns'; title = 'Возможна утечка DNS';
-        text = 'Запросы идут через DNS другой страны: ' + foreign.map(x => x.r.ip).join(', ') + '. Включите защиту от DNS-утечек в VPN.';
+      let kind = 'ok', chip = 'утечек нет', title = 'Утечки DNS не обнаружено', text = 'Резолверы соответствуют вашему подключению.';
+      if (foreign.length) {
+        kind = 'bad'; chip = 'утечка dns'; title = 'Обнаружена утечка DNS';
+        text = 'Часть DNS-запросов уходит в другую страну: ' + foreign.map(x => x.r.ip).join(', ') + '.';
       } else if (third.length) {
         kind = 'warn'; chip = 'другая сеть'; title = 'DNS обрабатывает другая сеть';
         text = 'Резолверы принадлежат сторонней сети: ' + third.map(x => x.r.ip).join(', ') + '.';
-      } else {
-        kind = 'ok'; chip = 'утечек нет'; title = 'Утечки DNS не обнаружено';
-        text = (rows.length - pub.length ? 'Запросы обрабатываются резолверами вашей сети. ' : '') + (pub.length ? 'Используется публичный DNS (' + pub.map(x => x.r.ip).join(', ') + ').' : '');
+      } else if (pub.length) {
+        text = 'Используются публичные DNS-резолверы (' + pub.map(x => x.r.ip).join(', ') + ').';
       }
+
       setChip(el.chip, kind, chip);
-      setDot('#nd-leaks', kind === 'bad' ? 'bad' : (STATE.webrtcLeak ? 'bad' : (kind === 'warn' || STATE.webrtcLocal ? 'warn' : 'ok')));
-      el.verdict.className = 'verdict ' + kind; el.verdict.hidden = false;
-      el.vt.textContent = title; el.vp.textContent = text;
-      el.foot.hidden = false;
-      el.foot.textContent = 'Источник: ' + t.provider + '.' + (t.conclusion ? ' Вердикт bash.ws: «' + t.conclusion + '».' : '');
+      if (el.verdict) {
+        el.verdict.className = 'verdict ' + kind;
+        el.verdict.hidden = false;
+        if (el.vt) el.vt.textContent = title;
+        if (el.vp) el.vp.textContent = text;
+      }
+      if (el.foot) {
+        el.foot.hidden = false;
+        el.foot.textContent = 'Источник: ' + data.provider + '.';
+      }
       updatePrivacyScore();
     }
 
-    let running = false;
-    async function run() {
+    el.run?.addEventListener('click', async () => {
       if (running) return;
-      running = true; T0 = performance.now(); lines.length = 0; el.log.textContent = '';
-      el.run.disabled = true; el.run.textContent = 'Идёт тест DNS…';
-      el.verdict.hidden = true; el.foot.hidden = true; el.list.innerHTML = ''; el.details.hidden = false; el.details.open = false;
-      el.steps.hidden = false; el.bar.hidden = false; progress(4);
+      running = true;
+      T0 = performance.now();
+      lines = [];
+      if (el.run) { el.run.disabled = true; el.run.textContent = 'Идёт тест DNS…'; }
+      if (el.verdict) el.verdict.hidden = true;
+      if (el.foot) el.foot.hidden = true;
+      if (el.list) el.list.innerHTML = '';
+      if (el.details) { el.details.hidden = false; el.details.open = false; }
+      if (el.steps) el.steps.hidden = false;
+      if (el.bar) el.bar.hidden = false;
+      progress(5);
       stepEls.forEach((_, i) => setStep(i, 'wait', ''));
       setChip(el.chip, 'busy', 'идёт тест');
 
-      let result = null;
-      const failed = [], list = [['ipleak.net', ipleak], ['bash.ws', bashWs]];
-      for (let i = 0; i < list.length; i++) {
-        try { result = await list[i][1](); if (result) break; }
-        catch (e) {
-          failed.push(list[i][0]);
-          log(false, list[i][0] + ' не сработал (' + why(e) + ')');
-          stepEls.forEach((s, k) => { if (s.dataset.st === 'run') setStep(k, 'fail', list[i][0] + ': ' + why(e)); });
-          await sleep(400);
-          stepEls.forEach((_, k) => setStep(k, 'wait', ''));
-          progress(8);
+      try {
+        const res = await runIpLeakTest();
+        renderResult(res);
+      } catch (e) {
+        progress(100);
+        setChip(el.chip, 'warn', 'не выполнен');
+        stepEls.forEach((_, i) => setStep(i, 'fail', ''));
+        log(false, why(e));
+        if (el.verdict) {
+          el.verdict.className = 'verdict warn';
+          el.verdict.hidden = false;
+          if (el.vt) el.vt.textContent = 'Тест DNS не выполнен';
+          if (el.vp) el.vp.textContent = 'Сервис проверки DNS недоступен или заблокирован (' + why(e) + ').';
         }
+        if (el.details) el.details.open = true;
+      } finally {
+        if (el.run) { el.run.disabled = false; el.run.textContent = 'Запустить тест заново'; }
+        running = false;
       }
-      if (result) {
-        await ownCtx();
-        render(result);
-      } else {
-        progress(100); setChip(el.chip, 'warn', 'не выполнен');
-        stepEls.forEach((_, k) => setStep(k, 'fail', ''));
-        el.verdict.className = 'verdict warn'; el.verdict.hidden = false;
-        el.vt.textContent = 'Проверка DNS не выполнена';
-        el.vp.textContent = 'Сервисы теста (' + failed.join(', ') + ') недоступны из вашей сети или заблокированы расширением.';
-        el.details.open = true;
-      }
-      el.run.disabled = false; el.run.textContent = 'Запустить тест заново'; running = false;
-    }
-    el.run.addEventListener('click', run);
+    });
   }
 
-  /* ---------- Browser & Fingerprint (Tabbed + Canvas/Audio Hashes) ---------- */
+  /* ---------- Browser & Fingerprint ---------- */
   function parseUA(ua) {
     const m = [
       ['YaBrowser', /YaBrowser\/([\d.]+)/, 'Яндекс Браузер'],
@@ -2376,7 +2527,10 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       ['Safari', /Version\/([\d.]+).*Safari/, 'Safari']
     ];
     let b = '—';
-    for (const [, re, name] of m) { const r = re.exec(ua); if (r) { b = name + ' ' + r[1].split('.')[0]; break; } }
+    for (const [, re, name] of m) {
+      const r = re.exec(ua);
+      if (r) { b = name + ' ' + r[1].split('.')[0]; break; }
+    }
     let os = '—';
     if (/Android ([\d.]+)/.test(ua)) os = 'Android ' + RegExp.$1;
     else if (/(iPhone|iPad).*OS ([\d_]+)/.test(ua)) os = 'iOS ' + RegExp.$2.replace(/_/g, '.');
@@ -2392,17 +2546,17 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       const c = document.createElement('canvas');
       const g = c.getContext('webgl') || c.getContext('experimental-webgl');
       if (!g) return '';
-      const e = g.getExtension('WEBGL_debug_renderer_info');
-      return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '';
-    } catch (e) { return ''; }
+      const ext = g.getExtension('WEBGL_debug_renderer_info');
+      return ext ? g.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    } catch { return ''; }
   }
 
   async function shaShort(str) {
     try {
-      if (!(crypto && crypto.subtle)) return '';
+      if (!crypto?.subtle) return '';
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
       return [...new Uint8Array(buf)].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    } catch (e) { return ''; }
+    } catch { return ''; }
   }
 
   async function getCanvasHash() {
@@ -2417,7 +2571,7 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       g.fillStyle = '#edf2fb';
       g.fillText('netip.icu canvas fp', 14, 10);
       return await shaShort(c.toDataURL());
-    } catch (e) { return ''; }
+    } catch { return ''; }
   }
 
   async function getAudioHash() {
@@ -2436,16 +2590,16 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
       let sum = 0;
       for (let i = 0; i < data.length; i += 20) sum += Math.abs(data[i]);
       return await shaShort(sum.toFixed(8));
-    } catch (e) { return ''; }
+    } catch { return ''; }
   }
 
   async function renderDevice() {
     const n = navigator, ua = parseUA(n.userAgent), gpu = gpuName();
-    const plat = (n.userAgentData && n.userAgentData.platform) || n.platform || '—';
+    const plat = n.userAgentData?.platform || n.platform || '—';
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '—';
-    const dnt = n.doNotTrack === '1' || window.doNotTrack === '1' || n.msDoNotTrack === '1' ? 'передаётся' : 'не передаётся';
-    const langs = (n.languages && n.languages.length ? n.languages : [n.language]).join(', ');
+    const dnt = n.doNotTrack === '1' || window.doNotTrack === '1' ? 'передаётся' : 'не передаётся';
+    const langs = (n.languages?.length ? n.languages : [n.language]).filter(Boolean).join(', ');
     const scr = screen.width + '×' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x';
 
     const [fp, cHash, aHash] = await Promise.all([
@@ -2455,55 +2609,62 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     ]);
     STATE.fpHash = fp; STATE.canvasHash = cHash; STATE.audioHash = aHash;
 
-    const tile = (k, v, s, wide) => '<div class="k' + (wide ? ' wide' : '') + '"><dt>' + esc(k) + '</dt><dd>' + esc(v || '—') + (s ? '<span class="sub">' + esc(s) + '</span>' : '') + '</dd></div>';
+    const tile = (k, v, s = '', wide = false) =>
+      '<div class="k' + (wide ? ' wide' : '') + '"><dt>' + esc(k) + '</dt><dd>' + esc(v || '—') + (s ? '<span class="sub">' + esc(s) + '</span>' : '') + '</dd></div>';
 
-    $('#dev-sys').innerHTML = [
-      tile('Браузер', ua.b),
-      tile('Система', ua.os),
-      tile('Платформа', plat),
-      tile('Экран', scr, 'окно ' + innerWidth + '×' + innerHeight + ' · ' + screen.colorDepth + ' бит'),
-      tile('Часовой пояс системы', tz),
-      tile('Языки', langs),
-      tile('Тема оформления', dark ? 'тёмная' : 'светлая'),
-      tile('Do Not Track', dnt),
-      tile('User-Agent', n.userAgent, '', true)
-    ].join('');
+    if ($('#dev-sys')) {
+      $('#dev-sys').innerHTML = [
+        tile('Браузер', ua.b),
+        tile('Система', ua.os),
+        tile('Платформа', plat),
+        tile('Экран', scr, 'окно ' + innerWidth + '×' + innerHeight + ' · ' + screen.colorDepth + ' бит'),
+        tile('Часовой пояс системы', tz),
+        tile('Языки', langs),
+        tile('Тема оформления', dark ? 'тёмная' : 'светлая'),
+        tile('Do Not Track', dnt),
+        tile('User-Agent', n.userAgent, '', true)
+      ].join('');
+    }
 
-    $('#dev-hw').innerHTML = [
-      tile('Процессор', (n.hardwareConcurrency || '—') + ' логических ядер'),
-      tile('Оперативная память', n.deviceMemory ? '≈ ' + n.deviceMemory + ' ГБ' : 'скрыто / н/д'),
-      tile('Сенсорный ввод', n.maxTouchPoints ? n.maxTouchPoints + ' касаний' : 'нет'),
-      tile('Видеокарта (WebGL)', gpu || 'не определена', '', true)
-    ].join('');
+    if ($('#dev-hw')) {
+      $('#dev-hw').innerHTML = [
+        tile('Процессор', (n.hardwareConcurrency || '—') + ' логических ядер'),
+        tile('Оперативная память', n.deviceMemory ? '≈ ' + n.deviceMemory + ' ГБ' : 'скрыто / н/д'),
+        tile('Сенсорный ввод', n.maxTouchPoints ? n.maxTouchPoints + ' касаний' : 'нет'),
+        tile('Видеокарта (WebGL)', gpu || 'не определена', '', true)
+      ].join('');
+    }
 
-    $('#dev-hash').innerHTML = [
-      tile('Сводный HW-отпечаток', fp || '—', 'SHA-256 конфигурации'),
-      tile('Canvas Hash', cHash || '—', 'рендер графики 2D'),
-      tile('AudioContext Hash', aHash || '—', 'аудиодвижок браузера'),
-      tile('WebDriver (боты)', n.webdriver ? 'TRUE (обнаружен)' : 'FALSE (чисто)')
-    ].join('');
+    if ($('#dev-hash')) {
+      $('#dev-hash').innerHTML = [
+        tile('Сводный HW-отпечаток', fp || '—', 'SHA-256 конфигурации'),
+        tile('Canvas Hash', cHash || '—', 'рендер графики 2D'),
+        tile('AudioContext Hash', aHash || '—', 'аудиодвижок браузера'),
+        tile('WebDriver (боты)', n.webdriver ? 'TRUE (обнаружен)' : 'FALSE (чисто)')
+      ].join('');
+    }
 
-    const tabs = document.querySelectorAll('.tab-btn');
-    tabs.forEach(btn => {
+    $$('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        tabs.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        $$('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const t = btn.dataset.tab;
-        $('#dev-sys').classList.toggle('hidden', t !== 'sys');
-        $('#dev-hw').classList.toggle('hidden', t !== 'hw');
-        $('#dev-hash').classList.toggle('hidden', t !== 'hash');
+        $('#dev-sys')?.classList.toggle('hidden', t !== 'sys');
+        $('#dev-hw')?.classList.toggle('hidden', t !== 'hw');
+        $('#dev-hash')?.classList.toggle('hidden', t !== 'hash');
       });
     });
 
     const chips = $('#dev-chips');
-    const draw = async () => {
+    if (chips) {
       const on = (t, ok) => '<span class="chip ' + (ok ? 'ok' : 'warn') + '">' + t + '</span>';
       let permHtml = '';
-      if (n.permissions && n.permissions.query) {
+      if (n.permissions?.query) {
         const names = ['notifications', 'geolocation', 'camera', 'microphone'];
         const checks = await Promise.all(names.map(async name => {
           try { const st = await n.permissions.query({ name }); return name + ': ' + st.state; }
-          catch (e) { return null; }
+          catch { return null; }
         }));
         permHtml = checks.filter(Boolean).map(p => '<span class="chip">' + esc(p) + '</span>').join('');
       }
@@ -2512,41 +2673,39 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
         on('HTTPS: ' + (location.protocol === 'https:' ? 'ON' : 'OFF'), location.protocol === 'https:') +
         on(n.onLine ? 'Online' : 'Offline', n.onLine) +
         permHtml;
-    };
-    draw();
-    addEventListener('online', draw);
-    addEventListener('offline', draw);
+    }
   }
 
-  /* ---------- IP & Domain Lookup Tool ---------- */
-  $('#lkp-form').addEventListener('submit', async e => {
+  /* ---------- IP & Domain Lookup ---------- */
+  $('#lkp-form')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const raw = $('#lkp-input').value.trim();
+    const raw = ($('#lkp-input')?.value || '').trim();
     if (!raw) return;
     const chip = $('#lkp-chip'), out = $('#lkp-out'), geoEl = $('#lkp-geo'), dnsEl = $('#lkp-dns');
     setChip(chip, 'busy', 'поиск…');
-    out.classList.remove('hidden');
-    geoEl.innerHTML = ''; dnsEl.innerHTML = '';
+    out?.classList.remove('hidden');
+    if (geoEl) geoEl.innerHTML = '';
+    if (dnsEl) dnsEl.innerHTML = '';
 
     const cleanDomain = raw.replace(/^https?:\/\//i, '').split('/')[0].trim();
 
     if (isIp(cleanDomain)) {
       try {
-        const d = await jget('https://ipwho.is/' + encodeURIComponent(cleanDomain), 7000);
+        const d = await jget('https://ipwho.is/' + encodeURIComponent(cleanDomain), 6000);
         if (!d || d.success === false) throw new Error('IP не найден');
         const tiles = [
           ['IP-адрес', d.ip],
           ['Страна', ((d.country_code && regionRu(d.country_code)) || d.country) || '—'],
           ['Город / Регион', [d.city, d.region].filter(Boolean).join(', ') || '—'],
-          ['Провайдер', (d.connection && (d.connection.isp || d.connection.org)) || '—'],
-          ['ASN', (d.connection && d.connection.asn) ? 'AS' + d.connection.asn : '—'],
-          ['Часовой пояс', (d.timezone && d.timezone.id) || '—']
+          ['Провайдер', (d.connection?.isp || d.connection?.org) || '—'],
+          ['ASN', d.connection?.asn ? 'AS' + d.connection.asn : '—'],
+          ['Часовой пояс', d.timezone?.id || '—']
         ];
-        geoEl.innerHTML = tiles.map(([k, v]) => '<div class="k"><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
+        if (geoEl) geoEl.innerHTML = tiles.map(([k, v]) => '<div class="k"><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
         setChip(chip, 'ok', 'готово');
       } catch (err) {
         setChip(chip, 'warn', 'ошибка');
-        geoEl.innerHTML = '<div class="k wide"><dt>Результат</dt><dd>' + esc(why(err)) + '</dd></div>';
+        if (geoEl) geoEl.innerHTML = '<div class="k wide"><dt>Результат</dt><dd>' + esc(why(err)) + '</dd></div>';
       }
       return;
     }
@@ -2555,48 +2714,40 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
     const rows = [];
     await Promise.allSettled(types.map(async t => {
       try {
-        const j = await jget('https://dns.google/resolve?name=' + encodeURIComponent(cleanDomain) + '&type=' + t, 6000);
-        if (j && Array.isArray(j.Answer)) {
-          j.Answer.forEach(a => rows.push({ type: t, val: a.data }));
-        }
-      } catch (err) {}
+        const j = await jget('https://dns.google/resolve?name=' + encodeURIComponent(cleanDomain) + '&type=' + t, 5000);
+        if (Array.isArray(j?.Answer)) j.Answer.forEach(a => rows.push({ type: t, val: a.data }));
+      } catch {}
     }));
 
     setChip(chip, rows.length ? 'ok' : 'warn', rows.length ? 'записей: ' + rows.length : 'не найдено');
-    if (!rows.length) {
-      dnsEl.innerHTML = '<div class="dns-rec-row"><span class="dns-rec-type">INFO</span><span class="dns-rec-val">DNS-записи не получены (проверьте имя домена).</span></div>';
-      return;
+    if (dnsEl) {
+      dnsEl.innerHTML = rows.length
+        ? rows.map(r => '<div class="dns-rec-row"><span class="dns-rec-type">' + esc(r.type) + '</span><span class="dns-rec-val">' + esc(r.val) + '</span></div>').join('')
+        : '<div class="dns-rec-row"><span class="dns-rec-type">INFO</span><span class="dns-rec-val">DNS-записи не получены.</span></div>';
     }
-    dnsEl.innerHTML = rows.map(r =>
-      '<div class="dns-rec-row"><span class="dns-rec-type">' + esc(r.type) + '</span><span class="dns-rec-val">' + esc(r.val) + '</span></div>'
-    ).join('');
   });
 
-  /* ---------- Unique Visitors ---------- */
+  /* ---------- Visitors Counter ---------- */
   async function loadCounter() {
-    const NS = 'netip-icu', KEY = 'unique-visitors', FLAG = 'netip_visit_counted_v1', out = $('#vis-n');
+    const out = $('#vis-n');
+    if (!out) return;
+    const FLAG = 'netip_visit_counted_v1';
     let counted = false;
-    try { counted = localStorage.getItem(FLAG) === '1'; } catch (e) {}
-    const P = [
-      ['https://abacus.jasoncameron.dev/hit/' + NS + '/' + KEY, 'https://abacus.jasoncameron.dev/get/' + NS + '/' + KEY],
-      ['https://countapi.mileshilliard.com/api/v1/hit/netip_icu_unique_visitors_v1', 'https://countapi.mileshilliard.com/api/v1/get/netip_icu_unique_visitors_v1']
+    try { counted = localStorage.getItem(FLAG) === '1'; } catch {}
+    const endpoints = [
+      counted ? 'https://abacus.jasoncameron.dev/get/netip-icu/unique-visitors' : 'https://abacus.jasoncameron.dev/hit/netip-icu/unique-visitors',
+      counted ? 'https://countapi.mileshilliard.com/api/v1/get/netip_icu_unique_visitors_v1' : 'https://countapi.mileshilliard.com/api/v1/hit/netip_icu_unique_visitors_v1'
     ];
-    const draw = v => { out.textContent = Math.round(v).toLocaleString('ru-RU').replace(/\u00a0|\u202f/g, ' '); };
-    for (const [hit, get] of P) {
+    for (const url of endpoints) {
       try {
-        const d = await jget(counted ? get : hit, 6000), v = parseInt(d && d.value, 10);
-        if (isNaN(v)) throw 0;
-        if (!counted) { try { localStorage.setItem(FLAG, '1'); } catch (e) {} }
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(v); return; }
-        const t0 = performance.now();
-        const step = now => {
-          const p = Math.min(1, (now - t0) / 1100);
-          draw(v * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step); else draw(v);
-        };
-        requestAnimationFrame(step);
-        return;
-      } catch (e) {}
+        const d = await jget(url, 4500);
+        const v = parseInt(d?.value, 10);
+        if (!Number.isNaN(v)) {
+          if (!counted) { try { localStorage.setItem(FLAG, '1'); } catch {} }
+          out.textContent = Math.round(v).toLocaleString('ru-RU').replace(/ | /g, ' ');
+          return;
+        }
+      } catch {}
     }
     out.textContent = 'н/д';
   }
@@ -2606,25 +2757,27 @@ noscript p { margin: 16px 0; color: var(--amber); font-size: 13px; }
   async function refreshAll() {
     if (busy) return;
     busy = true;
-    const btn = $('#refresh');
-    btn.disabled = true; btn.classList.add('spin');
-    $('#refresh-label').textContent = 'Проверяем…';
+    const btn = $('#refresh'), lbl = $('#refresh-label');
+    if (btn) { btn.disabled = true; btn.classList.add('spin'); }
+    if (lbl) lbl.textContent = 'Проверяем…';
+
     try {
-      await Promise.allSettled([runIp(), runLatency(), runConn(), runWebrtc()]);
+      await runIp();
+      await Promise.allSettled([runLatency(), runConn(), runWebrtc()]);
     } finally {
       const d = new Date(), p = n => String(n).padStart(2, '0');
-      $('#upd').textContent = 'обновлено: ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-      btn.disabled = false; btn.classList.remove('spin');
-      $('#refresh-label').textContent = 'Обновить';
+      if ($('#upd')) $('#upd').textContent = 'обновлено: ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      if (btn) { btn.disabled = false; btn.classList.remove('spin'); }
+      if (lbl) lbl.textContent = 'Обновить';
       busy = false;
     }
   }
 
-  renderDevice();
+  renderDevice().catch(() => {});
   initDnsBlock($('#dnsx'));
-  $('#refresh').addEventListener('click', refreshAll);
-  loadCounter();
-  refreshAll();
+  $('#refresh')?.addEventListener('click', refreshAll);
+  loadCounter().catch(() => {});
+  refreshAll().catch(() => {});
 })();
 </script>
 </body>
