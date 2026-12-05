@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест скорости интернета и пинга — NETIP.ICU</title>
+  <meta name="description" content="Проверьте пинг, скорость загрузки и отдачи интернет-соединения онлайн на NETIP.ICU." />
+  <meta name="keywords" content="тест скорости интернета, проверить пинг, speedtest онлайн" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://netip.icu/speed.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NETIP.ICU" />
+  <meta property="og:title" content="Тест скорости интернета и пинга — NETIP.ICU" />
+  <meta property="og:description" content="Проверьте пинг, скорость загрузки и отдачи интернет-соединения онлайн на NETIP.ICU." />
+  <meta property="og:url" content="https://netip.icu/speed.html" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true"></div>
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-logo"><span class="brand-dot"></span><span>NETIP</span><span class="brand-tld">.ICU</span></a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-badge" title="Telegram">✈</a>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-open-report" class="btn btn-sm">📄 Отчёт</button>
+        <button type="button" id="btn-refresh-all" class="btn btn-sm">↻ Обновить</button>
+        <div class="utc-pill"><span class="status-led"></span><span id="utc-clock">--:--:-- UTC</span></div>
+      </div>
+    </div>
+    <nav class="subnav-bar" aria-label="Разделы диагностики">
+      <div class="subnav-list">
+        <a href="index.html" class="subnav-link"><span class="subnav-dot"></span>Сеть и IP</a>
+        <a href="speed.html" class="subnav-link active"><span class="subnav-dot"></span>Скорость и пинг</a>
+        <a href="leaks.html" class="subnav-link"><span class="subnav-dot"></span>Утечки WebRTC / DNS</a>
+        <a href="fingerprint.html" class="subnav-link"><span class="subnav-dot"></span>Отпечаток браузера</a>
+        <a href="lookup.html" class="subnav-link"><span class="subnav-dot"></span>Проверка IP / Домена</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="page-hero">
+      <div class="breadcrumb"><a href="index.html">NETIP.ICU</a><span>/</span><span>Скорость и пинг</span></div>
+      <h1>Скорость и пинг соединения</h1>
+      <p>Измерение сетевой задержки (ping) и оценка скорости приёма и передачи данных.</p>
+    </div>
+    <section class="card">
+      <div class="card-header-row"><span class="eyebrow">ТЕСТ СОЕДИНЕНИЯ</span><span id="speed-status" class="muted-meta">Готов к запуску</span></div>
+      <div class="tool-input-row"><button type="button" id="btn-run-speed" class="btn btn-primary">⚡ Запустить тест скорости и пинга</button></div>
+      <div class="grid-3">
+        <div class="metric-box"><div class="net-tile-label">ПИНГ (LATENCY)</div><div id="speed-ping" class="metric-num">— ms</div></div>
+        <div class="metric-box"><div class="net-tile-label">СКАЧИВАНИЕ (DOWNLOAD)</div><div id="speed-dl" class="metric-num">— Mbps</div></div>
+        <div class="metric-box"><div class="net-tile-label">ОТДАЧА (UPLOAD)</div><div id="speed-ul" class="metric-num">— Mbps</div></div>
+      </div>
+      <div class="progress-track"><div id="speed-bar" class="progress-fill"></div></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo" style="font-size: 1rem; margin-bottom: 6px;"><span class="brand-dot"></span><span>NETIP<span class="brand-tld">.ICU</span></span></div>
+        <p style="max-width: 460px;">Онлайн-сервис диагностики IP-адреса, BGP/ASN, скорости соединения, утечек WebRTC/DNS, цифрового отпечатка и проверки доменов.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Сеть и IP</a>
+        <a href="speed.html">Скорость и пинг</a>
+        <a href="leaks.html">Утечки WebRTC / DNS</a>
+        <a href="fingerprint.html">Отпечаток браузера</a>
+        <a href="lookup.html">Проверка IP / Домена</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="card-header-row" style="margin-bottom: 8px;">
+        <h2 style="font-size: 1.1rem;">Сводный диагностический отчёт (JSON)</h2>
+        <button type="button" id="btn-close-report" class="btn btn-sm">✕ Закрыть</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-secondary);">Готовый снимок параметров подключения для техподдержки или аудита безопасности.</p>
+      <pre id="report-content" class="report-pre">Формируем отчёт...</pre>
+      <div class="ip-actions"><button type="button" id="btn-copy-report" class="btn btn-primary btn-sm">📋 Копировать JSON</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
