@@ -1,94 +1,232 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Тест скорости интернета и пинга — NETIP.ICU</title>
-  <meta name="description" content="Проверьте пинг, скорость загрузки и отдачи интернет-соединения онлайн на NETIP.ICU." />
-  <meta name="keywords" content="тест скорости интернета, проверить пинг, speedtest онлайн" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <link rel="canonical" href="https://netip.icu/speed.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="NETIP.ICU" />
-  <meta property="og:title" content="Тест скорости интернета и пинга — NETIP.ICU" />
-  <meta property="og:description" content="Проверьте пинг, скорость загрузки и отдачи интернет-соединения онлайн на NETIP.ICU." />
-  <meta property="og:url" content="https://netip.icu/speed.html" />
-  <meta property="og:locale" content="ru_RU" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест скорости интернета онлайн: пинг, загрузка, отдача — NETIP.ICU</title>
+<meta name="description" content="Проверить скорость интернета онлайн: настоящий замер пинга, джиттера, скорости загрузки и отдачи через сеть Cloudflare. Без установки и регистрации.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://netip.icu/speed.html">
+<meta name="theme-color" content="#050811">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NETIP.ICU">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Тест скорости интернета онлайн: пинг, загрузка, отдача — NETIP.ICU">
+<meta property="og:description" content="Проверить скорость интернета онлайн: настоящий замер пинга, джиттера, скорости загрузки и отдачи через сеть Cloudflare. Без установки и регистрации.">
+<meta property="og:url" content="https://netip.icu/speed.html">
+<meta property="og:image" content="https://netip.icu/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NETIP.ICU — проверка IP-адреса, DNS, WHOIS и скорости интернета">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Тест скорости интернета онлайн: пинг, загрузка, отдача — NETIP.ICU">
+<meta name="twitter:description" content="Проверить скорость интернета онлайн: настоящий замер пинга, джиттера, скорости загрузки и отдачи через сеть Cloudflare. Без установки и регистрации.">
+<meta name="twitter:image" content="https://netip.icu/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-07">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://netip.icu/#website",
+   "url": "https://netip.icu/",
+   "name": "NETIP.ICU",
+   "inLanguage": "ru-RU",
+   "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+     "@type": "EntryPoint",
+     "urlTemplate": "https://netip.icu/lookup.html?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://netip.icu/#org",
+   "name": "NETIP.ICU",
+   "url": "https://netip.icu/",
+   "logo": "https://netip.icu/favicon.svg"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://netip.icu/speed.html#app",
+   "name": "Тест скорости интернета — NETIP.ICU",
+   "url": "https://netip.icu/speed.html",
+   "description": "Проверить скорость интернета онлайн: настоящий замер пинга, джиттера, скорости загрузки и отдачи через сеть Cloudflare. Без установки и регистрации.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "ru-RU",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "RUB"
+   },
+   "isPartOf": {
+    "@id": "https://netip.icu/#website"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://netip.icu/speed.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как проверить скорость интернета?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нажмите «Запустить тест» и подождите около 25 секунд. Не пользуйтесь сетью на других устройствах во время замера."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое пинг и джиттер?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Пинг — время отклика узла в миллисекундах; чем меньше, тем лучше. Джиттер — колебание пинга; высокий джиттер портит звонки и игры даже при хорошей скорости."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Почему скорость ниже заявленной в тарифе?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Влияют Wi-Fi, загрузка сети, ограничения роутера, VPN и удалённость узла. Тариф обычно указывает максимальную скорость на линии до провайдера, а не до конкретного сервера."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Тест не запускается — почему?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Тест использует speed.cloudflare.com. Если он блокируется провайдером, корпоративным фильтром или расширением, браузер не сможет передать данные; попробуйте отключить блокировщики."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "NETIP.ICU",
+     "item": "https://netip.icu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Скорость и пинг",
+     "item": "https://netip.icu/speed.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
-<body>
-  <div class="space-bg" aria-hidden="true"></div>
-  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <a href="index.html" class="brand-logo"><span class="brand-dot"></span><span>NETIP</span><span class="brand-tld">.ICU</span></a>
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-badge" title="Telegram">✈</a>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="btn-open-report" class="btn btn-sm">📄 Отчёт</button>
-        <button type="button" id="btn-refresh-all" class="btn btn-sm">↻ Обновить</button>
-        <div class="utc-pill"><span class="status-led"></span><span id="utc-clock">--:--:-- UTC</span></div>
-      </div>
-    </div>
-    <nav class="subnav-bar" aria-label="Разделы диагностики">
-      <div class="subnav-list">
-        <a href="index.html" class="subnav-link"><span class="subnav-dot"></span>Сеть и IP</a>
-        <a href="speed.html" class="subnav-link active"><span class="subnav-dot"></span>Скорость и пинг</a>
-        <a href="leaks.html" class="subnav-link"><span class="subnav-dot"></span>Утечки WebRTC / DNS</a>
-        <a href="fingerprint.html" class="subnav-link"><span class="subnav-dot"></span>Отпечаток браузера</a>
-        <a href="lookup.html" class="subnav-link"><span class="subnav-dot"></span>Проверка IP / Домена</a>
-      </div>
-    </nav>
-  </header>
-  <main class="container">
-    <div class="page-hero">
-      <div class="breadcrumb"><a href="index.html">NETIP.ICU</a><span>/</span><span>Скорость и пинг</span></div>
-      <h1>Скорость и пинг соединения</h1>
-      <p>Измерение сетевой задержки (ping) и оценка скорости приёма и передачи данных.</p>
-    </div>
-    <section class="card">
-      <div class="card-header-row"><span class="eyebrow">ТЕСТ СОЕДИНЕНИЯ</span><span id="speed-status" class="muted-meta">Готов к запуску</span></div>
-      <div class="tool-input-row"><button type="button" id="btn-run-speed" class="btn btn-primary">⚡ Запустить тест скорости и пинга</button></div>
-      <div class="grid-3">
-        <div class="metric-box"><div class="net-tile-label">ПИНГ (LATENCY)</div><div id="speed-ping" class="metric-num">— ms</div></div>
-        <div class="metric-box"><div class="net-tile-label">СКАЧИВАНИЕ (DOWNLOAD)</div><div id="speed-dl" class="metric-num">— Mbps</div></div>
-        <div class="metric-box"><div class="net-tile-label">ОТДАЧА (UPLOAD)</div><div id="speed-ul" class="metric-num">— Mbps</div></div>
-      </div>
-      <div class="progress-track"><div id="speed-bar" class="progress-fill"></div></div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand-logo" style="font-size: 1rem; margin-bottom: 6px;"><span class="brand-dot"></span><span>NETIP<span class="brand-tld">.ICU</span></span></div>
-        <p style="max-width: 460px;">Онлайн-сервис диагностики IP-адреса, BGP/ASN, скорости соединения, утечек WebRTC/DNS, цифрового отпечатка и проверки доменов.</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Сеть и IP</a>
-        <a href="speed.html">Скорость и пинг</a>
-        <a href="leaks.html">Утечки WebRTC / DNS</a>
-        <a href="fingerprint.html">Отпечаток браузера</a>
-        <a href="lookup.html">Проверка IP / Домена</a>
-        <a href="sitemap.xml">Sitemap</a>
-      </div>
-    </div>
-  </footer>
-  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="card-header-row" style="margin-bottom: 8px;">
-        <h2 style="font-size: 1.1rem;">Сводный диагностический отчёт (JSON)</h2>
-        <button type="button" id="btn-close-report" class="btn btn-sm">✕ Закрыть</button>
-      </div>
-      <p style="font-size: 0.86rem; color: var(--text-secondary);">Готовый снимок параметров подключения для техподдержки или аудита безопасности.</p>
-      <pre id="report-content" class="report-pre">Формируем отчёт...</pre>
-      <div class="ip-actions"><button type="button" id="btn-copy-report" class="btn btn-primary btn-sm">📋 Копировать JSON</button></div>
+<body data-theme="speed" data-page="speed">
+<a class="skip-link" href="#main">К содержимому</a>
+<div class="space-bg" aria-hidden="true"></div>
+<canvas id="constellation-canvas" aria-hidden="true"></canvas>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand-logo" aria-label="NETIP.ICU — на главную"><span class="brand-dot"></span><span>NETIP</span><span class="brand-tld">.ICU</span></a>
+    <div class="header-actions">
+        <div class="utc-pill" title="Всемирное время"><span class="status-led"></span><span id="utc-clock">--:--:-- UTC</span></div>
     </div>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/app.js"></script>
+  <nav class="subnav-bar" aria-label="Инструменты">
+    <div class="subnav-list">
+        <a href="/" class="subnav-link"><span class="subnav-dot"></span>Мой IP</a>
+        <a href="/lookup.html" class="subnav-link"><span class="subnav-dot"></span>Проверка IP / домена</a>
+        <a href="/dns.html" class="subnav-link"><span class="subnav-dot"></span>DNS-записи</a>
+        <a href="/whois.html" class="subnav-link"><span class="subnav-dot"></span>WHOIS / RDAP</a>
+        <a href="/speed.html" class="subnav-link" aria-current="page"><span class="subnav-dot"></span>Скорость и пинг</a>
+        <a href="/leaks.html" class="subnav-link"><span class="subnav-dot"></span>Утечки WebRTC / DNS</a>
+        <a href="/fingerprint.html" class="subnav-link"><span class="subnav-dot"></span>Отпечаток браузера</a>
+        <a href="/sites.html" class="subnav-link"><span class="subnav-dot"></span>Доступность сайтов</a>
+        <a href="/subnet.html" class="subnav-link"><span class="subnav-dot"></span>Калькулятор подсетей</a>
+        <a href="/ipv6.html" class="subnav-link"><span class="subnav-dot"></span>Проверка IPv6</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="container">
+  <header class="page-hero">
+    <div class="breadcrumb" aria-label="Навигационная цепочка"><a href="/">NETIP.ICU</a><span aria-hidden="true">/</span><span>Скорость и пинг</span></div>
+    <svg class="hero-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="m12 17 4.5-6"/><circle cx="12" cy="17" r="1.2"/></svg>
+    <h1>Тест скорости интернета и пинга</h1>
+    <p>Реальные измерения, без случайных чисел: задержка, джиттер, скорость скачивания и отдачи замеряются передачей данных до ближайшего узла Cloudflare.</p>
+    <div class="hero-chips"><span class="chip">Пинг и джиттер</span><span class="chip">Download</span><span class="chip">Upload</span><span class="chip">Без регистрации</span></div>
+  </header>
+  <noscript><div class="error-box" style="margin-bottom:20px">Для работы инструментов нужен включённый JavaScript: проверки выполняются в вашем браузере.</div></noscript>
+
+<section class="card" aria-labelledby="sp-h">
+  <div class="card-header-row"><span class="eyebrow" id="sp-h">Тест соединения</span><span id="speed-server" class="muted-meta">сервер определится после теста</span></div>
+  <div class="gauge-wrap">
+    <div class="gauge-box">
+      <svg class="gauge" viewBox="0 0 280 165" role="img" aria-label="Спидометр">
+        <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+        <path class="gauge-arc-bg" d="M20 150 A120 120 0 0 1 260 150"/>
+        <path class="gauge-arc" d="M20 150 A120 120 0 0 1 260 150"/>
+      </svg>
+      <div class="gauge-readout"><div id="gauge-value" class="gauge-value">0</div><div class="gauge-unit">Мбит/с</div></div>
+    </div>
+    <div id="gauge-phase" class="gauge-phase" aria-live="polite">Готов к запуску</div>
+    <button type="button" id="btn-run" class="btn btn-primary btn-lg">⚡ Запустить тест</button>
+  </div>
+  <div class="grid-4">
+    <div class="metric-box"><div class="net-tile-label">Пинг</div><div class="metric-num"><span id="speed-ping">—</span><span class="metric-unit">мс</span></div></div>
+    <div class="metric-box"><div class="net-tile-label">Джиттер</div><div class="metric-num"><span id="speed-jitter">—</span><span class="metric-unit">мс</span></div></div>
+    <div class="metric-box"><div class="net-tile-label">Скачивание</div><div class="metric-num"><span id="speed-dl">—</span><span class="metric-unit">Мбит/с</span></div></div>
+    <div class="metric-box"><div class="net-tile-label">Отдача</div><div class="metric-num"><span id="speed-ul">—</span><span class="metric-unit">Мбит/с</span></div></div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div id="speed-bar" class="progress-fill"></div></div>
+  <ul id="speed-verdict" class="factor-list" style="margin-top:16px" aria-live="polite"></ul>
+</section>
+
+
+  <section class="card seo-article" aria-labelledby="faq-h">
+    
+<h2>Как проверить скорость интернета и что означают цифры</h2>
+<p>Тест состоит из трёх этапов. Сначала измеряется <strong>задержка</strong> (пинг) — время круга до ближайшего узла Cloudflare — и <strong>джиттер</strong>, то есть разброс этого времени. Затем в несколько параллельных потоков скачивается поток данных, после чего такой же поток отправляется обратно. Скорость считается по реально переданным байтам после короткого «разгона», поэтому цифры не зависят от красивых анимаций.</p>
+<h3>Мбит/с и МБ/с — не одно и то же</h3>
+<p>Провайдеры указывают скорость в мегабитах в секунду (Мбит/с). Браузеры и торренты показывают мегабайты в секунду (МБ/с). В одном байте 8 бит, поэтому 100 Мбит/с — это около 12,5 МБ/с.</p>
+<h3>Какая скорость нужна</h3>
+<ul>
+<li>Видео Full HD — от 5–8 Мбит/с, 4K — от 25 Мбит/с.</li>
+<li>Видеозвонки — 2–4 Мбит/с в обе стороны, поэтому важна и отдача.</li>
+<li>Онлайн-игры — не столько скорость, сколько пинг: до 50 мс комфортно, выше 100 мс заметны задержки.</li>
+</ul>
+<h3>Почему результаты отличаются от тарифа</h3>
+<p>Браузерный тест упирается в Wi-Fi, нагрузку роутера, другие устройства в сети, расстояние до узла и VPN: если он включён, трафик идёт через сервер-посредник, и скорость ограничена им. Для максимальной точности подключитесь кабелем, закройте загрузки и повторите тест несколько раз. Выяснить, к какому узлу вы подключены, можно в сведениях под спидометром, а сетевые параметры подключения — на странице <a href="/">«Мой IP»</a>.</p>
+
+    <h2 id="faq-h" style="margin-top:26px">Частые вопросы</h2>
+    <div class="faq-list"><details class="faq-item"><summary>Как проверить скорость интернета?</summary><p>Нажмите «Запустить тест» и подождите около 25 секунд. Не пользуйтесь сетью на других устройствах во время замера.</p></details><details class="faq-item"><summary>Что такое пинг и джиттер?</summary><p>Пинг — время отклика узла в миллисекундах; чем меньше, тем лучше. Джиттер — колебание пинга; высокий джиттер портит звонки и игры даже при хорошей скорости.</p></details><details class="faq-item"><summary>Почему скорость ниже заявленной в тарифе?</summary><p>Влияют Wi-Fi, загрузка сети, ограничения роутера, VPN и удалённость узла. Тариф обычно указывает максимальную скорость на линии до провайдера, а не до конкретного сервера.</p></details><details class="faq-item"><summary>Тест не запускается — почему?</summary><p>Тест использует speed.cloudflare.com. Если он блокируется провайдером, корпоративным фильтром или расширением, браузер не сможет передать данные; попробуйте отключить блокировщики.</p></details></div>
+  </section>
+  <p class="related-title">Другие инструменты</p><div class="tools-hub-grid compact"><a href="/leaks.html" class="hub-card" style="--c:#fb7185"><div><span class="eyebrow">БЕЗОПАСНОСТЬ</span><h3>Утечки WebRTC / DNS</h3></div><span class="hub-link-cta">Открыть →</span></a><a href="/fingerprint.html" class="hub-card" style="--c:#e879f9"><div><span class="eyebrow">ПРОФИЛЬ</span><h3>Отпечаток браузера</h3></div><span class="hub-link-cta">Открыть →</span></a><a href="/sites.html" class="hub-card" style="--c:#fb923c"><div><span class="eyebrow">СЕТЬ</span><h3>Доступность сайтов</h3></div><span class="hub-link-cta">Открыть →</span></a><a href="/subnet.html" class="hub-card" style="--c:#2dd4bf"><div><span class="eyebrow">ИНСТРУМЕНТ</span><h3>Калькулятор подсетей</h3></div><span class="hub-link-cta">Открыть →</span></a></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="brand-logo" style="font-size:1rem;margin-bottom:8px"><span class="brand-dot"></span><span>NETIP<span class="brand-tld">.ICU</span></span></a>
+      <p style="max-width:460px">Бесплатные онлайн-инструменты: проверка IP-адреса, домена, DNS-записей, WHOIS, скорости интернета, утечек WebRTC/DNS и отпечатка браузера.</p>
+    </div>
+    <div class="footer-links"><a href="/">Мой IP</a><a href="/lookup.html">Проверка IP / домена</a><a href="/dns.html">DNS-записи</a><a href="/whois.html">WHOIS / RDAP</a><a href="/speed.html">Скорость и пинг</a><a href="/leaks.html">Утечки WebRTC / DNS</a><a href="/fingerprint.html">Отпечаток браузера</a><a href="/sites.html">Доступность сайтов</a><a href="/subnet.html">Калькулятор подсетей</a><a href="/ipv6.html">Проверка IPv6</a><a href="/sitemap.xml">Карта сайта</a></div>
+  </div>
+  <div class="container footer-copy">© 2026 NETIP.ICU · Статический сайт без cookies и трекеров: проверки выполняются в вашем браузере через публичные API (Cloudflare, RIPEstat, ipwho.is, Google DNS). Геолокация по IP приблизительна.</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/app.js?v=2026-12-07" defer></script>
 </body>
 </html>
