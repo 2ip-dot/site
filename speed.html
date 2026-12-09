@@ -999,15 +999,15 @@ details.faq-item p { margin: 8px 0 0; font-size: .88rem; }
       if (!bytes) throw new Error(mode === "cf" ? "загрузка не началась" : "файл speedtest.bin не найден на сервере сайта");
       return calc(samples, 1500);
     }
-    async function upload(duration) {
+    async function upload(duration, url, size) {
       let sent = 0, stop = false; const xhrs = [];
-      const chunk = new Uint8Array(65536); for (let i = 0; i < 65536; i += 65536) crypto.getRandomValues(chunk);
-      const blob = new Blob(Array.from({ length: 80 }, () => chunk)); // ~5 МБ
+      const chunk = new Uint8Array(65536); crypto.getRandomValues(chunk);
+      const blob = new Blob(Array.from({ length: size }, () => chunk));
       const worker = async () => {
         while (!stop) {
           await new Promise((res) => {
             const x = new XMLHttpRequest(); xhrs.push(x); let last = 0;
-            x.open("POST", CF + "/__up?r=" + Math.random());
+            x.open("POST", url + (url.includes("?") ? "&" : "?") + "r=" + Math.random());
             x.upload.onprogress = (e) => { sent += e.loaded - last; last = e.loaded; };
             x.onload = () => { sent += blob.size - last; last = blob.size; res(); };
             x.onerror = x.onabort = x.ontimeout = () => res();
@@ -1020,6 +1020,9 @@ details.faq-item p { margin: 8px 0 0; font-size: .88rem; }
       stop = true; xhrs.forEach((x) => { try { x.abort(); } catch (_) {} }); await Promise.allSettled(ws);
       if (!sent) throw new Error("отправка не началась");
       return calc(samples, 1500);
+    }
+    async function localUploadOk() {
+      try { const r = await fetch("upload.php?probe=1", { method: "POST", body: "x", cache: "no-store" }); return r.ok && (await r.text()).indexOf("ok") === 0; } catch (_) { return false; }
     }
     function verdict(dl, ul, ping) {
       const items = [
@@ -1038,11 +1041,13 @@ details.faq-item p { margin: 8px 0 0; font-size: .88rem; }
         phase("Задержка…"); const lat = await latency(10);
         set("speed-ping", Math.round(lat.avg)); set("speed-jitter", lat.jitter.toFixed(1));
         phase("Скачивание…"); const dl = await download(8000); set("speed-dl", dl.toFixed(1)); setGauge(dl);
-        let ul = null;
-        if (mode === "cf") { phase("Отдача…"); setGauge(0); ul = await upload(7000); set("speed-ul", ul.toFixed(1)); setGauge(ul); }
-        else set("speed-ul", "н/д");
+        let ul = null, upNote = "";
+        if (mode === "cf") { phase("Отдача…"); setGauge(0); ul = await upload(7000, CF + "/__up", 80); }
+        else if (await localUploadOk()) { phase("Отдача…"); setGauge(0); ul = await upload(7000, "upload.php", 32); upNote = "Отдача измерена до сервера этого сайта."; }
+        else upNote = "Отдача не измерялась: на сервере сайта нет файла upload.php.";
+        if (ul != null) { set("speed-ul", ul.toFixed(1)); setGauge(ul); } else set("speed-ul", "н/д");
         bar(100); phase("Тест завершён");
-        let extra = mode === "cf" ? "" : '<li><span class="status-led warn"></span><span>Cloudflare недоступен: замер сделан до сервера этого сайта, отдача не измерялась.</span></li>';
+        let extra = mode === "cf" ? "" : '<li><span class="status-led warn"></span><span>Cloudflare недоступен в вашей сети: замер выполнен до сервера этого сайта. ' + upNote + "</span></li>";
         set("speed-verdict", verdict(dl, ul, lat.avg) + extra, true);
         if (mode === "cf") { try { const tr = await N.cfTrace(); set("speed-server", "Cloudflare, узел " + (tr.colo || "?") + " · ваш IP " + (tr.ip || "?") + (tr.http ? " · " + tr.http : "")); } catch (_) {} }
       } catch (e) {
