@@ -272,6 +272,23 @@ details.faq-item p { margin: 8px 0 0; font-size: .88rem; }
   .footer-links { grid-template-columns: 1fr 1fr; }
 }
 
+/* Telegram и статистика */
+.btn-icon { padding: 0; width: 38px; height: 36px; }
+.tg-link { color: #5bc0f5; border-color: rgba(91, 192, 245, .35); }
+.tg-link:hover { background: rgba(41, 169, 235, .16); border-color: #29a9eb; color: #fff; }
+.tg-link svg { width: 19px; height: 19px; fill: currentColor; }
+.stats-section { padding-bottom: 36px; }
+.stats-card { position: relative; border-radius: var(--r-xl); padding: 24px; overflow: hidden; border: 1px solid rgba(var(--accent-rgb), .25);
+  background: radial-gradient(ellipse at 100% 0, rgba(var(--accent-rgb), .14), transparent 55%), var(--bg-panel); box-shadow: var(--shadow); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+.stat-tile { background: var(--bg-inner); border: 1px solid rgba(148, 163, 184, .12); border-radius: var(--r-lg); padding: 16px 18px; position: relative; }
+.stat-tile::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.stat-label { font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); }
+.stat-num { font-family: var(--mono); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; line-height: 1.2; margin-top: 4px; }
+.stat-sub { font-size: .76rem; color: var(--text-3); }
+@media (max-width: 980px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .stats-grid { grid-template-columns: 1fr; } }
+
 </style></head>
 <body data-theme="ip" data-page="404"><div class="space-bg" aria-hidden="true"></div><canvas id="constellation-canvas" aria-hidden="true"></canvas>
 <main class="container" style="padding:12vh 20px 60px;text-align:center"><div class="ip-value" style="font-size:clamp(3rem,12vw,7rem);color:var(--accent)">404</div>
@@ -612,10 +629,64 @@ details.faq-item p { margin: 8px 0 0; font-size: .88rem; }
   }
   Object.assign(N, { flagImg, mapFrame, kvRows });
 
+
+  /* ---------- Статистика посещений (публичные счётчики) ---------- */
+  function initStats() {
+    const box = $("visitor-stats");
+    if (!box) return;
+    const NS = "netipicu";
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+    };
+    const isSite = /(^|\.)netip\.icu$/i.test(location.hostname);
+    const isBot = navigator.webdriver || /bot|crawl|spider|headless|lighthouse|preview|monitor/i.test(navigator.userAgent);
+    const count = isSite && !isBot && document.visibilityState !== "prerender";
+    const d = new Date(Date.now() + 3 * 3600 * 1000), p2 = (n) => String(n).padStart(2, "0");
+    const day = d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate());
+    const PROV = {
+      counterapi: { url: (k, up) => "https://api.counterapi.dev/v1/" + NS + "/" + k + (up ? "/up" : ""), parse: (j) => j && j.count },
+      abacus: { url: (k, up) => "https://abacus.jasoncameron.dev/" + (up ? "hit" : "get") + "/" + NS + "/" + k, parse: (j) => j && j.value }
+    };
+    const pref = store.get("netip:prov") === "abacus" ? ["abacus", "counterapi"] : ["counterapi", "abacus"];
+    async function op(key, up) {
+      for (const name of pref) {
+        try {
+          const j = await fetchJson(PROV[name].url(key, up), {}, 7000);
+          const v = Number(PROV[name].parse(j));
+          if (isFinite(v)) { store.set("netip:prov", name); return v; }
+        } catch (_) {}
+      }
+      return null;
+    }
+    const fmt = (n) => Number(n).toLocaleString("ru-RU");
+    function show(id, v) {
+      const el = $(id); if (!el) return;
+      if (v == null) { el.textContent = "—"; return; }
+      const reduce = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || v < 20) { el.textContent = fmt(v); return; }
+      const t0 = performance.now(), dur = 900;
+      (function step(t) { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(v * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+    }
+    const hasUid = !!store.get("netip:uid"), hasDay = store.get("netip:ud") === day;
+    let okAny = false;
+    const jobs = [
+      op("views", count).then((v) => { show("st-views", v); okAny = okAny || v != null; }),
+      op("uniq", count && !hasUid).then((v) => { show("st-uniq", v); if (v != null && count && !hasUid) store.set("netip:uid", "1"); }),
+      op("v" + day, count).then((v) => show("st-views-day", v)),
+      op("u" + day, count && !hasDay).then((v) => { show("st-uniq-day", v); if (v != null && count && !hasDay) store.set("netip:ud", day); })
+    ];
+    Promise.all(jobs).then(() => {
+      const b = $("stats-badge"); if (!b) return;
+      b.textContent = okAny ? "LIVE" : "НЕТ СВЯЗИ"; b.className = "badge-pill " + (okAny ? "ok" : "warn");
+      const n = $("stats-note"); if (n && !okAny) n.textContent = "Сервис счётчиков сейчас недоступен из вашей сети — цифры появятся позже.";
+    });
+  }
+
   const pages = {};
   N.page = (name, fn) => { pages[name] = fn; };
   document.addEventListener("DOMContentLoaded", () => {
-    startClock(); initConstellations(); bindCommon();
+    startClock(); initConstellations(); bindCommon(); initStats();
     const name = document.body.getAttribute("data-page");
     if (pages[name]) { try { pages[name](); } catch (e) { console.error(e); } }
   });
